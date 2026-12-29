@@ -1,0 +1,97 @@
+a7f8 en cual de las cuatro columnas del trozo va el decorado
+a7f9 la pila, mientras se usa para borrar
+a7fb por que tira del suelo va
+a7fd por que baldosa de la tira va
+a7ff por que pantalla del decorado va
+a801 por que trozo de la pantalla va
+a803 el trozo que se esta pintando
+a805 las vidas del jugador 1
+a806 las vidas del jugador 1, en BCD
+a807 las vidas del jugador 2
+a808 las vidas del jugador 2, en BCD
+a809 los puntos, en BCD
+a80a los puntos, las dos cifras de en medio
+a80b los puntos, las dos ultimas cifras
+a80c el record, en BCD
+a80f el ancho de la figura, en bytes
+a810 el alto de la figura
+a811 por donde va la figura
+a813 una linea de la figura, corrida cuatro puntos
+a827 si la columna es impar
+a829 si juegan dos; nadie lo lee
+a82b el camino se ha acabado
+a82c lo que falta para poder disparar otra vez
+a82d lo que falta para otro bache
+a82e lo que falta para otro bandido
+a82f lo que falta para otro jinete 1
+a830 lo que falta para otro jinete 2
+a831 las vueltas que lleva apretado el disparo
+a832 si el coche va dando un bote
+a833 por donde va el bote
+a835 el trozo del decorado que toca
+a836 la baldosa que toca
+a837 las rayas que le faltan al coche
+a838 lo que falta para los siete puntos
+a839 los puntos que hay que sumar
+a83a la fase
+a83b la portezuela, abierta
+a83c si suena el galope
+a83d la ficha del jugador 1
+a846 la ficha del jugador 2
+a84f la ficha del coche
+a857 la ficha de las ruedas
+a85f la ficha de los caballos
+a867 las dos balas de los jugadores
+a871 las tres balas de los enemigos
+a880 los dos baches
+a886 la ficha del bandido
+a88b la ficha del jinete 1
+a897 la ficha del jinete 2
+a8a3 el jinete que cae del caballo
+a8a6 el hombre que cae, o el que sale del coche
+ab65 la cuenta para los creditos
+abc8 el color de la linea del teclado, jugador 1
+abd4 el color de la linea del teclado, jugador 2
+abe0 el color de la linea del joystick, jugador 1
+abed el color de la linea del joystick, jugador 2
+b942 la rutina que lee el mando del jugador 1
+b946 la rutina que lee el mando del jugador 2
+ad80 el avance del decorado: ld o ret
+aec4 las interrupciones de detras de borrar: ei o nop
+af1a el avance del suelo: inc hl o nop
+b3ee la primera resta de vidas del jugador 1
+b3f5 la segunda resta de vidas del jugador 1
+b402 la primera resta de vidas del jugador 2
+b409 la segunda resta de vidas del jugador 2
+b3b5 el neg que da la vuelta al bote para las ruedas de detras
+c92b la cifra del letrero del nivel
+cfde el guion de los caballos parados
+cfe0 el guion de los caballos de refresco
+cfe2 el guion del cochero
+cfe4 el guion del pistolero
+cfe6 el guion de un segundo viajero que baja; su rutina no se usa
+cfe8 el guion de un tercer viajero que baja; su rutina no se usa
+cfea el guion del viajero que baja
+cfec el guion del primer viajero que sube
+cfee el guion del segundo viajero que sube
+cff0 el guion del tercer viajero que sube
+cff2 el guion del mozo que se lleva los caballos
+cff4 el guion del mozo que trae los de refresco
+cff6 el paso de la escena
+ea00 el bufer de los puntos
+fb00 el final del bufer de los puntos
+e900 el bufer de los colores del decorado
+e960 los colores del camino
+61d8 la sierra
+e3d0 que voz es
+e3d1 el tempo
+e3d2 la copia de los registros del PSG
+e3d8 el periodo del ruido
+e3d9 la mezcla de los canales
+e3da la copia de los volumenes
+e3dd las fichas de las voces
+e467 las cuentas del ruido
+e471 que envolventes se repiten
+e472 el ruido de base
+e473 lo que suma su envolvente
+e474 que voz lleva el ruido

@@ -1,0 +1,12 @@
+# Wells & Fargo, paginas: lo escrito a mano
+L 0xCC3E ranura_de_la_pagina_0 La que encontro ranuras.asm
+L 0xCC43 ranura_de_la_pagina_1 La que encontro ranuras.asm
+L 0xCC48 ranura_de_la_pagina_2 La que encontro ranuras.asm
+L 0xCC5D cambia_esa_ranura Con su subranura
+= 0xCC3E la tabla que dejo ranuras.asm|los bits de la pagina 0
+= 0xCC43 la tabla que dejo ranuras.asm|los bits de la pagina 1
+= 0xCC48 la tabla que dejo ranuras.asm|los bits de la pagina 2
+C 0xCC4D los dos bits de esa pagina
+C 0xCC53 los dos bits de esa pagina
+C 0xCC59 los dos bits de esa pagina
+D 0xCC2F 0xCC3E suelto_CC2F Las otras tres entradas de lo que sigue, para las ranuras de antes

@@ -1,0 +1,94 @@
+# Generado por tools/anota.py a partir de src/lector.mano. No se edita.
+L 0x4A38 carga_los_cuatro_bloques La portada, que se ejecuta, los tres del juego y a jugar
+L 0x4A75 lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX. Se entra por el original, en 0xCB77, y se sigue aqui
+L 0x4A8B espera_el_tono Hasta oirlo
+L 0x4AAE busca_el_sincronismo El pulso corto
+L 0x4AF7 dos_flancos Mide un pulso entero
+L 0x4AFB un_flanco Mide medio pulso y cambia el borde
+L 0x4B1E fin_de_lectura Apaga el motor y repone el borde
+C 0x4a38 la portada: el codigo que la pinta y sus datos
+C 0x4a3c 7.101 bytes
+C 0x4a3f la pila, por debajo de este lector
+C 0x4a42 la marca de los bloques de datos
+C 0x4a44 leer, no comprobar
+C 0x4a45 la rutina de leer, donde la dejo el BASIC: la copia de aqui solo se usa a medias
+C 0x4a48 pinta la portada
+C 0x4a4b el primer bloque del juego: letras y trozos del decorado
+C 0x4a4f 8.192 bytes
+C 0x4a52 la marca de datos
+C 0x4a54 leer, no comprobar
+C 0x4a55 a su sitio
+C 0x4a58 el segundo: baldosas, figuras y casi todo el programa
+C 0x4a5c 17.233 bytes
+C 0x4a5f la marca de datos
+C 0x4a61 leer, no comprobar
+C 0x4a62 a su sitio
+C 0x4a65 el tercero: el resto. Pisa la rutina de leer de 0xCB77 mientras se usa
+C 0x4a69 9.600 bytes
+C 0x4a6c la marca de datos
+C 0x4a6e leer, no comprobar
+C 0x4a6f no falla porque con el primer bit ya ha saltado a la copia de aqui
+C 0x4a72 entra en el juego
+C 0x4a75 la rutina: apaga el motor y repone el borde
+C 0x4a78 guarda HL: se saca mas adelante, en otra parte
+C 0x4a79 guarda A y banderas: hace falta para otra cosa (elige el registro del PSG)
+C 0x4a80 elige el registro del PSG
+C 0x4a82 A y banderas otra vez, como en 0x4A79
+C 0x4a84 guarda A en el otro juego
+C 0x4a86 sin interrupciones mientras: mide medio pulso y cambia el borde
+C 0x4a8b mide medio pulso y cambia el borde
+C 0x4a8e no: hasta oirlo
+C 0x4a93 repite desde 0x4A93, B vueltas
+C 0x4a96 queda algo en HL?
+C 0x4a97 cero si los dos bytes de HL lo son
+C 0x4a98 no: atras, a 0x4A93
+C 0x4a9a mide un pulso entero
+C 0x4a9d no: hasta oirlo
+C 0x4aa1 mide un pulso entero
+C 0x4aa4 no: hasta oirlo
+C 0x4aa9 no: hasta oirlo
+C 0x4aac no: atras, a 0x4A9F: mide un pulso entero
+C 0x4ab0 mide medio pulso y cambia el borde
+C 0x4ab3 no: hasta oirlo
+C 0x4ab8 no: el pulso corto
+C 0x4aba mide medio pulso y cambia el borde
+C 0x4abd sale de busca_el_sincronismo si un_flanco vuelve con NC
+C 0x4ac2 adelante, a 0x4ADC: mide un pulso entero
+C 0x4ac4 guarda A en el otro juego
+C 0x4ac5 no: adelante, a 0x4ACC
+C 0x4aca adelante, a 0x4AD6
+C 0x4acf sale de busca_el_sincronismo si no es cero
+C 0x4ad3 DE al byte siguiente, para la proxima
+C 0x4ad4 adelante, a 0x4AD8: mide un pulso entero
+C 0x4ad6 IX al byte siguiente
+C 0x4ad9 recupera el A guardado: mide un pulso entero
+C 0x4ade mide un pulso entero
+C 0x4ae1 sale de busca_el_sincronismo si dos_flancos vuelve con NC
+C 0x4ae9 con el primer bit, la copia de 0xCB77 salta a esta: es una direccion fija
+C 0x4aef DE es cero?
+C 0x4af0 cero si los dos bytes de DE lo son
+C 0x4af1 no: atras, a 0x4AC4
+C 0x4af6 sale con las banderas de esa comparacion de busca_el_sincronismo
+C 0x4af7 mide medio pulso y cambia el borde
+C 0x4afa sale de dos_flancos si un_flanco vuelve con NC
+C 0x4afe no: atras, a 0x4AFD
+C 0x4b00 mira si A es cero
+C 0x4b03 sale de un_flanco si es cero
+C 0x4b0c si: atras, a 0x4B01
+C 0x4b16 al VDP
+C 0x4b1a al VDP
+C 0x4b1c acarreo: un_flanco dice que no
+C 0x4b1d sale con acarreo de un_flanco
+C 0x4b26 al VDP
+C 0x4b2a al VDP
+C 0x4b2c fin de fin_de_lectura
+L 0x4a93 espera_el_tono_1
+L 0x4a9f espera_el_tono_2
+L 0x4ac4 busca_el_sincronismo_1
+L 0x4acc busca_el_sincronismo_2
+L 0x4ad6 busca_el_sincronismo_3
+L 0x4ad8 busca_el_sincronismo_4
+L 0x4adc busca_el_sincronismo_5
+L 0x4ade busca_el_sincronismo_6
+L 0x4afd un_flanco_1
+L 0x4b01 un_flanco_2

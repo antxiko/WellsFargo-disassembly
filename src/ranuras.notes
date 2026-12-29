@@ -1,0 +1,49 @@
+# Generado por tools/anota.py a partir de src/ranuras.mano. No se edita.
+L 0xC350 busca_la_ram En las cuatro paginas
+L 0xC395 guarda_las_ranuras Las que hay
+L 0xC39A guarda_las_nuevas Las de la RAM
+L 0xC3A7 busca_en_una_pagina Prueba las dieciseis ranuras
+D 0xC3D2 0xC44D buscador_mudado Lo que se copia a 0xAFC8: la ENASLT de la BIOS, para poder cambiar la pagina 0
+C 0xc350 sin interrupciones mientras: las que hay
+C 0xc354 guarda A y banderas mientras llama a guarda_las_ranuras y busca_en_una_pagina
+C 0xc355 las que hay
+C 0xc35b lo escribe dentro de la instruccion de 0xC3B2
+C 0xc361 prueba las dieciseis ranuras
+C 0xc367 prueba las dieciseis ranuras
+C 0xc36a lo que se copia a 0xAFC8
+C 0xc373 copia lo que se copia
+C 0xc378 lo escribe dentro de la instruccion de 0xC3B2
+C 0xc37e prueba las dieciseis ranuras
+C 0xc381 las de la RAM
+C 0xc387 las ranuras de las cuatro paginas
+C 0xc38f A y banderas otra vez, como en 0xC354
+C 0xc393 vuelven las interrupciones, y con ellas la musica
+C 0xc394 fin de busca_la_ram
+C 0xc398 adelante, a 0xC39D: las ranuras de las cuatro paginas
+C 0xc39d las ranuras de las cuatro paginas
+C 0xc39f lo guarda donde apunta HL: las ranuras de las cuatro paginas
+C 0xc3a0 HL al byte siguiente, que es el que toca
+C 0xc3a5 lo guarda donde apunta HL
+C 0xc3a6 fin de guarda_las_nuevas
+C 0xc3ad 4 vueltas
+C 0xc3af guarda A y banderas mientras llama a la BIOS
+C 0xc3b0 guarda BC mientras llama a la BIOS
+C 0xc3b1 guarda HL mientras llama a la BIOS
+C 0xc3b5 HL otra vez, como en 0xC3B1
+C 0xc3b8 lee el byte que toca
+C 0xc3bb no: adelante, a 0xC3C4
+C 0xc3bf lee el byte que toca
+C 0xc3c2 si: adelante, a 0xC3CF
+C 0xc3c4 BC otra vez, como en 0xC3B0
+C 0xc3c5 A y banderas otra vez, como en 0xC3AF
+C 0xc3c8 repite desde 0xC3AF, 4 vueltas
+C 0xc3cc no: atras, a 0xC3AB: 4 vueltas
+C 0xc3ce fin de busca_en_una_pagina
+C 0xc3cf saca BC, que se guardo antes de llegar aqui
+C 0xc3d0 saca A y banderas, que se guardo antes de llegar aqui
+C 0xc3d1 fin de busca_en_una_pagina
+L 0xc39d guarda_las_nuevas_1
+L 0xc3ab busca_en_una_pagina_1
+L 0xc3af busca_en_una_pagina_2
+L 0xc3c4 busca_en_una_pagina_3
+L 0xc3cf busca_en_una_pagina_4

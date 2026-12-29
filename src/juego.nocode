@@ -1,0 +1,6 @@
+0x6000 0xA784  # dibujos, fondos y letras
+0xA7F8 0xA8AB  # variables y restos de codigo
+0xAFFA 0xB05A  # direcciones de los dibujos
+0xC6C4 0xC720  # teclas y textos
+0xCA74 0xDBA0  # guiones, mapas y colores
+0xE47B 0xE8D1  # la musica

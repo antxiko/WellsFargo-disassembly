@@ -1,0 +1,947 @@
+# Generado por tools/anota.py a partir de src/final.mano. No se edita.
+L 0x8000 escena_del_final La taberna, 256 pasos, el texto y a borrar toda la memoria
+L 0x800B paso_de_la_escena Rehace la imagen en la memoria, pega lo que se mueve y la manda entera
+L 0x802B espera_del_final Veinte copias de la memoria sobre si misma
+L 0x8081 espera_y_borra Unos veinte segundos con el texto, y a borrar la memoria
+L 0x80AA a_la_pantalla_del_final Los tres tercios; los colores, solo la primera vez
+L 0x80EA saca_un_tercio 32 columnas de 64 lineas, desde el orden de la pantalla del Spectrum
+L 0x810D saca_los_colores Ocho filas de 32
+L 0x813A rehace_la_imagen 6.912 bytes: una pantalla del Spectrum entera
+L 0x8146 el_pianista El dibujo que diga su lista
+L 0x8161 las_bailarinas El dibujo que diga su lista
+L 0x817C el_camarero El dibujo que diga su lista
+L 0x8197 la_jarra Va de lado a lado de la barra
+L 0x81B6 la_jarra_no_sale En ese paso no se ve
+L 0x81BB pega_un_dibujo El dibujo A en la columna C y la linea B de la imagen
+L 0x81ED linea_de_abajo_spectrum Las lineas van en el orden de la pantalla del Spectrum
+L 0x83A6 copia_el_dibujo B lineas de C bytes
+L 0x83B7 pantalla_en_negro_final Los colores, a 1
+L 0x83C3 pinta_una_letra_final Las letras del juego siguen en 0x5F00
+L 0x83E7 escribe_final El texto de DE en HL: su color y las letras; la ultima lleva el bit 7
+L 0x8402 rellena_vram_final BC bytes de A, desde HL
+L 0x8412 copia_a_vram_final BC bytes de HL, a DE
+L 0x8424 color_al_msx_final Del color del Spectrum al del MSX
+L 0x845B apunta_a_la_vram_final Para escribir en HL
+L 0x846A pon_la_interrupcion_final Un jp en 0x0038, y la musica
+L 0x847C arranca_la_musica_final Dos voces; la tercera esta en el fichero y no se toca
+L 0x8493 calla_la_musica_final Las tres voces
+L 0x84AA interrupcion_final Solo la musica
+L 0x84D2 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x84F1 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x84FF una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x851E lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x852D es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x8540 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x8558 deja_la_partitura Guarda por donde va y pone la duracion
+L 0x856A sigue_la_nota Un cuadro menos de esta nota
+L 0x857F paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x85C0 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x8623 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x8655 envolvente_del_ruido Mueve el periodo del ruido
+L 0x869F arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x86B7 arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x86CF arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x86EB orden_volumen El byte que sigue es el volumen
+L 0x86F4 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x8709 orden_mezcla Tono, ruido o los dos
+L 0x8714 orden_fin Calla la voz
+L 0x8739 orden_tempo Saca el tempo de una division
+L 0x8753 orden_ruido Fija el periodo del ruido
+L 0x8767 orden_silencio Espera sin tocar
+L 0x876B orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0x877A orden_ligadura Suma varias duraciones
+L 0x879D orden_dan_vueltas Marca que envolventes se repiten
+L 0x87B1 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0x87FA orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0x8834 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0x8851 orden_frase Salta a una frase y guarda por donde iba
+L 0x886D orden_fin_de_frase Vuelve a donde estaba
+L 0x887E orden_transporte Sube o baja las notas de esta voz
+L 0x8888 transporte_de_la_voz HL, donde se guarda
+L 0x8893 multiplica HL = A por DE
+L 0x88A8 divide BC entre DE
+L 0x88C2 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0x88CF manda_al_psg Los once primeros registros, de la copia al PSG
+D 0x80A0 0x80AA cuentas_del_final El paso y por donde va cada lista
+D 0x81EB 0x81ED medidas_del_dibujo Alto y ancho
+D 0x81FC 0x8216 donde_esta_cada_dibujo Trece
+D 0x8216 0x821F lista_de_las_bailarinas Que dibujo toca en cada paso, hasta 0x80
+D 0x821F 0x8232 lista_del_pianista Que dibujo toca en cada paso, hasta 0x80
+D 0x8232 0x8277 lista_del_camarero Que dibujo toca en cada paso, hasta 0x80
+D 0x8277 0x82D8 lista_de_la_jarra Dibujo y columna; con 0xFF no sale
+D 0x82D8 0x83A6 textos_del_final THE END y el aviso de que todo es inventado
+D 0x844B 0x845B colores_del_spectrum_final El color del MSX para cada uno, sin brillo y con brillo
+D 0x88E4 0x89A4 periodos El periodo del PSG para cada nota, 96
+D 0x89A4 0x89C2 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0x89C2 0x8A67 estado_de_la_musica Lo mismo que en el juego; viene con restos de codigo
+D 0x8A67 0x8A70 vueltas_de_la_musica Por donde seguir tras cada frase, y el transporte de cada voz
+D 0x8A70 0x8B06 instrumentos Los diez de la musica; falta el del disparo
+D 0x8B06 0x8B12 instrumentos_de_ruido Dos, de seis bytes
+D 0x8B12 0x8B3C frases_de_la_musica Donde empieza cada una; de la 5 a la 20, la misma que la 0
+D 0x8B3C 0x8CEA notas_de_las_frases Cinco frases, las del juego
+D 0x8CEA 0x8D71 musica_voz_1 La partitura, primera voz
+D 0x8D71 0x8DA8 musica_voz_2 La partitura, segunda voz
+D 0x8DA8 0x8E2F musica_voz_3_sin_tocar La tercera voz, igual que en el juego; aqui nadie la arranca
+D 0x8E2F 0xA92F la_taberna Una pantalla del Spectrum: 6.144 bytes de puntos y 768 de colores
+D 0xA92F 0xB659 dibujos_de_las_bailarinas Cinco de 112 por 48 puntos
+D 0xB659 0xB7C7 dibujos_del_pianista Tres de 24 por 40 puntos
+D 0xB7C7 0xB97D dibujos_del_camarero Tres de 24 por 48 puntos
+D 0xB97D 0xB98F dibujos_de_la_jarra Dos de 8 por 7 puntos
+D 0xB98F 0xC000 restos_de_otra_version Codigo del juego, de 0xB4BF a 0xBB2F, tal como era en una version anterior; un byte de cada 128 esta estropeado
+C 0x8000 mientras se prepara
+C 0x8001 la musica y su interrupcion
+C 0x8004 el paso cero
+C 0x8007 guarda el paso de la escena
+C 0x800a ya puede sonar
+C 0x800b la imagen, sin nadie
+C 0x800e el del piano
+C 0x8011 las del escenario
+C 0x8014 la que corre por la barra
+C 0x8017 el que esta detras de la barra
+C 0x801a y a la pantalla
+C 0x801d un paso mas
+C 0x8020 HL al byte siguiente de el paso de la escena
+C 0x8021 guarda el paso de la escena
+C 0x8024 hasta 256
+C 0x8025 el paso de la escena, byte alto: 1?
+C 0x8027 si: rehace la imagen en la memoria, pega lo que se mueve y la manda entera
+C 0x8029 veinte copias de 6.912 bytes: un segundo escaso
+C 0x8031 6912 bytes
+C 0x8034 copia BC bytes de HL a DE
+C 0x8037 no: veinte copias de la memoria sobre si misma
+C 0x8039 silencio
+C 0x803c sin interrupciones mientras: los colores, a 1
+C 0x803d los colores, a 1
+C 0x8040 el texto, en una pantalla negra
+C 0x8046 el texto de DE en HL
+C 0x804f el texto de DE en HL
+C 0x8052 el color, las letras y, en la ultima, el bit 7
+C 0x8058 el texto de DE en HL
+C 0x8061 el texto de DE en HL
+C 0x806a el texto de DE en HL
+C 0x8073 el texto de DE en HL
+C 0x8076 THE END y el aviso de que todo es inventado
+C 0x807c el texto de DE en HL
+C 0x807f doscientas copias
+C 0x8081 de 16 K cada una
+C 0x808a copia BC bytes de HL a DE
+C 0x808d no: unos veinte segundos con el texto, y a borrar la memoria
+C 0x808f la pantalla se apaga
+C 0x8092 desde la direccion 0
+C 0x8095 al byte siguiente
+C 0x8098 un cero
+C 0x809a pide los 65.536 bytes, este programa incluido
+C 0x809d no llega: las interrupciones siguen y 0x0038 ya esta borrado. Se cuelga con la pantalla en negro
+C 0x809f fin de espera_y_borra
+C 0x80aa vuelven las interrupciones, y con ellas la musica
+C 0x80ab espera al cuadro
+C 0x80ac los puntos del primer tercio
+C 0x80b2 32 columnas de 64 lineas, desde el orden de la pantalla del Spectrum
+C 0x80bc 32 columnas de 64 lineas, desde el orden de la pantalla del Spectrum
+C 0x80c3 el color, las letras y, en la ultima, el bit 7
+C 0x80c6 32 columnas de 64 lineas, desde el orden de la pantalla del Spectrum
+C 0x80cf ocho filas de 32
+C 0x80d8 ocho filas de 32
+C 0x80de los colores de las ocho primeras filas
+C 0x80e1 ocho filas de 32
+C 0x80e4 0xC3, para el primer paso de la rutina de sacar los puntos
+C 0x80e6 guarda el primer paso de la rutina de sacar los puntos: un call que pasa a ser un jp
+C 0x80e9 fin de a_la_pantalla_del_final
+C 0x80ea sin interrupciones mientras: 32 vueltas
+C 0x80eb 32 vueltas
+C 0x80ed guarda BC mientras llama a apunta_a_la_vram_final y linea_de_abajo_spectrum
+C 0x80ee guarda DE mientras llama a apunta_a_la_vram_final y linea_de_abajo_spectrum
+C 0x80ef guarda HL mientras llama a apunta_a_la_vram_final y linea_de_abajo_spectrum
+C 0x80f0 para escribir en HL
+C 0x80f3 HL pasa a DE: para escribir en HL
+C 0x80f6 guarda BC mientras llama a linea_de_abajo_spectrum
+C 0x80f7 lee el byte que toca: a la VRAM
+C 0x80f8 a la VRAM
+C 0x80fa las lineas van en el orden de la pantalla del Spectrum
+C 0x80fd BC otra vez, como en 0x80F6
+C 0x80ff no: atras, a 0x80F6: a la VRAM
+C 0x8101 HL otra vez, como en 0x80EF
+C 0x8102 64: para sumarlo
+C 0x8105 HL + 64: para sumarlo
+C 0x8106 DE otra vez, como en 0x80EE
+C 0x8107 DE al byte siguiente, para la proxima
+C 0x8108 BC otra vez, como en 0x80ED
+C 0x8109 repite desde 0x80ED, 32 vueltas: para escribir en HL
+C 0x810b vuelven las interrupciones, y con ellas la musica
+C 0x810c fin de saca_un_tercio
+C 0x810d sin interrupciones mientras: 32 vueltas
+C 0x810e 32 vueltas
+C 0x8110 guarda BC mientras llama a apunta_a_la_vram_final y color_al_msx_final
+C 0x8111 guarda DE mientras llama a apunta_a_la_vram_final y color_al_msx_final
+C 0x8112 guarda HL mientras llama a apunta_a_la_vram_final y color_al_msx_final
+C 0x8113 para escribir en HL
+C 0x8116 HL pasa a DE: para escribir en HL
+C 0x8119 guarda BC mientras llama a color_al_msx_final
+C 0x811a lee el byte que toca: del color del Spectrum al del MSX
+C 0x811b del color del Spectrum al del MSX
+C 0x811e 8 vueltas
+C 0x8120 a la VRAM
+C 0x8122 tiempo muerto: el VDP no va mas deprisa
+C 0x8123 tiempo muerto: el VDP no va mas deprisa
+C 0x8124 repite desde 0x8120, 8 vueltas: a la VRAM
+C 0x8126 32: para sumarlo
+C 0x8129 HL + 32: para sumarlo
+C 0x812a BC otra vez, como en 0x8119
+C 0x812c no: atras, a 0x8119: del color del Spectrum al del MSX
+C 0x812e HL otra vez, como en 0x8112
+C 0x812f 64: para sumarlo
+C 0x8132 HL + 64: para sumarlo
+C 0x8133 DE otra vez, como en 0x8111
+C 0x8134 DE al byte siguiente, para la proxima
+C 0x8135 BC otra vez, como en 0x8110
+C 0x8136 repite desde 0x8110, 32 vueltas: para escribir en HL
+C 0x8138 vuelven las interrupciones, y con ellas la musica
+C 0x8139 fin de saca_los_colores
+C 0x813a una pantalla del Spectrum
+C 0x8140 6912 bytes
+C 0x8143 copia una pantalla del Spectrum
+C 0x8145 fin de rehace_la_imagen
+C 0x8146 por donde va la lista
+C 0x8149 lee por donde va la lista del pianista
+C 0x814a 0x80: vuelta a empezar
+C 0x814c si: adelante, a 0x8159: la lista, desde el principio
+C 0x814e HL al byte siguiente de por donde va la lista del pianista
+C 0x814f guarda por donde va la lista del pianista
+C 0x8152 la linea 120
+C 0x8154 la columna 28
+C 0x8156 el dibujo A en la columna C y la linea B de la imagen
+C 0x8159 la lista, desde el principio
+C 0x815c guarda por donde va la lista del pianista
+C 0x815f el dibujo que diga su lista
+C 0x8161 por donde va la lista de las bailarinas
+C 0x8164 lee por donde va la lista de las bailarinas
+C 0x8165 por donde va la lista de las bailarinas: 0x80?
+C 0x8167 si: adelante, a 0x8174: la lista, desde el principio
+C 0x8169 HL al byte siguiente de por donde va la lista de las bailarinas
+C 0x816a guarda por donde va la lista de las bailarinas
+C 0x816d la linea 24
+C 0x816f la columna 18
+C 0x8171 el dibujo A en la columna C y la linea B de la imagen
+C 0x8174 la lista, desde el principio
+C 0x8177 guarda por donde va la lista de las bailarinas
+C 0x817a el dibujo que diga su lista
+C 0x817c por donde va la lista del camarero
+C 0x817f lee por donde va la lista del camarero
+C 0x8180 por donde va la lista del camarero: 0x80?
+C 0x8182 si: adelante, a 0x818F: la lista, desde el principio
+C 0x8184 HL al byte siguiente de por donde va la lista del camarero
+C 0x8185 guarda por donde va la lista del camarero
+C 0x8188 la linea 56
+C 0x818a la columna 14
+C 0x818c el dibujo A en la columna C y la linea B de la imagen
+C 0x818f la lista, desde el principio
+C 0x8192 guarda por donde va la lista del camarero
+C 0x8195 el dibujo que diga su lista
+C 0x8197 por donde va la lista de la jarra
+C 0x819a lee por donde va la lista de la jarra
+C 0x819b por donde va la lista de la jarra: 0x80?
+C 0x819d si: adelante, a 0x81AE: la lista, desde el principio
+C 0x819f 0xFF: en este paso no sale
+C 0x81a1 si: en ese paso no se ve
+C 0x81a3 HL al byte siguiente de por donde va la lista de la jarra
+C 0x81a4 C, de por donde va la lista de la jarra
+C 0x81a5 HL al byte siguiente de por donde va la lista de la jarra
+C 0x81a6 guarda por donde va la lista de la jarra
+C 0x81a9 la linea 73, encima de la barra
+C 0x81ab el dibujo A en la columna C y la linea B de la imagen
+C 0x81ae la lista, desde el principio
+C 0x81b1 guarda por donde va la lista de la jarra
+C 0x81b4 va de lado a lado de la barra
+C 0x81b6 HL al byte siguiente de dibujo y columna
+C 0x81b7 guarda por donde va la lista de la jarra
+C 0x81ba fin de la_jarra_no_sale
+C 0x81bb dos bytes por dibujo
+C 0x81bc por donde va la lista del + por donde va la lista, a L
+C 0x81bf trece
+C 0x81c2 HL + trece
+C 0x81c3 lee el byte que toca
+C 0x81c4 HL al byte siguiente, que es el que toca
+C 0x81c5 H, de trece
+C 0x81c6 trece, a L
+C 0x81c7 el alto
+C 0x81c8 guarda el alto del dibujo
+C 0x81cb HL al byte siguiente: el ancho
+C 0x81cc el ancho
+C 0x81cd guarda el ancho del dibujo
+C 0x81d0 HL al byte siguiente, para la proxima
+C 0x81d1 guarda HL, que saldra en DE
+C 0x81d5 la linea 120, a A
+C 0x81d6 mira si A es cero
+C 0x81d7 si: adelante, a 0x81DE: el ancho del dibujo
+C 0x81d9 las lineas van en el orden de la pantalla del Spectrum
+C 0x81dc repite desde 0x81D9, B vueltas: las lineas van en el orden
+C 0x81de HL + BC
+C 0x81df DE, con lo que habia en HL
+C 0x81e0 el ancho del dibujo
+C 0x81e3 el ancho del dibujo, a C
+C 0x81e4 el alto del dibujo
+C 0x81e7 el alto del dibujo, a B
+C 0x81e8 B lineas de C bytes
+C 0x81ee ha acabado las ocho lineas de la fila?
+C 0x81ef A: solo los bits de 7
+C 0x81f1 sale de linea_de_abajo_spectrum si no es cero: ha acabado las ocho lineas de la fila
+C 0x81f2 la fila siguiente
+C 0x81f3 A + 0x20
+C 0x81f6 sale de linea_de_abajo_spectrum si hay acarreo
+C 0x81f7 y el tercio siguiente
+C 0x81f8 A - 8
+C 0x81fb fin de linea_de_abajo_spectrum
+C 0x83a6 guarda BC mientras llama a linea_de_abajo_spectrum
+C 0x83a7 guarda HL: hace falta para otra cosa
+C 0x83a8 lee el byte que toca
+C 0x83a9 lo guarda donde apunta HL
+C 0x83aa HL al byte siguiente, para la proxima
+C 0x83ab DE al byte siguiente, para la proxima
+C 0x83ac el ancho del dibujo - 1
+C 0x83ad no: atras, a 0x83A8
+C 0x83af HL otra vez: las lineas van en el orden de la pantalla
+C 0x83b0 las lineas van en el orden de la pantalla del Spectrum
+C 0x83b3 BC otra vez, como en 0x83A6
+C 0x83b4 repite desde 0x83A6, B vueltas
+C 0x83b6 fin de copia_el_dibujo
+C 0x83b7 sin interrupciones mientras: los colores
+C 0x83b8 los colores
+C 0x83bb negro sobre negro
+C 0x83c0 BC bytes de A, desde HL
+C 0x83c3 sin interrupciones: va a usar la pila o el VDP
+C 0x83c4 guarda BC mientras llama a copia_a_vram_final y rellena_vram_final
+C 0x83c5 guarda HL, que saldra en DE
+C 0x83c7 H a cero, para multiplicar solo L
+C 0x83c9 x 8: sin interrupciones: va a usar la pila o el VDP
+C 0x83ca x 8: sin interrupciones: va a usar la pila o el VDP
+C 0x83cb HL x 2, y ya esta
+C 0x83cc ocho bytes por letra, contando desde el codigo 0
+C 0x83cf HL + ocho bytes por letra
+C 0x83d0 DE, con lo que habia en HL
+C 0x83d4 BC bytes de HL, a DE
+C 0x83d7 HL pasa a DE: BC bytes de HL, a DE
+C 0x83d8 los colores estan 0x2000 mas alla
+C 0x83da guarda A en el otro juego: BC bytes de A, desde HL
+C 0x83db guarda A y banderas mientras llama a rellena_vram_final
+C 0x83df BC bytes de A, desde HL
+C 0x83e2 A y banderas otra vez, como en 0x83DB
+C 0x83e3 recupera el A guardado
+C 0x83e4 BC otra vez, como en 0x83C4
+C 0x83e5 vuelven las interrupciones, y con ellas la musica
+C 0x83e6 fin de pinta_una_letra_final
+C 0x83e7 lee el byte que toca: del color del Spectrum al del MSX
+C 0x83e8 del color del Spectrum al del MSX
+C 0x83eb guarda A en el otro juego: sin la marca del final
+C 0x83ec DE al byte siguiente, que es el que toca
+C 0x83ed lee el byte que toca: sin la marca del final
+C 0x83ee sin la marca del final
+C 0x83f0 guarda DE mientras llama a pinta_una_letra_final
+C 0x83f1 guarda HL mientras llama a pinta_una_letra_final
+C 0x83f2 las letras del juego siguen en 0x5F00
+C 0x83f5 HL otra vez: 64 bytes: la columna siguiente
+C 0x83f6 64 bytes: la columna siguiente
+C 0x83f9 HL + 64 bytes: la columna siguiente
+C 0x83fa DE otra vez: era la ultima
+C 0x83fb era la ultima?
+C 0x83fc bit 7 de A?
+C 0x83fe sale de escribe_final si no es cero: era la ultima
+C 0x83ff DE al byte siguiente, para la proxima
+C 0x8400 atras, a 0x83ED: sin la marca del final
+C 0x8402 sin interrupciones mientras: para escribir en HL
+C 0x8403 guarda A y banderas mientras llama a apunta_a_la_vram_final
+C 0x8404 para escribir en HL
+C 0x8407 A y banderas otra vez: a la VRAM
+C 0x8409 a la VRAM
+C 0x840c no: atras, a 0x8409: a la VRAM
+C 0x840e repite desde 0x8409, B vueltas: a la VRAM
+C 0x8410 vuelven las interrupciones, y con ellas la musica
+C 0x8411 fin de rellena_vram_final
+C 0x8412 sin interrupciones mientras: para escribir en HL
+C 0x8413 HL pasa a DE, y al reves
+C 0x8414 para escribir en HL
+C 0x8417 HL pasa a DE: para escribir en HL
+C 0x8418 lee el byte que toca: a la VRAM
+C 0x8419 a la VRAM
+C 0x841b HL al byte siguiente, para la proxima
+C 0x841c BC, una vuelta menos
+C 0x841d queda algo en BC?
+C 0x841e cero si los dos bytes de BC lo son
+C 0x841f no: atras, a 0x8418: a la VRAM
+C 0x8422 vuelven las interrupciones, y con ellas la musica
+C 0x8423 fin de copia_a_vram_final
+C 0x8424 guarda HL: hace falta para otra cosa
+C 0x8425 guarda BC: hace falta para otra cosa
+C 0x8427 A: solo los bits de 7
+C 0x842b A: solo los bits de 0x78
+C 0x842d A: gira a la derecha
+C 0x842e A: gira a la derecha
+C 0x842f A: gira a la derecha
+C 0x8431 A: solo los bits de 8
+C 0x8436 el color del MSX para cada uno, sin brillo y con brillo
+C 0x8439 A + el color del MSX para cada uno
+C 0x843c el color del MSX para cada uno, sin brillo y con brillo
+C 0x8440 A + el color del MSX para cada uno
+C 0x8442 lee el byte que toca
+C 0x8443 A: gira a la izquierda
+C 0x8444 A: gira a la izquierda
+C 0x8445 A: gira a la izquierda
+C 0x8446 A: gira a la izquierda
+C 0x8448 BC otra vez, como en 0x8425
+C 0x8449 HL otra vez, como en 0x8424
+C 0x844a fin de color_al_msx_final
+C 0x845b guarda A y banderas: hace falta para otra cosa (al VDP)
+C 0x845d al VDP
+C 0x8460 solo 14 bits de direccion
+C 0x8462 bit 6: es para escribir
+C 0x8464 al VDP
+C 0x8466 tiempo muerto: el VDP no va mas deprisa
+C 0x8467 tiempo muerto: el VDP no va mas deprisa
+C 0x8468 A y banderas otra vez, como en 0x845B
+C 0x8469 fin de apunta_a_la_vram_final
+C 0x846a sin interrupciones mientras: el codigo de jp
+C 0x846b 0xC3, para el codigo de jp
+C 0x846d el codigo de jp
+C 0x8470 la rutina: solo la musica
+C 0x8473 a la del juego
+C 0x8476 dos voces
+C 0x8479 vuelven las interrupciones, y con ellas la musica
+C 0x847b fin de pon_la_interrupcion_final
+C 0x847c sin interrupciones mientras: la partitura, primera voz
+C 0x847d A a cero, para borra la ficha de la voz A y le apunta
+C 0x847e la partitura, primera voz
+C 0x8481 borra la ficha de la voz A y le apunta la partitura DE
+C 0x8485 la partitura, segunda voz
+C 0x8488 borra la ficha de la voz A y le apunta la partitura DE
+C 0x848c voz C
+C 0x848f borra la ficha de la voz A y le apunta la partitura DE
+C 0x8492 fin de arranca_la_musica_final
+C 0x8493 sin interrupciones mientras: cero: no hay partitura
+C 0x8494 A a cero, para borra la ficha de la voz A y le apunta
+C 0x8495 cero: no hay partitura
+C 0x8498 guarda DE mientras llama a prepara_la_voz
+C 0x8499 borra la ficha de la voz A y le apunta la partitura DE
+C 0x849c DE otra vez: borra la ficha de la voz A y le apunta
+C 0x849e guarda DE mientras llama a prepara_la_voz
+C 0x849f borra la ficha de la voz A y le apunta la partitura DE
+C 0x84a2 DE otra vez: borra la ficha de la voz A y le apunta
+C 0x84a4 borra la ficha de la voz A y le apunta la partitura DE
+C 0x84a7 vuelven las interrupciones, y con ellas la musica
+C 0x84a9 fin de calla_la_musica_final
+C 0x84aa sin interrupciones mientras: al VDP
+C 0x84ab guarda A y banderas mientras llama a toca_la_musica
+C 0x84ac al VDP
+C 0x84ae el estado del VDP: asi acepta la interrupcion
+C 0x84af no es la del cuadro: se va
+C 0x84b2 guarda BC mientras llama a toca_la_musica
+C 0x84b3 guarda DE mientras llama a toca_la_musica
+C 0x84b4 guarda HL mientras llama a toca_la_musica
+C 0x84b5 cambia al otro juego de registros
+C 0x84b6 guarda A en el otro juego
+C 0x84b7 guarda A y banderas mientras llama a toca_la_musica
+C 0x84b8 guarda BC mientras llama a toca_la_musica
+C 0x84b9 guarda DE mientras llama a toca_la_musica
+C 0x84ba guarda HL mientras llama a toca_la_musica
+C 0x84bb guarda IX mientras llama a toca_la_musica
+C 0x84bd guarda IY mientras llama a toca_la_musica
+C 0x84bf las tres voces, la envolvente del ruido y al PSG
+C 0x84c2 IY otra vez, como en 0x84BD
+C 0x84c4 IX otra vez, como en 0x84BB
+C 0x84c6 HL otra vez, como en 0x84BA
+C 0x84c7 DE otra vez, como en 0x84B9
+C 0x84c8 BC otra vez, como en 0x84B8
+C 0x84c9 A y banderas otra vez, como en 0x84B7
+C 0x84ca vuelve a los de antes
+C 0x84cb recupera el A guardado
+C 0x84cc HL otra vez, como en 0x84B4
+C 0x84cd DE otra vez, como en 0x84B3
+C 0x84ce BC otra vez, como en 0x84B2
+C 0x84cf A y banderas otra vez, como en 0x84AB
+C 0x84d0 vuelven las interrupciones, y con ellas la musica
+C 0x84d1 fin de interrupcion_final
+C 0x84d2 guarda A y banderas mientras llama a multiplica
+C 0x84d3 guarda DE mientras llama a multiplica
+C 0x84d4 46 bytes por ficha
+C 0x84d7 HL = A por DE
+C 0x84da las fichas de las voces
+C 0x84dd HL + las fichas de las voces
+C 0x84de guarda HL: el bucle lo gasta
+C 0x84df A a cero, y sin acarreo
+C 0x84e0 46 vueltas
+C 0x84e2 lo guarda donde apunta HL
+C 0x84e3 HL al byte siguiente, para la proxima
+C 0x84e4 repite desde 0x84E2, 46 vueltas
+C 0x84e6 HL otra vez, como en 0x84DE
+C 0x84e7 DE otra vez, como en 0x84D3
+C 0x84e9 HL al byte siguiente, que es el que toca
+C 0x84eb HL al byte siguiente: el principio y por donde va, iguales
+C 0x84ec el principio y por donde va, iguales
+C 0x84ed HL al byte siguiente, que es el que toca
+C 0x84ef A y banderas otra vez, como en 0x84D2
+C 0x84f0 fin de prepara_la_voz
+C 0x84f1 la primera ficha
+C 0x84f4 A a cero, y sin acarreo
+C 0x84f5 las fichas de las voces
+C 0x84f9 la copia de los registros del PSG
+C 0x84fc la copia de los volumenes
+C 0x84ff guarda A y banderas mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0x8500 guarda HL mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0x8501 guarda DE mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0x8502 guarda BC mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0x8503 guarda que voz es
+C 0x8506 lo que queda de la nota
+C 0x8509 lo que queda, byte alto
+C 0x850c no: un cuadro menos de esta nota
+C 0x850f A a cero, para pone los bits de esta voz en el registro 7
+C 0x8510 pone los bits de esta voz en el registro 7
+C 0x8513 por donde va la partitura
+C 0x8516 por donde va, byte alto
+C 0x8519 BC es cero? (por donde va, byte alto)
+C 0x851a cero si los dos bytes de BC lo son
+C 0x851b si: volumen y periodo de esta voz, a la copia de los registros
+C 0x851f 0x80?
+C 0x8521 si: saca su periodo de la tabla, con el transporte de la voz
+C 0x8524 A - 0x80
+C 0x8526 la rutina de cada orden, de 0x80 a 0x8E
+C 0x8529 HL, la palabra A de la tabla HL
+C 0x852c salta a donde diga HL
+C 0x852d guarda A y banderas mientras llama a transporte_de_la_voz
+C 0x852e HL, donde se guarda
+C 0x8531 A y banderas otra vez: el periodo del PSG para cada nota, 96
+C 0x8533 el periodo del PSG para cada nota, 96
+C 0x8536 HL, la palabra A de la tabla HL
+C 0x8539 guarda el periodo
+C 0x853c guarda el periodo, byte alto
+C 0x853f BC, uno mas
+C 0x8540 si hay tono o ruido
+C 0x8543 pone los bits de esta voz en el registro 7
+C 0x8546 carga las dos partes de la envolvente de volumen
+C 0x8549 lo que suma la envolvente al volumen, a cero
+C 0x854d carga las tres partes de la envolvente de tono
+C 0x8550 lo que suma la envolvente al periodo, a cero
+C 0x8554 lo que suma al periodo, byte alto, a cero
+C 0x8558 guarda por donde va la partitura
+C 0x855b guarda por donde va, byte alto
+C 0x855e la duracion de las notas
+C 0x8561 la duracion, byte alto
+C 0x8564 guarda lo que queda de la nota
+C 0x8567 guarda lo que queda, byte alto
+C 0x856a lo que queda de la nota
+C 0x856d lo que queda, byte alto
+C 0x8570 HL, al byte de antes
+C 0x8571 guarda lo que queda de la nota
+C 0x8574 guarda lo que queda, byte alto
+C 0x8577 IX pasa a IY
+C 0x8579 y ya esta en IY
+C 0x857f espera del volumen
+C 0x8582 espera del volumen: es cero?
+C 0x8583 si: adelante, a 0x858C: escalones de volumen que quedan
+C 0x8585 espera del volumen - 1
+C 0x8586 guarda espera del volumen
+C 0x858a adelante, a 0x85AD: mira el bit 0: que envolventes dan vueltas
+C 0x858c escalones de volumen que quedan
+C 0x858f escalones de volumen que quedan: es cero?
+C 0x8590 si: adelante, a 0x85A8
+C 0x8592 escalones de volumen que quedan - 1
+C 0x8593 guarda escalones de volumen que quedan
+C 0x8596 lo que suma la envolvente al volumen
+C 0x8599 lo que suma cada escalon de volumen
+C 0x859c guarda lo que suma la envolvente al volumen
+C 0x859f cuadros por escalon de volumen
+C 0x85a2 guarda espera del volumen
+C 0x85a6 adelante, a 0x85AD: mira el bit 0: que envolventes dan vueltas
+C 0x85a8 IY al byte siguiente
+C 0x85ab no: una de las dos partes de la envolvente de volumen
+C 0x85ae A es cero?
+C 0x85af no: adelante, a 0x85B8: espera del tono
+C 0x85b1 mira el bit 0: que envolventes dan vueltas
+C 0x85b5 carga las dos partes de la envolvente de volumen
+C 0x85b8 IX pasa a IY
+C 0x85ba y ya esta en IY
+C 0x85c0 espera del tono
+C 0x85c3 espera del tono: es cero?
+C 0x85c4 si: adelante, a 0x85CD: escalones de tono que quedan
+C 0x85c6 espera del tono - 1
+C 0x85c7 guarda espera del tono
+C 0x85cb adelante, a 0x8618: mira el bit 1: que envolventes dan vueltas
+C 0x85cd escalones de tono que quedan
+C 0x85d0 escalones de tono que quedan: es cero?
+C 0x85d1 si: adelante, a 0x8613
+C 0x85d3 escalones de tono que quedan - 1
+C 0x85d4 guarda escalones de tono que quedan
+C 0x85d7 lo que suma cada escalon de tono
+C 0x85da lo que suma cada escalon de tono: es cero?
+C 0x85db si el escalon es positivo, lo suma tal cual
+C 0x85de lo que suma cada escalon de tono
+C 0x85e2 lo que suma cada escalon de tono + 1
+C 0x85e3 lo que suma cada escalon de tono, a E
+C 0x85e4 lo que suma la envolvente al periodo
+C 0x85e7 lo que suma la envolvente al periodo - lo que suma cada escalon de tono
+C 0x85e8 guarda lo que suma la envolvente al periodo
+C 0x85eb lo que suma al periodo, byte alto
+C 0x85ee lo que suma al periodo, byte alto - 0, con el acarreo
+C 0x85f0 lo que suma al periodo, byte alto: solo los bits de 0x0F
+C 0x85f2 guarda lo que suma al periodo, byte alto
+C 0x85f5 adelante, a 0x860A: cuadros por escalon de tono
+C 0x85f7 lo que suma la envolvente al periodo
+C 0x85fa lo que suma cada escalon de tono
+C 0x85fd guarda lo que suma la envolvente al periodo
+C 0x8600 lo que suma al periodo, byte alto
+C 0x8603 lo que suma al periodo, byte alto + 0, con el acarreo
+C 0x8605 lo que suma al periodo, byte alto: solo los bits de 0x0F
+C 0x8607 guarda lo que suma al periodo, byte alto
+C 0x860a cuadros por escalon de tono
+C 0x860d guarda espera del tono
+C 0x8611 adelante, a 0x8618: mira el bit 1: que envolventes dan vueltas
+C 0x8613 IY al byte siguiente
+C 0x8616 no: una de las tres partes de la envolvente de tono
+C 0x8619 A es cero?
+C 0x861a no: volumen y periodo de esta voz, a la copia de los registros
+C 0x861c mira el bit 1: que envolventes dan vueltas
+C 0x8620 carga las tres partes de la envolvente de tono
+C 0x8623 BC otra vez: el volumen
+C 0x8624 DE otra vez: el volumen
+C 0x8625 HL otra vez: el volumen
+C 0x8626 el volumen
+C 0x8629 lo que suma la envolvente al volumen
+C 0x862c el volumen: solo los bits de 0x0F
+C 0x862e lo guarda donde apunta HL: lo que suma la envolvente al volumen
+C 0x862f el periodo
+C 0x8632 lo que suma la envolvente al periodo
+C 0x8635 lo guarda donde apunta DE: lo que suma la envolvente al periodo
+C 0x8636 DE al byte siguiente, que es el que toca
+C 0x8637 el periodo, byte alto
+C 0x863a lo que suma al periodo, byte alto
+C 0x863d lo guarda donde apunta DE: lo que suma al periodo, byte alto
+C 0x863e DE al byte siguiente, para la proxima
+C 0x863f guarda DE: hace falta para otra cosa
+C 0x8640 46: para sumarlo
+C 0x8643 IX, 46 mas: a lo que sigue
+C 0x8645 DE otra vez, como en 0x863F
+C 0x8646 A y banderas otra vez, como en 0x84FF
+C 0x8648 HL al byte siguiente, para la proxima
+C 0x864a no: descuenta su nota y, si se acaba, lee la siguiente
+C 0x864d las cuentas del ruido
+C 0x8655 espera del ruido
+C 0x8658 espera del ruido: es cero?
+C 0x8659 si: adelante, a 0x8662: escalones del ruido que quedan
+C 0x865b espera del ruido - 1
+C 0x865c guarda espera del ruido
+C 0x8660 adelante, a 0x8683: que envolventes se repiten
+C 0x8662 escalones del ruido que quedan
+C 0x8665 escalones del ruido que quedan: es cero?
+C 0x8666 si: adelante, a 0x867E
+C 0x8668 escalones del ruido que quedan - 1
+C 0x8669 guarda escalones del ruido que quedan
+C 0x866c lo que suma su envolvente
+C 0x866f lo que suma cada escalon de ruido
+C 0x8672 guarda lo que suma su envolvente
+C 0x8675 cuadros por escalon de ruido
+C 0x8678 guarda espera del ruido
+C 0x867c adelante, a 0x8683: que envolventes se repiten
+C 0x867e IY al byte siguiente
+C 0x8681 no: mueve el periodo del ruido
+C 0x8684 A es cero?
+C 0x8685 no: adelante, a 0x868F: el ruido de base
+C 0x8687 que envolventes se repiten
+C 0x868a bit 2 de que envolventes se repiten?
+C 0x868c carga las dos partes de la envolvente del ruido
+C 0x868f el ruido de base
+C 0x8692 el ruido de base, a E
+C 0x8693 lo que suma su envolvente
+C 0x8696 lo que suma su envolvente + el ruido de base
+C 0x8697 guarda el periodo del ruido
+C 0x869a los once primeros registros, de la copia al PSG
+C 0x869d A y banderas otra vez, como en 0x84F1
+C 0x869e fin de envolvente_del_ruido
+C 0x869f guarda IX: hace falta para otra cosa (cuadros por escalon de volumen)
+C 0x86a3 cuadros por escalon de volumen
+C 0x86a6 guarda espera del volumen
+C 0x86a9 cuantos escalones de volumen
+C 0x86ac guarda escalones de volumen que quedan
+C 0x86af IX al byte siguiente
+C 0x86b2 no: atras, a 0x86A3: cuadros por escalon de volumen
+C 0x86b4 IX otra vez, como en 0x869F
+C 0x86b6 fin de arranca_el_volumen
+C 0x86b9 guarda IX: hace falta para otra cosa (cuadros por escalon de tono)
+C 0x86bb cuadros por escalon de tono
+C 0x86be guarda espera del tono
+C 0x86c1 cuantos escalones de tono
+C 0x86c4 guarda escalones de tono que quedan
+C 0x86c7 IX al byte siguiente
+C 0x86ca no: atras, a 0x86BB: cuadros por escalon de tono
+C 0x86cc IX otra vez, como en 0x86B9
+C 0x86ce fin de arranca_el_tono
+C 0x86d1 guarda IY: hace falta para otra cosa (las cuentas del ruido)
+C 0x86d3 las cuentas del ruido
+C 0x86d7 cuadros por escalon de ruido
+C 0x86da guarda espera del ruido
+C 0x86dd cuantos escalones de ruido
+C 0x86e0 guarda escalones del ruido que quedan
+C 0x86e3 IY al byte siguiente
+C 0x86e6 no: atras, a 0x86D7: cuadros por escalon de ruido
+C 0x86e8 IY otra vez, como en 0x86D1
+C 0x86ea fin de arranca_el_ruido
+C 0x86eb BC, uno mas
+C 0x86ed guarda el volumen
+C 0x86f0 BC, uno mas
+C 0x86f1 una nota, o una orden si el byte pasa de 0x7F
+C 0x86f4 BC, uno mas
+C 0x86f6 el tempo
+C 0x86fc HL = A por DE
+C 0x86ff guarda la duracion de las notas
+C 0x8702 guarda la duracion, byte alto
+C 0x8705 BC, uno mas
+C 0x8706 una nota, o una orden si el byte pasa de 0x7F
+C 0x8709 BC, uno mas
+C 0x870b A: solo los bits de 9
+C 0x870d guarda si hay tono o ruido
+C 0x8710 BC, uno mas
+C 0x8711 una nota, o una orden si el byte pasa de 0x7F
+C 0x8714 IX pasa a HL
+C 0x8716 y ya esta en HL
+C 0x8717 A a cero, y sin acarreo
+C 0x8718 46 vueltas
+C 0x871a lo guarda donde apunta HL
+C 0x871b HL al byte siguiente, para la proxima
+C 0x871c repite desde 0x871A, 46 vueltas: que voz es
+C 0x871e que voz es
+C 0x8721 que voz lleva el ruido
+C 0x8724 que voz es, comparado, bit a bit, con que voz lleva el ruido
+C 0x8725 no: volumen y periodo de esta voz, a la copia de los registros
+C 0x8728 las cuentas del ruido
+C 0x872e 10 bytes
+C 0x8731 lo guarda en las cuentas del ruido
+C 0x8732 copia las cuentas del ruido
+C 0x8734 DE al byte siguiente, que es el que toca
+C 0x8735 lo guarda donde apunta DE
+C 0x8736 volumen y periodo de esta voz, a la copia de los registros
+C 0x8739 BC, uno mas
+C 0x873b guarda BC mientras llama a multiplica y divide
+C 0x873f HL = A por DE
+C 0x8745 HL pasa a DE
+C 0x8746 y ya esta en DE
+C 0x8747 BC entre DE
+C 0x874b guarda el tempo
+C 0x874e BC otra vez, como en 0x873B
+C 0x874f BC, uno mas
+C 0x8750 una nota, o una orden si el byte pasa de 0x7F
+C 0x8753 BC, uno mas
+C 0x8755 guarda A y banderas mientras llama a arranca_el_ruido
+C 0x8756 A: solo los bits de 0x1F
+C 0x8758 guarda el ruido de base
+C 0x875b carga las dos partes de la envolvente del ruido
+C 0x875e A y banderas otra vez: salta
+C 0x875f BC, uno mas
+C 0x8760 sin acarreo
+C 0x8761 salta: una nota, o una orden si el byte pasa de 0x7F
+C 0x8764 enciende el canal y arranca las envolventes
+C 0x8767 BC, uno mas
+C 0x8768 guarda por donde va y pone la duracion
+C 0x876b el principio de la partitura
+C 0x876e el principio, byte alto
+C 0x8771 guarda por donde va la partitura
+C 0x8774 guarda por donde va, byte alto
+C 0x8777 una nota, o una orden si el byte pasa de 0x7F
+C 0x877a BC, uno mas
+C 0x877c BC, uno mas
+C 0x8780 guarda A y banderas mientras llama a multiplica
+C 0x8782 guarda DE mientras llama a multiplica
+C 0x8783 el tempo
+C 0x8789 HL = A por DE
+C 0x878c DE otra vez, como en 0x8782
+C 0x878d HL + DE
+C 0x878e HL pasa a DE, y al reves
+C 0x878f BC, uno mas
+C 0x8790 A y banderas otra vez: la duracion de las notas
+C 0x8792 no: atras, a 0x8780: el tempo
+C 0x8794 guarda la duracion de las notas
+C 0x8797 guarda la duracion, byte alto
+C 0x879a una nota, o una orden si el byte pasa de 0x7F
+C 0x879d BC, uno mas
+C 0x87a0 que envolventes dan vueltas
+C 0x87a3 guarda que envolventes dan vueltas
+C 0x87a6 que envolventes se repiten
+C 0x87a9 que envolventes se repiten, junto con E
+C 0x87aa guarda que envolventes se repiten
+C 0x87ad BC, uno mas
+C 0x87ae una nota, o una orden si el byte pasa de 0x7F
+C 0x87b1 BC, uno mas
+C 0x87b2 quita el bit 0: que envolventes dan vueltas
+C 0x87b6 quita el bit 1: que envolventes dan vueltas
+C 0x87be HL = A por DE
+C 0x87c1 los diez de la musica
+C 0x87c4 HL + los diez de la musica
+C 0x87c5 guarda IX: hace falta para otra cosa (cuantos escalones de volumen)
+C 0x87c9 lee el byte que toca: cuantos escalones de volumen
+C 0x87ca guarda cuantos escalones de volumen
+C 0x87cd HL al byte siguiente, para la proxima
+C 0x87ce IX al byte siguiente: espera del volumen, a cero
+C 0x87d1 no: atras, a 0x87C9: cuantos escalones de volumen
+C 0x87d4 IX otra vez: espera del volumen, a cero
+C 0x87d6 BC, uno mas
+C 0x87d7 espera del volumen, a cero
+C 0x87db espera del volumen, parte 2, a cero
+C 0x87df espera del tono, a cero
+C 0x87e3 espera del tono, parte 2, a cero
+C 0x87e7 espera del tono, parte 3, a cero
+C 0x87eb lo que suma la envolvente al volumen, a cero
+C 0x87ef lo que suma la envolvente al periodo, a cero
+C 0x87f3 lo que suma al periodo, byte alto, a cero
+C 0x87f7 una nota, o una orden si el byte pasa de 0x7F
+C 0x87fa BC, uno mas
+C 0x87fb que envolventes se repiten
+C 0x87fe quita el bit 2 de que envolventes se repiten
+C 0x8800 guarda que envolventes se repiten
+C 0x8807 HL = A por DE
+C 0x880a dos, de seis bytes
+C 0x880d HL + dos, de seis bytes
+C 0x880e las cuentas del ruido
+C 0x8812 espera del ruido, a cero
+C 0x8816 espera del ruido, parte 2, a cero
+C 0x881c lee el byte que toca: cuantos escalones de ruido
+C 0x881d guarda cuantos escalones de ruido
+C 0x8820 HL al byte siguiente, para la proxima
+C 0x8821 IY al byte siguiente
+C 0x8824 no: atras, a 0x881C: cuantos escalones de ruido
+C 0x8826 A a cero, para lo que suma su envolvente
+C 0x8827 guarda lo que suma su envolvente
+C 0x882a BC, uno mas
+C 0x882b que voz es
+C 0x882e guarda que voz lleva el ruido
+C 0x8831 una nota, o una orden si el byte pasa de 0x7F
+C 0x8834 guarda DE: hace falta para otra cosa (que voz es)
+C 0x8839 que voz es
+C 0x883c que voz es - 1
+C 0x883d ya esta en el bit de esta voz
+C 0x8840 acarreo: mezcla_del_canal dice que no
+C 0x8841 E: a la izquierda, con el acarreo
+C 0x8843 D: x 2
+C 0x8845 atras, a 0x883C: ya esta en el bit de esta voz
+C 0x8847 la mezcla de los canales
+C 0x884a la mezcla de los canales, junto con D
+C 0x884b la mezcla de los canales, solo lo comun con E
+C 0x884c guarda la mezcla de los canales
+C 0x884f DE otra vez, como en 0x8834
+C 0x8850 fin de mezcla_del_canal
+C 0x8851 que voz es
+C 0x8854 BC, uno mas
+C 0x8855 dos bytes por voz
+C 0x8856 que voz es + que voz es, a L
+C 0x885a BC, uno mas
+C 0x885b por donde seguir tras cada frase, y el transporte de cada voz
+C 0x885e HL + por donde seguir tras cada frase
+C 0x885f guarda C en por donde seguir tras cada frase
+C 0x8860 HL al byte siguiente, que es el que toca
+C 0x8861 guarda B en por donde seguir tras cada frase
+C 0x8862 donde empieza cada una
+C 0x8865 HL, la palabra A de la tabla HL
+C 0x886a una nota, o una orden si el byte pasa de 0x7F
+C 0x886d que voz es
+C 0x8870 x 2: que voz es
+C 0x8871 que voz es + que voz es, a L
+C 0x8874 por donde seguir tras cada frase, y el transporte de cada voz
+C 0x8877 HL + por donde seguir tras cada frase
+C 0x8878 C, byte bajo de la direccion leida
+C 0x8879 HL al byte siguiente, que es el que toca
+C 0x887a B, byte alto de la direccion leida
+C 0x887b una nota, o una orden si el byte pasa de 0x7F
+C 0x887e BC, uno mas
+C 0x887f HL, donde se guarda
+C 0x8883 BC, uno mas
+C 0x8884 lo guarda donde apunta HL: HL, donde se guarda
+C 0x8885 una nota, o una orden si el byte pasa de 0x7F
+C 0x8888 que voz es
+C 0x888b que voz es, a L
+C 0x888e 30099 menos, al sumarlo
+C 0x8891 HL + 30099 menos, al sumarlo
+C 0x8892 fin de transporte_de_la_voz
+C 0x8896 mira si A es cero
+C 0x8897 sale de multiplica si es cero
+C 0x8898 guarda BC: el bucle lo gasta
+C 0x8899 8 vueltas
+C 0x889b A: entre 2
+C 0x889d no: adelante, a 0x88A0
+C 0x889f HL + DE
+C 0x88a0 E: x 2
+C 0x88a2 D: a la izquierda, con el acarreo
+C 0x88a4 repite desde 0x889B, 8 vueltas
+C 0x88a6 BC otra vez, como en 0x8898
+C 0x88a7 fin de multiplica
+C 0x88a8 guarda A y banderas: el bucle lo gasta
+C 0x88ad 16 vueltas
+C 0x88af C: a la izquierda, con el acarreo
+C 0x88b1 A: a la izquierda, con el acarreo
+C 0x88b2 HL + HL
+C 0x88b4 HL - DE
+C 0x88b6 no: adelante, a 0x88B9
+C 0x88b8 HL + DE
+C 0x88b9 el acarreo, del reves: ahora avisa de lo contrario
+C 0x88ba repite desde 0x88AF, 16 vueltas
+C 0x88bc C: a la izquierda, con el acarreo
+C 0x88be A: a la izquierda, con el acarreo
+C 0x88c0 A y banderas otra vez, como en 0x88A8
+C 0x88c1 fin de divide
+C 0x88c2 guarda A y banderas: hace falta para otra cosa (dos bytes por elemento)
+C 0x88c3 dos bytes por elemento
+C 0x88c6 no: adelante, a 0x88C9
+C 0x88c9 lee el byte que toca
+C 0x88ca HL al byte siguiente, que es el que toca
+C 0x88cd A y banderas otra vez, como en 0x88C2
+C 0x88ce fin de elemento_de_la_tabla
+C 0x88cf la copia de los registros del PSG
+C 0x88d4 once registros
+C 0x88d6 guarda A y banderas: hace falta para otra cosa (elige el registro del PSG)
+C 0x88d7 C, de la copia de los registros del PSG
+C 0x88d8 elige el registro del PSG
+C 0x88da la copia de los registros del PSG, a A
+C 0x88db su valor
+C 0x88dd A y banderas otra vez, como en 0x88D6
+C 0x88df HL al byte siguiente de la copia de los registros del PSG
+C 0x88e0 once registros - 1
+C 0x88e1 no: atras, a 0x88D6: elige el registro del PSG
+C 0x88e3 fin de manda_al_psg
+L 0x80ed saca_un_tercio_1
+L 0x80f6 saca_un_tercio_2
+L 0x8110 saca_los_colores_1
+L 0x8119 saca_los_colores_2
+L 0x8120 saca_los_colores_3
+L 0x8159 el_pianista_1
+L 0x8174 las_bailarinas_1
+L 0x818f el_camarero_1
+L 0x81ae la_jarra_1
+L 0x81d9 pega_un_dibujo_1
+L 0x81de pega_un_dibujo_2
+L 0x83a8 copia_el_dibujo_1
+L 0x83ed escribe_final_1
+L 0x8409 rellena_vram_final_1
+L 0x8418 copia_a_vram_final_1
+L 0x84cf interrupcion_final_1
+L 0x84e2 prepara_la_voz_1
+L 0x858c paso_de_volumen_1
+L 0x85a8 paso_de_volumen_2
+L 0x85ad paso_de_volumen_3
+L 0x85b8 paso_de_volumen_4
+L 0x85cd paso_de_tono_1
+L 0x85f7 paso_de_tono_2
+L 0x860a paso_de_tono_3
+L 0x8613 paso_de_tono_4
+L 0x8618 paso_de_tono_5
+L 0x8662 envolvente_del_ruido_1
+L 0x867e envolvente_del_ruido_2
+L 0x8683 envolvente_del_ruido_3
+L 0x868f envolvente_del_ruido_4
+L 0x86a3 arranca_el_volumen_1
+L 0x86bb arranca_el_tono_1
+L 0x86d7 arranca_el_ruido_1
+L 0x871a orden_fin_1
+L 0x8780 orden_ligadura_1
+L 0x87c9 orden_instrumento_1
+L 0x881c orden_instrumento_de_ruido_1
+L 0x883c mezcla_del_canal_1
+L 0x8847 mezcla_del_canal_2
+L 0x889b multiplica_1
+L 0x88a0 multiplica_2
+L 0x88af divide_1
+L 0x88b9 divide_2
+L 0x88c9 elemento_de_la_tabla_1
+L 0x88d6 manda_al_psg_1

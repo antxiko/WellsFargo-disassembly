@@ -1,0 +1,26 @@
+# Generado por tools/anota.py a partir de src/paginas.mano. No se edita.
+L 0xCC3E ranura_de_la_pagina_0 La que encontro ranuras.asm
+L 0xCC43 ranura_de_la_pagina_1 La que encontro ranuras.asm
+L 0xCC48 ranura_de_la_pagina_2 La que encontro ranuras.asm
+L 0xCC5D cambia_esa_ranura Con su subranura
+D 0xCC2F 0xCC3E suelto_CC2F Las otras tres entradas de lo que sigue, para las ranuras de antes
+C 0xcc3e la tabla que dejo ranuras.asm
+C 0xcc41 los bits de la pagina 0
+C 0xcc43 la tabla que dejo ranuras.asm
+C 0xcc46 los bits de la pagina 1
+C 0xcc48 la tabla que dejo ranuras.asm
+C 0xcc4b los bits de la pagina 2
+C 0xcc4d los dos bits de esa pagina
+C 0xcc51 con su subranura
+C 0xcc53 los dos bits de esa pagina
+C 0xcc57 con su subranura
+C 0xcc59 los dos bits de esa pagina
+C 0xcc5d sin interrupciones: va a usar la pila o el VDP
+C 0xcc5e lee la tabla que dejo ranuras.asm
+C 0xcc6b lee la tabla que dejo ranuras.asm
+C 0xcc6e las ranuras de las cuatro paginas
+C 0xcc72 las ranuras de las cuatro paginas
+C 0xcc74 fin de cambia_esa_ranura
+L 0xcc4d ranura_de_la_pagina_2_1
+L 0xcc53 ranura_de_la_pagina_2_2
+L 0xcc59 ranura_de_la_pagina_2_3

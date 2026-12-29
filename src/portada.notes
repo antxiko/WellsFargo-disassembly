@@ -1,0 +1,88 @@
+# Generado por tools/anota.py a partir de src/portada.mano. No se edita.
+L 0x84D0 pinta_la_portada Los colores en negro, los puntos y luego los colores
+L 0x850A color_al_msx Del color del Spectrum al del MSX
+L 0x8531 rellena_vram BC bytes de A, desde HL
+L 0x8541 copia_a_vram BC bytes de HL, a DE
+L 0x8553 apunta_a_la_vram Para escribir en HL
+D 0x8562 0x8572 colores_del_spectrum El color del MSX para cada uno, sin brillo y con brillo
+D 0x8572 0x9D72 puntos_de_la_portada Por casillas, ocho bytes cada una; abajo a la izquierda firma KANTXO DESIGN
+D 0x9D72 0xA072 colores_de_la_portada Uno por casilla, del Spectrum
+D 0xA072 0xA08D restos_A072 E1 FB C9 y relleno: detras de los colores ya no se lee nada
+C 0x84d0 sin interrupciones mientras: los colores
+C 0x84d1 los colores
+C 0x84d4 casi todos: faltan los ocho ultimos
+C 0x84d7 negro sobre negro, para que no se vea pintar
+C 0x84d9 en negro
+C 0x84dc los puntos
+C 0x84df los puntos de la portada
+C 0x84e2 6.144 bytes
+C 0x84e5 BC bytes de HL, a DE
+C 0x84e8 768 casillas
+C 0x84eb los colores de la VRAM
+C 0x84ee los colores de la portada, uno por casilla
+C 0x84f1 guarda BC mientras llama a color_al_msx y rellena_vram
+C 0x84f2 el del Spectrum
+C 0x84f3 en colores del MSX
+C 0x84f6 HL al byte siguiente, para la proxima
+C 0x84f7 el mismo en las ocho lineas de la casilla
+C 0x84fa HL pasa a DE: el mismo en las ocho lineas de la casilla
+C 0x84fb guarda BC mientras llama a rellena_vram
+C 0x84fc BC bytes de A, desde HL
+C 0x84ff BC otra vez: la casilla siguiente
+C 0x8500 la casilla siguiente
+C 0x8501 HL pasa a DE: la casilla siguiente
+C 0x8502 BC otra vez, como en 0x84F1
+C 0x8503 BC, una vuelta menos
+C 0x8504 queda algo en BC?
+C 0x8505 cero si los dos bytes de BC lo son
+C 0x8506 no: atras, a 0x84F1: el del Spectrum
+C 0x8509 fin de pinta_la_portada
+C 0x850a guarda HL: hace falta para otra cosa (la tinta, de 0 a 7)
+C 0x850b guarda BC: hace falta para otra cosa (la tinta, de 0 a 7)
+C 0x850d la tinta, de 0 a 7
+C 0x8511 el papel y el brillo
+C 0x8513 entre 8: el papel y el brillo
+C 0x8514 entre 8: el papel y el brillo
+C 0x8515 entre 8: el papel y el brillo
+C 0x8517 solo el brillo
+C 0x8519 la tinta, con su brillo
+C 0x851c el color del MSX para cada uno, sin brillo y con brillo
+C 0x8522 el color del MSX para cada uno, sin brillo y con brillo
+C 0x8528 lee el byte que toca: la tinta va en los cuatro bits de arriba
+C 0x8529 la tinta va en los cuatro bits de arriba
+C 0x852a segundo de los cuatro sitios
+C 0x852b tercero
+C 0x852c y cuarto
+C 0x852e BC otra vez, como en 0x850B
+C 0x852f HL otra vez, como en 0x850A
+C 0x8530 fin de color_al_msx
+C 0x8531 sin interrupciones mientras: para escribir en HL
+C 0x8532 guarda A y banderas mientras llama a apunta_a_la_vram
+C 0x8533 para escribir en HL
+C 0x8536 A y banderas otra vez: a la VRAM
+C 0x8538 a la VRAM
+C 0x853b no: atras, a 0x8538: a la VRAM
+C 0x853d repite desde 0x8538, B vueltas: a la VRAM
+C 0x8540 fin de rellena_vram
+C 0x8541 sin interrupciones mientras: para escribir en HL
+C 0x8542 HL pasa a DE, y al reves
+C 0x8543 para escribir en HL
+C 0x8546 HL pasa a DE: para escribir en HL
+C 0x8547 lee el byte que toca: a la VRAM
+C 0x8548 a la VRAM
+C 0x854a HL al byte siguiente, para la proxima
+C 0x854b BC, una vuelta menos
+C 0x854c queda algo en BC?
+C 0x854d cero si los dos bytes de BC lo son
+C 0x854e no: atras, a 0x8547: a la VRAM
+C 0x8552 fin de copia_a_vram
+C 0x8553 guarda A y banderas: hace falta para otra cosa (al VDP)
+C 0x8555 al VDP
+C 0x855c al VDP
+C 0x855e tiempo muerto: el VDP no va mas deprisa
+C 0x855f tiempo muerto: el VDP no va mas deprisa
+C 0x8560 A y banderas otra vez, como en 0x8553
+C 0x8561 fin de apunta_a_la_vram
+L 0x84f1 pinta_la_portada_1
+L 0x8538 rellena_vram_1
+L 0x8547 copia_a_vram_1

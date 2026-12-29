@@ -1,0 +1,20 @@
+80a0 el paso de la escena
+80a2 por donde va la lista del pianista
+80a4 por donde va la lista de las bailarinas
+80a6 por donde va la lista de la jarra
+80a8 por donde va la lista del camarero
+80c6 el primer paso de la rutina de sacar los puntos: un call que pasa a ser un jp
+81eb el alto del dibujo
+81ec el ancho del dibujo
+89c2 que voz es
+89c3 el tempo
+89c4 la copia de los registros del PSG
+89ca el periodo del ruido
+89cb la mezcla de los canales
+89cc la copia de los volumenes
+89cf las fichas de las voces
+8a59 las cuentas del ruido
+8a63 que envolventes se repiten
+8a64 el ruido de base
+8a65 lo que suma su envolvente
+8a66 que voz lleva el ruido

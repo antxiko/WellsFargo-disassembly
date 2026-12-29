@@ -1,0 +1,3 @@
+0x4A38  # jp del cargador
+0x4A75  # la rutina de leer: se entra por el original, en 0xCB77, y su jp de 0x4AE9 trae aqui
+0x4B1E  # el final de la lectura, lo mete en la pila

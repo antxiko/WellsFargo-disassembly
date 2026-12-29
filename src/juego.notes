@@ -1,0 +1,4702 @@
+# Generado por tools/anota.py a partir de src/juego.mano. No se edita.
+L 0xA784 arranque La pantalla, el menu, el marco y la primera fase
+L 0xA7A3 vuelta_principal Todo lo que pasa en una vuelta: catorce cuadros de los de 50 por segundo
+L 0xA8AB prepara_la_fase Las listas de la primera fase, y nadie a la vista
+L 0xA8DC fichas_del_principio El coche, los caballos, las ruedas y los dos hombres en su sitio
+L 0xA950 ensenia_los_creditos Si nadie toca nada en el menu
+L 0xA955 espera_mirando_teclas Copia la memoria sobre si misma 64 veces, o hasta que se toque algo
+L 0xA96C menu Uno o dos jugadores, y jugar
+L 0xA99E un_jugador Elige teclado o joystick; los dos hombres hacen caso al mismo mando
+L 0xA9A8 espera_eleccion_1 Teclado, joystick o RETURN
+L 0xA9B5 confirma_1 Con RETURN; si no, otra vez a elegir
+L 0xA9DA teclado_para_el_1 Y su linea, en blanco
+L 0xA9EF joystick_para_el_1 Y su linea, en blanco
+L 0xAA04 dos_jugadores Primero elige el 1 y luego el 2
+L 0xAA12 espera_eleccion_2 Teclado, joystick o RETURN
+L 0xAA1F confirma_2 Con RETURN; si no, otra vez a elegir
+L 0xAA3E teclado_para_el_2 Y su linea, en blanco
+L 0xAA53 joystick_para_el_2 Y su linea, en blanco
+L 0xAA68 escribe_pulsa_enter PULSA ENTER PARA CONFIRMAR
+L 0xAA71 escribe_el_menu Las tres opciones
+L 0xAA8C escribe_los_creditos Quien lo hizo, el logotipo de Topo y el anio
+L 0xAB67 escribe_mandos_del_1 JUGADOR 1, teclado o joystick
+L 0xAB82 escribe_mandos_del_2 JUGADOR 2, teclado o joystick
+L 0xAC31 lee_1_o_2 Un bit de E por tecla
+L 0xAC3C lee_el_menu 1, 2 y 0
+L 0xAC53 mueve_la_sierra Las montanias del fondo, un punto a la izquierda y a la pantalla
+L 0xACCB saca_la_sierra 28 columnas de 16 lineas a la VRAM
+L 0xACF5 pinta_el_decorado Las casas, los arboles y las rocas: 32 columnas en el bufer
+L 0xAD6B sigue_en_la_pantalla_siguiente Si ese trozo era el ultimo de la suya
+L 0xAD80 avanza_el_decorado Una columna por vuelta; cada cuatro, un trozo. En la escena de la posta se tapa con un ret
+L 0xADB3 pantalla_siguiente Donde empiezan los trozos de la que viene detras
+L 0xADCA corre_media_casilla El bufer, cuatro puntos a la izquierda en los pasos impares. Nadie la llama
+L 0xADE5 pinta_una_figura La A en la columna C, de cuatro en cuatro puntos, y la linea B; mascara y puntos
+L 0xAE70 pinta_sin_mover La figura cae justa en su casilla
+L 0xAE95 sitio_en_el_bufer HL, la linea B y la columna C
+L 0xAEAC borra_el_camino Las 72 lineas de debajo del decorado, a cero y con la pila
+L 0xAEC6 mueve_el_suelo La tira de abajo, una baldosa de 16 puntos por vuelta, y a la pantalla
+L 0xAF3C saca_el_suelo Los puntos y los colores de la tira
+L 0xAF96 tira_siguiente Donde empiezan las baldosas de la que viene detras
+L 0xAFB0 copia_baldosa 16 lineas de dos bytes
+L 0xAFC1 copia_colores_de_baldosa Dos filas de dos
+L 0xAFD1 copia_trozo 32 lineas de cuatro bytes
+L 0xAFE6 copia_colores_de_trozo Cuatro filas de cuatro
+L 0xB05A pinta_colores Un rectangulo de la pantalla de un solo color
+L 0xB083 pinta_el_marco El marcador, las columnas de los lados y sus colores
+L 0xB142 jugadores_y_coche Lo que hace cada hombre, y luego se pinta todo el grupo
+L 0xB1A8 pinta_el_coche El coche, los caballos y las dos ruedas, con el bote si lo hay
+L 0xB2A6 pinta_a_los_hombres Al que toque y como este
+L 0xB338 pinta_al_que_cae O al que sale del coche
+L 0xB34A sube_al_techo El pistolero, encima del coche; un bote lo tira si no va tumbado
+L 0xB37F sube_al_pescante El cochero, delante
+L 0xB390 tumbado_en_el_techo Pegado al techo, aunque haya bote
+L 0xB3A0 altura_con_bote La linea del coche, o la que diga el bote
+L 0xB3DA matan_a_uno Una vida menos y empieza su caida; IY, quien
+L 0xB47A cae_el_muerto Mientras dura su caida
+L 0xB4A1 paso_de_la_caida Un sitio del guion por vuelta
+L 0xB4CE acaba_la_caida Si le quedan vidas, sale otro del coche
+L 0xB505 sale_el_relevo Por la portezuela; el que queda vivo coge el rifle si llevaba las riendas
+L 0xB56E ya_no_quedan Ese hombre no vuelve, y su puesto se queda vacio
+L 0xB58E trepa_el_relevo Mientras sube al pescante
+L 0xB5C0 paso_del_relevo Un sitio del guion por vuelta; al acabar es el cochero
+L 0xB604 primer_decorado Donde empieza la primera pantalla de la fase
+L 0xB61A primera_tira Donde empieza la primera tira del suelo
+L 0xB631 empieza_a_girar Busca el guion que va de donde apunta a donde quiere apuntar
+L 0xB641 guiones_desde_la_izquierda El pistolero apunta ahora a ese lado
+L 0xB646 guiones_desde_arriba_izquierda El pistolero apunta ahora a ese lado
+L 0xB64B guiones_desde_arriba El pistolero apunta ahora a ese lado
+L 0xB650 guiones_desde_arriba_derecha El pistolero apunta ahora a ese lado
+L 0xB655 guiones_desde_la_derecha El pistolero apunta ahora a ese lado
+L 0xB65A guiones_desde_abajo_derecha El pistolero apunta ahora a ese lado
+L 0xB65F guiones_desde_abajo El pistolero apunta ahora a ese lado
+L 0xB664 guiones_desde_abajo_izquierda El pistolero apunta ahora a ese lado
+L 0xB673 guion_elegido Lo guarda en su ficha, y ya mira hacia alli
+L 0xB67F hace_lo_que_estaba_haciendo Girar, cambiar de puesto, caer o salir del coche
+L 0xB7C2 cochero_1 Lee el mando del jugador 1 y lleva el coche
+L 0xB7CB cochero_2 Lee el mando del jugador 2 y lleva el coche
+L 0xB7D2 lleva_el_coche Derecha, izquierda, abajo y arriba, sin salirse del camino
+L 0xB824 pistolero_1 Lee el mando del jugador 1 y apunta
+L 0xB82D pistolero_2 Lee el mando del jugador 2 y apunta
+L 0xB834 apunta El arma va hacia donde se empuja el mando
+L 0xB846 apunta_o_dispara El disparo primero y la direccion despues
+L 0xB8A3 dispara Una bala por pulsacion; con el disparo apretado, se tumba
+L 0xB90A cambio_de_puesto Con la C, el que se ha quedado solo pasa de las riendas al rifle, o al reves
+L 0xB941 mando_del_1 El que se eligio en el menu
+L 0xB945 mando_del_2 El que se eligio en el menu
+L 0xB949 empieza_el_cambio De cochero a pistolero o al reves
+L 0xB99F paso_del_cambio Anda por encima del coche hasta el otro puesto
+L 0xB9ED mueve_las_balas Las cinco, y las pinta
+L 0xBA64 sigue_en_la_ventana Con acarreo si se ve
+L 0xBA70 azar Del registro R y de lo que haya en la memoria
+L 0xBA81 pon_un_bache Una piedra o un hoyo por la derecha, de vez en cuando
+L 0xBAE9 baches_de_detras Los mueve y pinta los que caen detras del coche
+L 0xBB46 baches_de_delante Los que pasan por delante del coche
+L 0xBB7E pon_un_bandido Por la derecha, si el trozo que entra deja sitio: arena o el costado de una casa
+L 0xBBDC bandido_de_a_pie Se queda atras con el decorado y dispara
+L 0xBC50 dispara_el_bandido Si hay sitio para otra bala
+L 0xBC8A pon_un_jinete El primero, por la izquierda
+L 0xBD0B jinete_1 Avanza, se retira, dispara, y se pinta si va detras del coche
+L 0xBE1D jinete_1_delante Se pinta si va mas abajo que el coche
+L 0xBE73 pon_otro_jinete El segundo, que cruza de lado a lado
+L 0xBEF9 jinete_2 Cruza la ventana disparando, y se pinta si va detras del coche
+L 0xBFB0 jinete_2_delante Se pinta si va mas abajo que el coche
+L 0xBFF2 dispara_el_jinete Si hay sitio para otra bala
+L 0xC02A coche_contra_baches El bote y dos rayas menos del coche
+L 0xC08A aparta_al_jinete Que no se meta por en medio del coche
+L 0xC0AC balas_contra_todos Las dos nuestras contra bandidos; las tres suyas contra los hombres
+L 0xC1EA bala_contra_hombre Si le da y no esta tumbado, lo matan
+L 0xC230 jinete_muerto El hombre cae y el caballo se escapa hacia delante
+L 0xC290 una_raya_menos Borra una linea del dibujo del coche del marcador
+L 0xC2B8 partida_nueva Vidas, puntos y el coche del marcador
+L 0xC2ED marcador Siete puntos por pantalla de camino, las vidas y los puntos
+L 0xC32C pinta_dos_cifras En BCD
+L 0xC343 segunda_cifra Y deja el byte como estaba
+L 0xC356 suma_los_puntos Y el record, si lo pasa
+L 0xC394 pinta_los_puntos Los de la partida y los del record
+L 0xC3A5 cinco_cifras La primera no se pinta
+L 0xC3BA galope_y_final Vuelve a poner el galope si un disparo lo ha cortado, y mira si quedan vidas
+L 0xC3DE os_han_eliminado TE HAN ELIMINADO y al menu
+L 0xC43B el_coche_se_rompe Las ruedas se van solas y los caballos siguen sin el; PRUEBA OTRA VEZ
+L 0xC55D espera_larga Cinco cuentas de 65536
+L 0xC582 ya_no_se_pinta Se ha salido de la ventana
+L 0xC661 pinta_el_fondo La sierra, el decorado, el camino vacio y el suelo
+L 0xC66D has_ganado Ofrece cargar el final o empezar de nuevo
+L 0xC720 carga_el_final 16.384 bytes de la cinta, y a ejecutarlos
+L 0xC730 lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX
+L 0xC746 espera_el_tono Hasta oirlo
+L 0xC769 busca_el_sincronismo El pulso corto
+L 0xC7B2 dos_flancos Mide un pulso entero
+L 0xC7B6 un_flanco Mide medio pulso y cambia el borde
+L 0xC7D9 fin_de_lectura Apaga el motor y repone el borde
+L 0xC7E8 llega_a_la_posta Lleva el coche al medio, y empieza la escena
+L 0xC829 escena_de_la_posta 254 pasos: bajan, cambian los caballos y suben otros
+L 0xC8D0 fase_siguiente Dos vidas mas a cada uno, el coche como nuevo y el letrero del nivel
+L 0xC92D prepara_la_escena Donde empieza el guion de cada personaje
+L 0xC96A paso_del_guion Figura, columna y linea; si se acaba, vuelve a quien llamo al personaje
+L 0xC98F baja_el_viajero Desde el paso 52
+L 0xC99B sube_el_viajero_1 Desde el paso 170
+L 0xC9A7 sube_el_viajero_2 Desde el paso 200
+L 0xC9B3 sube_el_viajero_3 Desde el paso 212
+L 0xC9BF los_caballos_en_la_escena Parados y, desde el paso 68, camino de la cuadra
+L 0xC9CB caballos_de_refresco Desde el paso 134
+L 0xC9D7 mozo_que_se_los_lleva Desde el paso 68
+L 0xC9E5 mozo_que_los_trae Desde el paso 144
+L 0xC9F1 portezuela_abierta Siempre en el mismo sitio
+L 0xC9FA se_baja_el_cochero El que lleve las riendas
+L 0xCA1B se_baja_el_pistolero El que lleve el rifle
+L 0xCA3C coche_parado Con las ruedas quietas
+L 0xDBA0 prepara_la_pantalla SCREEN 2 en columnas
+L 0xDBB1 registros_del_vdp Los ocho
+L 0xDBCC borra_los_puntos Los 6.144 bytes y lo que sigue
+L 0xDBD6 borra_los_colores Todo del color B
+L 0xDBEB nombres_en_columnas Cada tercio de la pantalla se numera de arriba abajo, no de lado
+L 0xDC04 enciende_la_pantalla Con interrupciones
+L 0xDC0F a_la_pantalla La ventana entera: 28 columnas por 136 lineas, con sus colores
+L 0xDC6A saca_puntos 28 columnas, B lineas de alto
+L 0xDC8B saca_colores 28 columnas, B casillas de alto
+L 0xDCB5 pinta_un_dibujo B lineas por C columnas, desde DE
+L 0xDCDC linea_de_abajo Cada 64 lineas salta al tercio siguiente
+L 0xDCED lee_el_teclado Espacio, Q, A, O y P, en los bits 4 a 0 de E
+L 0xDCF6 lee_esas_teclas B teclas de la tabla IX; un bit de E por cada una
+L 0xDD0C una_tecla Con Z si esta pulsada
+L 0xDD23 lee_el_joystick En los mismos bits que el teclado; el conector es el que dejo elegido la BIOS
+L 0xDD54 rellena_vram BC bytes de A, desde HL
+L 0xDD64 copia_a_vram BC bytes de HL, a DE
+L 0xDD76 color_al_msx Del color del Spectrum al del MSX
+L 0xDDB5 apunta_a_la_vram Para escribir en HL
+L 0xDDC4 mira_el_truco Con W, E, S y T a la vez, las vidas dejan de gastarse
+L 0xDDEB pantalla_en_negro Los colores, a 1
+L 0xDDF7 pinta_una_letra La A en HL, con el color de la otra A
+L 0xDE1B escribe El texto de DE en HL: su color y las letras; la ultima lleva el bit 7
+L 0xDE36 espera_una_tecla Hasta que haya alguna
+L 0xDE3C espera_que_suelten Hasta que no haya ninguna
+L 0xDE42 hay_alguna_tecla Con NZ si la hay; mira las nueve primeras filas
+L 0xDE57 tecla_h Con la H el juego se cuelga: salta a 0x0040, donde no hay nada
+L 0xDE69 resto_de_la_pausa Detras de un jp: aqui no se llega
+L 0xDE6E pon_la_interrupcion Un jp en 0x0038, y la musica
+L 0xDE80 arranca_la_musica Las tres voces
+L 0xDE97 calla_la_musica Las tres voces
+L 0xDEAE interrupcion La musica y los efectos, 50 veces por segundo
+L 0xDEE0 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0xDEFF toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0xDF0D una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0xDF2C lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0xDF3B es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0xDF4E empieza_la_nota Enciende el canal y arranca las envolventes
+L 0xDF66 deja_la_partitura Guarda por donde va y pone la duracion
+L 0xDF78 sigue_la_nota Un cuadro menos de esta nota
+L 0xDF8D paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0xDFCE paso_de_tono Una de las tres partes de la envolvente de tono
+L 0xE031 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0xE063 envolvente_del_ruido Mueve el periodo del ruido
+L 0xE0AD arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0xE0C5 arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0xE0DD arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0xE0F9 orden_volumen El byte que sigue es el volumen
+L 0xE102 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0xE117 orden_mezcla Tono, ruido o los dos
+L 0xE122 orden_fin Calla la voz
+L 0xE147 orden_tempo Saca el tempo de una division
+L 0xE161 orden_ruido Fija el periodo del ruido
+L 0xE175 orden_silencio Espera sin tocar
+L 0xE179 orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0xE188 orden_ligadura Suma varias duraciones
+L 0xE1AB orden_dan_vueltas Marca que envolventes se repiten
+L 0xE1BF orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0xE208 orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0xE242 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0xE25F orden_frase Salta a una frase y guarda por donde iba
+L 0xE27B orden_fin_de_frase Vuelve a donde estaba
+L 0xE28C orden_transporte Sube o baja las notas de esta voz
+L 0xE296 transporte_de_la_voz HL, donde se guarda
+L 0xE2A1 multiplica HL = A por DE
+L 0xE2B6 divide BC entre DE
+L 0xE2D0 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0xE2DD manda_al_psg Los once primeros registros, de la copia al PSG
+D 0x6000 0x61D8 letras De ocho por ocho, desde el espacio hasta la Z; las 34 a 47 son el logotipo de Topo Soft
+D 0x61D8 0x63D8 sierra Las montanias del horizonte: 16 lineas de 32 bytes, que el juego gira aqui mismo
+D 0x63D8 0x7FF8 trozos_del_decorado 50 de 32 por 32 puntos: 128 bytes de puntos y 16 colores del Spectrum
+D 0x7FF8 0x8000 relleno_7FF8 Ocho bytes entre los trozos y las baldosas
+D 0x8000 0x8480 baldosas_del_suelo 32 de 16 por 16 puntos: 32 bytes de puntos y 4 colores del Spectrum
+D 0x8480 0xA784 figuras 48: alto, ancho en bytes y, en cada linea, las mascaras y luego los puntos. La 11, un jinete que apunta a la izquierda, no se usa
+D 0xA7F8 0xA8AB variables Por donde va el camino, las vidas, los puntos y las fichas de todo lo que se mueve
+D 0xA926 0xA950 fichas_de_salida El coche, los caballos, las ruedas, el cochero y el pistolero
+D 0xAAFB 0xAB65 textos_de_los_creditos El color, las letras y, en la ultima, el bit 7
+D 0xAB65 0xAB67 cuenta_del_menu Lo que falta para los creditos
+D 0xAB9D 0xAC31 textos_del_menu El color, las letras y, en la ultima, el bit 7
+D 0xAC47 0xAC4D teclas_del_menu 1, 2 y 0
+D 0xAC4D 0xAC51 teclas_de_eleccion 1 y 2
+D 0xAC51 0xAC53 tecla_return RETURN
+D 0xAFFA 0xB05A donde_estan_las_figuras La direccion de cada una de las 48
+D 0xB3C5 0xB3D4 guion_del_bote Lo que sube y baja el coche en cada vuelta
+D 0xB3D4 0xB3D7 pasos_de_los_caballos Las figuras del galope
+D 0xB3D7 0xB3DA pasos_de_las_ruedas Las figuras de la rueda
+D 0xB43C 0xB45D caida_del_pistolero Columna y linea, hasta 0x80: hacia atras. El puntero empieza dos bytes antes, porque primero avanza
+D 0xB45D 0xB47A caida_del_cochero Columna y linea, hasta 0x80: hacia atras
+D 0xB57B 0xB58E guion_del_relevo Figura, columna y linea, hasta 0x80
+D 0xB6B2 0xB6C2 rutina_segun_a_donde_apunta Las ocho de los guiones de giro
+D 0xB6C2 0xB742 donde_esta_cada_giro Ocho por ocho: de que lado a que lado
+D 0xB742 0xB7C2 guiones_de_giro Las figuras intermedias; la ultima lleva el bit 7
+D 0xB93F 0xB941 tecla_c Cambia de puesto al que se queda solo
+D 0xB977 0xB98B de_cochero_a_pistolero Columna y figura, hasta la que lleva el bit 7
+D 0xB98B 0xB99F de_pistolero_a_cochero Columna y figura, hasta la que lleva el bit 7
+D 0xBADA 0xBAE9 lineas_de_los_baches Quince lineas donde puede salir
+D 0xBCFC 0xBD0B lineas_del_jinete_1 Quince lineas donde puede salir
+D 0xBEEA 0xBEF9 lineas_del_jinete_2 Quince lineas, las mismas; con este azar solo sale la duodecima
+D 0xBFEF 0xBFF2 pasos_del_caballo Las figuras del galope del jinete
+D 0xC417 0xC43B textos_de_la_derrota TE HAN ELIMINADO
+D 0xC587 0xC59B texto_del_coche_roto PRUEBA OTRA VEZ
+D 0xC59B 0xC661 guion_del_coche_roto Lo que se mueven el coche y cada rueda; hay 33 pasos y se usan 30
+D 0xC6C4 0xC6C8 teclas_del_final Espacio y RETURN
+D 0xC6C8 0xC720 textos_de_la_victoria FELICIDADES HAS GANADO
+D 0xC924 0xC92D texto_del_nivel La cifra se escribe encima
+D 0xCA74 0xCA8F guion_pistolero_baja Figura, columna y linea, hasta 0x80
+D 0xCA8F 0xCAA4 guion_cochero_baja Sigue en el de detras
+D 0xCAA4 0xCB29 guion_viajero_baja Los tres hombres acaban andando igual
+D 0xCB29 0xCBD2 guion_mozo_se_los_lleva Anda hasta los caballos y se van juntos
+D 0xCBD2 0xCD38 guion_caballos_parados Y luego, a la cuadra
+D 0xCD38 0xCECE guion_caballos_de_refresco Llegan por la izquierda
+D 0xCECE 0xCF59 guion_mozo_los_trae Con ellos
+D 0xCF59 0xCFDE guion_viajero_sube Los tres viajeros usan el mismo
+D 0xCFDE 0xCFF7 por_donde_van_los_guiones Doce, y el paso de la escena
+D 0xCFF7 0xD1EF pantallas_del_decorado 36: siete parejas de trozos, el de arriba y el de abajo; el bit 7, en el ultimo
+D 0xD1EF 0xD27B tiras_del_suelo Cinco de 28 baldosas; el bit 7, en la ultima
+D 0xD27B 0xD4BB bufer_del_suelo 16 lineas de 32 bytes y dos filas de colores
+D 0xD4BB 0xD4E5 decorado_fase_1 41 pantallas, y 0xFF
+D 0xD4E5 0xD523 decorado_fase_2 61 pantallas, y 0xFF
+D 0xD523 0xD575 decorado_fase_3 81 pantallas, y 0xFF
+D 0xD575 0xD5D9 decorado_fase_4 99 pantallas, y 0xFF
+D 0xD5D9 0xD63C suelo_fase_4 Una tira por pantalla; sin marca de final
+D 0xD63C 0xD664 suelo_fase_1 Una tira por pantalla; sigue en el de detras
+D 0xD664 0xD6A0 suelo_fase_2 Una tira por pantalla; sigue en el de detras
+D 0xD6A0 0xD6F0 suelo_fase_3 Una tira por pantalla
+D 0xD6F0 0xD840 marcador_izquierda 24 lineas por 14 columnas
+D 0xD840 0xD8A0 coche_del_marcador 24 lineas por 4 columnas: lo que le queda al coche
+D 0xD8A0 0xD9F0 marcador_derecha 24 lineas por 14 columnas
+D 0xD9F0 0xDB40 columna_del_marco 168 lineas por 2 columnas; vale para los dos lados
+D 0xDB40 0xDBA0 colores_del_marcador Tres filas de 32
+D 0xDBC4 0xDBCC valores_del_vdp SCREEN 2, con la pantalla apagada
+D 0xDD17 0xDD21 teclas_del_juego Espacio, Q, A, O y P: fila y bit
+D 0xDD21 0xDD23 tecla_h_y_su_bit La H
+D 0xDDA5 0xDDB5 colores_del_spectrum El color del MSX para cada uno, sin brillo y con brillo
+D 0xDDE3 0xDDEB teclas_del_truco W, E, S y T
+D 0xE2F2 0xE3B2 periodos El periodo del PSG para cada nota, 96
+D 0xE3B2 0xE3D0 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0xE3D0 0xE475 estado_de_la_musica La voz en curso, el tempo, la copia de los registros del PSG, las tres fichas de 46 bytes y las cuentas del ruido
+D 0xE475 0xE47E vueltas_de_la_musica Por donde seguir tras cada frase, y el transporte de cada voz
+D 0xE47E 0xE51E instrumentos Diez de quince bytes y el del disparo, que acaba dentro de la tabla de detras
+D 0xE51E 0xE52A instrumentos_de_ruido Dos, de seis bytes
+D 0xE52A 0xE554 frases_de_la_musica Donde empieza cada una; de la 5 a la 20, la misma que la 0
+D 0xE554 0xE702 notas_de_las_frases Cinco frases
+D 0xE702 0xE789 musica_voz_1 La partitura, primera voz
+D 0xE789 0xE7C0 musica_voz_2 La partitura, segunda voz
+D 0xE7C0 0xE847 musica_voz_3 La partitura, tercera voz
+D 0xE847 0xE863 efecto_del_galope Se repite sin parar
+D 0xE863 0xE876 efecto_del_disparo Un golpe de ruido que se apaga
+D 0xE876 0xE8D1 relleno_E876 Ceros hasta el final del fichero
+L 0xC977 baja_otro_viajero Nadie la llama: en la escena solo se baja uno
+L 0xC983 baja_un_tercer_viajero Nadie la llama: en la escena solo se baja uno
+L 0xC488 paso_del_coche_roto Uno de los treinta: cada pieza por su lado
+C 0xa784 sin la BIOS debajo, una interrupcion aqui seria mortal
+C 0xa785 la pila, justo debajo del registro de ranuras
+C 0xa788 SCREEN 2 en columnas
+C 0xa78b la interrupcion propia, y la musica del menu
+C 0xa78e hasta que se elige jugar
+C 0xa791 al jugar, silencio
+C 0xa794 la pantalla, otra vez en negro
+C 0xa797 el marcador y las columnas
+C 0xa79a las listas de la fase 1
+C 0xa79d el coche y los hombres en su sitio
+C 0xa7a0 siete vidas para cada uno
+C 0xa7a3 la pila, limpia en cada vuelta
+C 0xa7a6 se acabaron las vidas de los dos?
+C 0xa7a9 los siete puntos de cada pantalla y las cifras
+C 0xa7ac el fondo entero, en el bufer
+C 0xa7af 0xFF: ya no quedan pantallas
+C 0xa7b2 ha llegado a la posta?
+C 0xa7b3 si: la escena del final de la fase
+C 0xa7b6 a lo mejor, un bache
+C 0xa7b9 a lo mejor, un bandido de a pie
+C 0xa7bc a lo mejor, un jinete
+C 0xa7bf a lo mejor, el que cruza
+C 0xa7c2 lo que va detras del coche se pinta antes
+C 0xa7c5 el de a pie siempre va detras
+C 0xa7c8 el jinete 1, si va por detras
+C 0xa7cb el jinete 2, si va por detras
+C 0xa7ce el coche, encima de todo eso
+C 0xa7d1 y ahora, lo que pasa por delante
+C 0xa7d4 el jinete 1, si va por delante
+C 0xa7d7 el jinete 2, si va por delante
+C 0xa7da las balas van encima de todo
+C 0xa7dd si el coche pisa uno, bota
+C 0xa7e0 las de los dos bandos
+C 0xa7e3 la ventana entera de una vez: es lo mas caro de la vuelta
+C 0xa7e6 la H
+C 0xa7e9 W, E, S y T a la vez
+C 0xa7ec la espera entre disparo y disparo
+C 0xa7ef es cero? (la espera entre disparo y disparo)
+C 0xa7f0 ya puede disparar
+C 0xa7f3 una vuelta menos de espera
+C 0xa7f6 todo lo que pasa en una vuelta
+C 0xa8ab la tira del suelo de la fase 1
+C 0xa8ae donde se lee
+C 0xa8b1 el decorado de la fase 1
+C 0xa8b4 donde se lee
+C 0xa8b7 por la primera pantalla
+C 0xa8ba por la primera tira
+C 0xa8bd asi la primera vuelta pinta el trozo desde su ultima columna
+C 0xa8bf guarda en cual de las cuatro columnas del trozo va el decorado
+C 0xa8c2 A a cero, para las rayas que le faltan al coche
+C 0xa8c3 guarda las rayas que le faltan al coche
+C 0xa8c6 guarda el hombre que cae, o el que sale del coche
+C 0xa8c9 guarda el jinete que cae del caballo
+C 0xa8cc guarda la ficha del jinete 1
+C 0xa8cf guarda los dos baches
+C 0xa8d5 guarda la ficha del bandido
+C 0xa8d8 guarda si el coche va dando un bote
+C 0xa8db fin de prepara_la_fase
+C 0xa8dc el coche: columna 8, linea 64
+C 0xa8df la ficha del coche
+C 0xa8e2 ocho bytes
+C 0xa8e5 a su ficha
+C 0xa8e7 los caballos: columna 26, linea 96
+C 0xa8ea la ficha de los caballos
+C 0xa8ed ocho bytes
+C 0xa8f0 a su ficha
+C 0xa8f2 las ruedas: columna 10, linea 128
+C 0xa8f5 la ficha de las ruedas
+C 0xa8f8 ocho bytes
+C 0xa8fb a su ficha
+C 0xa8fd el jugador 1 empieza de cochero
+C 0xa900 la ficha del jugador 1
+C 0xa903 nueve bytes
+C 0xa906 a su ficha
+C 0xa908 el jugador 2 empieza con el rifle
+C 0xa90b la ficha del jugador 2
+C 0xa90e nueve bytes
+C 0xa911 a su ficha
+C 0xa913 el codigo de ei
+C 0xa915 la escena de la posta lo deja en nop
+C 0xa918 desde las balas
+C 0xa91b al byte siguiente: cada uno copia el anterior
+C 0xa91e el primero, a cero
+C 0xa920 67 mas: balas, baches, bandido, jinetes y muertos
+C 0xa923 todos fuera
+C 0xa925 fin de fichas_del_principio
+C 0xa950 quien lo hizo, el logotipo de Topo y el anio
+C 0xa953 cien copias de 16 K: unos diez segundos
+C 0xa955 guarda BC mientras llama a hay_alguna_tecla
+C 0xa956 de un sitio
+C 0xa959 al mismo sitio: solo gasta tiempo
+C 0xa95c 16.383 bytes
+C 0xa95f copia de un sitio en: al mismo sitio: solo gasta tiempo
+C 0xa961 con NZ si la hay
+C 0xa964 BC otra vez: hasta que no haya ninguna
+C 0xa965 no: adelante, a 0xA969: hasta que no haya ninguna
+C 0xa967 repite desde 0xA955, 100 vueltas: de un sitio
+C 0xa969 hasta que no haya ninguna
+C 0xa96c los colores, a 1
+C 0xa96f 500 miradas sin tocar nada y salen los creditos
+C 0xa972 guarda la cuenta para los creditos
+C 0xa976 las tres opciones
+C 0xa979 1, 2 y 0
+C 0xa97d el 0: a jugar
+C 0xa97f sale de menu si no es cero: el 0: a jugar
+C 0xa980 guarda A y banderas mientras llama a un_jugador
+C 0xa981 el 1?
+C 0xa983 si: un jugador
+C 0xa986 A y banderas otra vez: el 2
+C 0xa987 guarda A y banderas mientras llama a dos_jugadores
+C 0xa988 no: adelante, a 0xA98F: la cuenta para los creditos
+C 0xa98a el 2?
+C 0xa98c si: dos jugadores
+C 0xa98f A y banderas otra vez: la cuenta para los creditos
+C 0xa990 mira si A es cero
+C 0xa991 no: atras, a 0xA96F: 500 miradas sin tocar nada y salen
+C 0xa993 la cuenta para los creditos
+C 0xa997 BC, una vuelta menos
+C 0xa998 queda algo en BC?
+C 0xa999 cero si los dos bytes de BC lo son
+C 0xa99a si: si nadie toca nada en el menu
+C 0xa99c atras, a 0xA972: la cuenta para los creditos
+C 0xa99e uno solo
+C 0xa99f guarda si juegan dos; nadie lo lee
+C 0xa9a2 los colores, a 1
+C 0xa9a5 JUGADOR 1, teclado o joystick
+C 0xa9a8 un bit de E por tecla
+C 0xa9ab el 1, teclado
+C 0xa9ad no: Y su linea, en blanco
+C 0xa9af el 2, joystick
+C 0xa9b1 no: Y su linea, en blanco
+C 0xa9b3 teclado, joystick o RETURN
+C 0xa9b5 JUGADOR 1, teclado o joystick
+C 0xa9b8 PULSA ENTER PARA CONFIRMAR
+C 0xa9bb hasta que no haya ninguna
+C 0xa9be hasta que haya alguna
+C 0xa9c1 RETURN
+C 0xa9c9 B teclas de la tabla IX
+C 0xa9cd A: solo los bits de 1
+C 0xa9cf no: vuelve a elegir
+C 0xa9d1 el mando elegido para el 1
+C 0xa9d4 vale tambien para el 2: uno solo lleva las riendas y el rifle a la vez
+C 0xa9d7 los colores, a 1
+C 0xa9da hasta que no haya ninguna
+C 0xa9dd la rutina del teclado
+C 0xa9e0 guarda la rutina que lee el mando del jugador 1
+C 0xa9e3 0x47, blanco: lo elegido
+C 0xa9e5 guarda el color de la linea del teclado, jugador 1
+C 0xa9e8 0x45, azul claro: lo otro
+C 0xa9ea guarda el color de la linea del joystick, jugador 1
+C 0xa9ed con RETURN
+C 0xa9ef hasta que no haya ninguna
+C 0xa9f2 la rutina del joystick
+C 0xa9f5 guarda la rutina que lee el mando del jugador 1
+C 0xa9f8 0x47, blanco: lo elegido
+C 0xa9fa guarda el color de la linea del joystick, jugador 1
+C 0xa9fd 0x45, azul claro: lo otro
+C 0xa9ff guarda el color de la linea del teclado, jugador 1
+C 0xaa02 con RETURN
+C 0xaa04 primero, el jugador 1
+C 0xaa07 dos jugadores, pero esto no lo lee nadie
+C 0xaa09 guarda si juegan dos; nadie lo lee
+C 0xaa0c los colores, a 1
+C 0xaa0f JUGADOR 2, teclado o joystick
+C 0xaa12 un bit de E por tecla
+C 0xaa15 el 2, joystick
+C 0xaa17 no: Y su linea, en blanco
+C 0xaa19 el 1, teclado
+C 0xaa1b no: Y su linea, en blanco
+C 0xaa1d teclado, joystick o RETURN
+C 0xaa1f JUGADOR 2, teclado o joystick
+C 0xaa22 PULSA ENTER PARA CONFIRMAR
+C 0xaa25 hasta que no haya ninguna
+C 0xaa28 hasta que haya alguna
+C 0xaa2b RETURN
+C 0xaa33 B teclas de la tabla IX
+C 0xaa37 A: solo los bits de 1
+C 0xaa39 no: vuelve a elegir
+C 0xaa3b los colores, a 1
+C 0xaa3e hasta que no haya ninguna
+C 0xaa41 la rutina del teclado
+C 0xaa44 guarda la rutina que lee el mando del jugador 2
+C 0xaa47 0x47, blanco: lo elegido
+C 0xaa49 guarda el color de la linea del teclado, jugador 2
+C 0xaa4c 0x45, azul claro: lo otro
+C 0xaa4e guarda el color de la linea del joystick, jugador 2
+C 0xaa51 con RETURN
+C 0xaa53 hasta que no haya ninguna
+C 0xaa56 la rutina del joystick
+C 0xaa59 guarda la rutina que lee el mando del jugador 2
+C 0xaa5c 0x47, blanco: lo elegido
+C 0xaa5e guarda el color de la linea del joystick, jugador 2
+C 0xaa61 0x45, azul claro: lo otro
+C 0xaa63 guarda el color de la linea del teclado, jugador 2
+C 0xaa66 con RETURN
+C 0xaa6e el texto de DE en HL
+C 0xaa74 el color, las letras y, en la ultima, el bit 7
+C 0xaa77 el texto de DE en HL
+C 0xaa80 el texto de DE en HL
+C 0xaa89 el texto de DE en HL
+C 0xaa8c los colores, a 1
+C 0xaa8f el color, las letras y, en la ultima, el bit 7
+C 0xaa95 el texto de DE en HL
+C 0xaa9e el texto de DE en HL
+C 0xaaa7 el texto de DE en HL
+C 0xaab0 el texto de DE en HL
+C 0xaab9 el texto de DE en HL
+C 0xaac2 el texto de DE en HL
+C 0xaacb el texto de DE en HL
+C 0xaad4 el texto de DE en HL
+C 0xaadd el texto de DE en HL
+C 0xaae6 el texto de DE en HL
+C 0xaaef el texto de DE en HL
+C 0xaaf8 el texto de DE en HL
+C 0xab6d el texto de DE en HL
+C 0xab73 el color de la linea del teclado, jugador 1
+C 0xab76 el texto de DE en HL
+C 0xab7c el color de la linea del joystick, jugador 1
+C 0xab7f el texto de DE en HL
+C 0xab88 el texto de DE en HL
+C 0xab8e el color de la linea del teclado, jugador 2
+C 0xab91 el texto de DE en HL
+C 0xab97 el color de la linea del joystick, jugador 2
+C 0xab9a el texto de DE en HL
+C 0xac31 1 y 2
+C 0xac39 B teclas de la tabla IX
+C 0xac3c 1, 2 y 0
+C 0xac44 B teclas de la tabla IX
+C 0xac53 ha llegado a la posta?
+C 0xac56 es cero? (ha llegado a la posta)
+C 0xac57 si no hay camino, el horizonte solo se vuelve a sacar
+C 0xac59 la sierra se guarda en la memoria y gira ella misma
+C 0xac5c dieciseis lineas
+C 0xac5e al ultimo byte de la linea
+C 0xac61 el principio de la linea
+C 0xac62 el primer byte
+C 0xac63 su punto de la izquierda, al acarreo
+C 0xac64 se guarda el punto que se va
+C 0xac65 al final de la linea
+C 0xac66 el punto que se fue
+C 0xac67 entra por el otro lado, y asi 32 bytes: la linea entera gira un punto
+C 0xac69 HL, al byte de antes de la sierra
+C 0xac6a la sierra: a la izquierda, con el acarreo
+C 0xac6c HL, al byte de antes de la sierra
+C 0xac6d la sierra: a la izquierda, con el acarreo
+C 0xac6f HL, al byte de antes de la sierra
+C 0xac70 la sierra: a la izquierda, con el acarreo
+C 0xac72 HL, al byte de antes de la sierra
+C 0xac73 la sierra: a la izquierda, con el acarreo
+C 0xac75 HL, al byte de antes de la sierra
+C 0xac76 la sierra: a la izquierda, con el acarreo
+C 0xac78 HL, al byte de antes de la sierra
+C 0xac79 la sierra: a la izquierda, con el acarreo
+C 0xac7b HL, al byte de antes de la sierra
+C 0xac7c la sierra: a la izquierda, con el acarreo
+C 0xac7e HL, al byte de antes de la sierra
+C 0xac7f la sierra: a la izquierda, con el acarreo
+C 0xac81 HL, al byte de antes de la sierra
+C 0xac82 la sierra: a la izquierda, con el acarreo
+C 0xac84 HL, al byte de antes de la sierra
+C 0xac85 la sierra: a la izquierda, con el acarreo
+C 0xac87 HL, al byte de antes de la sierra
+C 0xac88 la sierra: a la izquierda, con el acarreo
+C 0xac8a HL, al byte de antes de la sierra
+C 0xac8b la sierra: a la izquierda, con el acarreo
+C 0xac8d HL, al byte de antes de la sierra
+C 0xac8e la sierra: a la izquierda, con el acarreo
+C 0xac90 HL, al byte de antes de la sierra
+C 0xac91 la sierra: a la izquierda, con el acarreo
+C 0xac93 HL, al byte de antes de la sierra
+C 0xac94 la sierra: a la izquierda, con el acarreo
+C 0xac96 HL, al byte de antes de la sierra
+C 0xac97 la sierra: a la izquierda, con el acarreo
+C 0xac99 HL, al byte de antes de la sierra
+C 0xac9a la sierra: a la izquierda, con el acarreo
+C 0xac9c HL, al byte de antes de la sierra
+C 0xac9d la sierra: a la izquierda, con el acarreo
+C 0xac9f HL, al byte de antes de la sierra
+C 0xaca0 la sierra: a la izquierda, con el acarreo
+C 0xaca2 HL, al byte de antes de la sierra
+C 0xaca3 la sierra: a la izquierda, con el acarreo
+C 0xaca5 HL, al byte de antes de la sierra
+C 0xaca6 la sierra: a la izquierda, con el acarreo
+C 0xaca8 HL, al byte de antes de la sierra
+C 0xaca9 la sierra: a la izquierda, con el acarreo
+C 0xacab HL, al byte de antes de la sierra
+C 0xacac la sierra: a la izquierda, con el acarreo
+C 0xacae HL, al byte de antes de la sierra
+C 0xacaf la sierra: a la izquierda, con el acarreo
+C 0xacb1 HL, al byte de antes de la sierra
+C 0xacb2 la sierra: a la izquierda, con el acarreo
+C 0xacb4 HL, al byte de antes de la sierra
+C 0xacb5 la sierra: a la izquierda, con el acarreo
+C 0xacb7 HL, al byte de antes de la sierra
+C 0xacb8 la sierra: a la izquierda, con el acarreo
+C 0xacba HL, al byte de antes de la sierra
+C 0xacbb la sierra: a la izquierda, con el acarreo
+C 0xacbd HL, al byte de antes de la sierra
+C 0xacbe la sierra: a la izquierda, con el acarreo
+C 0xacc0 HL, al byte de antes de la sierra
+C 0xacc1 la sierra: a la izquierda, con el acarreo
+C 0xacc3 HL, al byte de antes de la sierra
+C 0xacc4 la sierra: a la izquierda, con el acarreo
+C 0xacc6 HL otra vez: no puede haber interrupciones mientras
+C 0xacc7 HL + al ultimo byte de la linea
+C 0xacc8 HL al byte siguiente, para la proxima
+C 0xacc9 repite desde 0xAC61, 16 vueltas: el principio de la linea
+C 0xaccb no puede haber interrupciones mientras se escribe en la VRAM
+C 0xaccc la sierra
+C 0xaccf la VRAM: linea 24, tercera columna
+C 0xacd2 28 columnas
+C 0xacd4 guarda BC mientras llama a apunta_a_la_vram
+C 0xacd5 guarda DE mientras llama a apunta_a_la_vram
+C 0xacd6 guarda HL mientras llama a apunta_a_la_vram
+C 0xacd7 para escribir en HL
+C 0xacda HL pasa a DE: para escribir en HL
+C 0xacdb dieciseis lineas
+C 0xacdd guarda BC: hace falta para otra cosa (a la VRAM)
+C 0xacde lee el byte que toca: a la VRAM
+C 0xacdf a la VRAM
+C 0xace1 la misma columna, linea de abajo: 32 bytes y el que cuenta B
+C 0xace4 HL + la misma columna
+C 0xace5 BC otra vez: 64 bytes de VRAM por columna
+C 0xace7 no: atras, a 0xACDD: a la VRAM
+C 0xace9 HL otra vez: 64 bytes de VRAM por columna
+C 0xacea 64 bytes de VRAM por columna
+C 0xaced HL + 64 bytes de VRAM por columna
+C 0xacee DE otra vez: la columna de al lado
+C 0xacef la columna de al lado
+C 0xacf0 BC otra vez, como en 0xACD4
+C 0xacf1 repite desde 0xACD4, 28 vueltas: para escribir en HL
+C 0xacf3 vuelven las interrupciones, y con ellas la musica
+C 0xacf4 fin de saca_la_sierra
+C 0xacf5 por que pantalla va
+C 0xacf8 la siguiente
+C 0xacf9 cual es
+C 0xacfa 0xFF: el final de la lista?
+C 0xacfc todavia no
+C 0xacfe el camino se ha acabado
+C 0xad01 ret
+C 0xad03 tapa el avance del decorado
+C 0xad06 nop
+C 0xad07 tapa el avance del suelo
+C 0xad0a la primera columna del trozo
+C 0xad0b guarda en cual de las cuatro columnas del trozo va el decorado
+C 0xad0e adelante, a 0xAD14: el primer trozo que se ve
+C 0xad10 sigue el camino
+C 0xad11 guarda el camino se ha acabado
+C 0xad14 el primer trozo que se ve
+C 0xad17 donde se va leyendo
+C 0xad1a el bufer de los puntos
+C 0xad1d el de los colores
+C 0xad20 ocho trozos: uno mas de los siete que se ven
+C 0xad22 guarda BC mientras llama a copia_trozo y copia_colores_de_trozo
+C 0xad23 guarda DE mientras llama a copia_trozo y copia_colores_de_trozo
+C 0xad24 guarda HL mientras llama a copia_trozo y copia_colores_de_trozo
+C 0xad25 dos, uno encima de otro
+C 0xad27 guarda BC mientras llama a copia_trozo y copia_colores_de_trozo
+C 0xad28 guarda DE mientras llama a copia_trozo
+C 0xad29 guarda HL: hace falta para otra cosa (el trozo que se esta pintando)
+C 0xad2a el trozo que se esta pintando
+C 0xad2d lee el trozo que se esta pintando
+C 0xad2e guarda el trozo del decorado que toca
+C 0xad31 el bit 7 es el ultimo de la pantalla
+C 0xad33 HL al byte siguiente de el trozo que se esta pintando
+C 0xad34 guarda el trozo que se esta pintando
+C 0xad37 el trozo que se esta pintando, a L
+C 0xad38 H a cero, para multiplicar solo L
+C 0xad3a x 16: el trozo que se esta pintando
+C 0xad3b x 16: el trozo que se esta pintando
+C 0xad3c x 16: el trozo que se esta pintando
+C 0xad3d x 16: el trozo que se esta pintando
+C 0xad3e H a cero, para multiplicar solo L, a D
+C 0xad3f el trozo que se esta pintando, a E
+C 0xad40 HL x 2, y quedan 2
+C 0xad41 HL x 2, y quedan 1
+C 0xad42 HL x 2, y ya esta
+C 0xad43 por 144: 128 de puntos y 16 de colores
+C 0xad44 donde empiezan los trozos
+C 0xad47 HL + 50 de 32 por 32 puntos
+C 0xad48 HL pasa a DE: donde empiezan los trozos
+C 0xad49 HL otra vez: 32 lineas de cuatro bytes
+C 0xad4a guarda DE, que saldra en HL
+C 0xad4b guarda HL mientras llama a copia_trozo
+C 0xad4c 32 lineas de cuatro bytes
+C 0xad4f HL otra vez: 32 lineas mas abajo
+C 0xad50 32 lineas mas abajo
+C 0xad52 32 lineas mas abajo + H
+C 0xad54 cambia al otro juego de registros: 128: cuatro filas de colores
+C 0xad55 HL, con lo que habia en DE
+C 0xad56 128: cuatro filas de colores
+C 0xad59 HL + 128: cuatro filas de colores
+C 0xad5a DE otra vez: cuatro filas de cuatro
+C 0xad5b guarda DE mientras llama a copia_colores_de_trozo
+C 0xad5c cuatro filas de cuatro
+C 0xad5f vuelve a los de antes: los colores van detras de los puntos
+C 0xad60 DE otra vez: los colores van detras de los puntos
+C 0xad61 HL pasa a DE, y al reves
+C 0xad62 los colores van detras de los puntos
+C 0xad65 HL + los colores van detras de los puntos
+C 0xad66 HL pasa a DE: los colores van detras de los puntos
+C 0xad67 BC otra vez: el trozo del decorado que toca
+C 0xad69 no: atras, a 0xAD27: el trozo que se esta pintando
+C 0xad6b el trozo del decorado que toca
+C 0xad6e bit 7 del trozo del decorado que toca?
+C 0xad70 donde empiezan los trozos de la que viene detras
+C 0xad73 HL otra vez: cuatro columnas a la derecha
+C 0xad74 cuatro columnas a la derecha
+C 0xad75 HL al byte siguiente, para la proxima
+C 0xad76 HL al byte siguiente, para la proxima
+C 0xad77 HL al byte siguiente, para la proxima
+C 0xad78 DE otra vez, como en 0xAD23
+C 0xad79 DE al byte siguiente, para la proxima
+C 0xad7a DE al byte siguiente, para la proxima
+C 0xad7b DE al byte siguiente, para la proxima
+C 0xad7c DE al byte siguiente, para la proxima
+C 0xad7d BC otra vez: aqui se escribe un ret en la escena
+C 0xad7e repite desde 0xAD22, 8 vueltas: dos, uno encima de otro
+C 0xad80 aqui se escribe un ret en la escena de la posta
+C 0xad83 la columna siguiente
+C 0xad84 de 0 a 3
+C 0xad86 la 3 es la ultima: toca cambiar de trozo
+C 0xad88 guarda en cual de las cuatro columnas del trozo va el decorado
+C 0xad8b todavia no
+C 0xad8c el trozo siguiente
+C 0xad8f HL al byte siguiente de por que trozo de la pantalla va
+C 0xad90 el de abajo lleva el bit 7 si es el ultimo
+C 0xad92 no: adelante, a 0xAD99: la pantalla siguiente
+C 0xad94 HL al byte siguiente de por que trozo de la pantalla va
+C 0xad95 guarda por que trozo de la pantalla va
+C 0xad98 fin de avanza_el_decorado
+C 0xad99 la pantalla siguiente
+C 0xad9c HL al byte siguiente de por que pantalla del decorado va
+C 0xad9d guarda por que pantalla del decorado va
+C 0xada0 lee por que pantalla del decorado va
+C 0xada1 por que pantalla del decorado va, a L
+C 0xada2 H a cero, para multiplicar solo L
+C 0xada4 x 2: por que pantalla del decorado va
+C 0xada5 por que pantalla del decorado va, a E
+C 0xada6 H a cero, para multiplicar solo L, a D
+C 0xada7 HL x 2, y ya esta
+C 0xada8 HL + DE
+C 0xada9 por 14: siete parejas
+C 0xadaa HL + DE
+C 0xadab donde empiezan las pantallas
+C 0xadae HL + 36
+C 0xadaf guarda por que trozo de la pantalla va
+C 0xadb2 fin de avanza_el_decorado
+C 0xadb3 por que pantalla del decorado va
+C 0xadb6 HL al byte siguiente de por que pantalla del decorado va
+C 0xadb7 lee por que pantalla del decorado va
+C 0xadb8 por que pantalla del decorado va, a L
+C 0xadb9 H a cero, para multiplicar solo L
+C 0xadbb x 2: por que pantalla del decorado va
+C 0xadbc por que pantalla del decorado va, a E
+C 0xadbd H a cero, para multiplicar solo L, a D
+C 0xadbe HL x 2, y ya esta
+C 0xadbf HL + DE
+C 0xadc0 HL x 2, y ya esta
+C 0xadc1 HL + DE
+C 0xadc2 36
+C 0xadc5 HL + 36
+C 0xadc6 guarda el trozo que se esta pintando
+C 0xadc9 fin de pantalla_siguiente
+C 0xadca en cual de las cuatro columnas del trozo va el decorado
+C 0xadcd bit 0 de en cual de las cuatro columnas del trozo va el?
+C 0xadcf sale de corre_media_casilla si es cero: en cual de las cuatro columnas del trozo va
+C 0xadd5 64: para sumarlo
+C 0xadd8 A a cero, y sin acarreo
+C 0xadd9 32 vueltas
+C 0xaddd HL, al byte de antes
+C 0xadde repite desde 0xADDB, 32 vueltas
+C 0xade0 HL + 64: para sumarlo
+C 0xade2 no: atras, a 0xADD8: 32 vueltas
+C 0xade4 fin de corre_media_casilla
+C 0xade5 dos bytes por figura
+C 0xade9 donde esta la lista
+C 0xadec HL + la direccion de cada una de las 48
+C 0xaded lee el byte que toca
+C 0xadee HL al byte siguiente, que es el que toca
+C 0xadef H, de la direccion de cada una de las 48
+C 0xadf0 la direccion de cada una de las 48, a L
+C 0xadf1 el alto
+C 0xadf2 guarda el alto de la figura
+C 0xadf5 HL al byte siguiente: el ancho
+C 0xadf6 el ancho
+C 0xadf7 HL al byte siguiente, para la proxima
+C 0xadf8 guarda el ancho de la figura, en bytes
+C 0xadfb donde empiezan los puntos
+C 0xadff la columna va de cuatro en cuatro puntos
+C 0xae01 guarda si la columna es impar
+C 0xae04 en casillas
+C 0xae06 impar: hay que correr la figura medio byte
+C 0xae07 guarda A y banderas mientras llama a sitio_en_el_bufer
+C 0xae08 donde cae
+C 0xae0b el alto de la figura
+C 0xae0e el alto de la figura, a B
+C 0xae0f el ancho de la figura, en bytes
+C 0xae12 el ancho de la figura, en bytes, a C
+C 0xae13 A y banderas otra vez: justa en la casilla: sin mover
+C 0xae14 justa en la casilla: sin mover
+C 0xae17 guarda BC: el bucle lo gasta
+C 0xae18 guarda HL: el bucle lo gasta
+C 0xae19 guarda HL: el bucle lo gasta
+C 0xae1a guarda HL: el bucle lo gasta
+C 0xae1b el ancho de la figura, en bytes, a A
+C 0xae1c 0 vueltas
+C 0xae1e por donde va la figura
+C 0xae21 copia la linea a un sitio aparte
+C 0xae24 copia por donde va la figura en: una linea de la figura
+C 0xae26 HL pasa a DE: por donde va la figura
+C 0xae27 la mascara lleva detras un 0xFF: deja lo que hay
+C 0xae29 HL pasa a DE: la mascara lleva detras
+C 0xae2a DE al byte siguiente, para la proxima
+C 0xae2b el ancho de la figura, en bytes, a C
+C 0xae2c copia BC bytes de HL a DE
+C 0xae2e HL pasa a DE, y al reves
+C 0xae2f y los puntos, un 0: no pintan nada
+C 0xae31 HL pasa a DE: y los puntos, un 0: no pintan nada
+C 0xae32 guarda por donde va la figura
+C 0xae35 el ancho de la figura, en bytes, a C
+C 0xae36 el ancho de la figura, en bytes + 1
+C 0xae37 guarda BC: hace falta para otra cosa (lo que entra por la izquierda)
+C 0xae38 lo que entra por la izquierda de la mascara: transparente
+C 0xae3a una linea de la figura, corrida cuatro puntos
+C 0xae3d medio byte a la derecha
+C 0xae3f HL al byte siguiente de una linea de la figura
+C 0xae40 el ancho de la figura, en bytes - 1
+C 0xae41 no: atras, a 0xAE3D: medio byte a la derecha
+C 0xae44 BC otra vez: lo que entra por la izquierda de los puntos
+C 0xae45 lo que entra por la izquierda de los puntos: nada
+C 0xae46 medio byte a la derecha
+C 0xae48 HL al byte siguiente de una linea de la figura
+C 0xae4a no: atras, a 0xAE46: medio byte a la derecha
+C 0xae4d HL otra vez: una linea de la figura
+C 0xae4e una linea de la figura, corrida cuatro puntos
+C 0xae51 el ancho de la figura, en bytes
+C 0xae54 un byte mas ancho que la figura
+C 0xae55 el ancho de la figura, en bytes, a B
+C 0xae56 el ancho de la figura, en bytes, a C
+C 0xae57 la mascara: deja el fondo donde la figura es transparente
+C 0xae58 el ancho de la figura, en bytes, solo lo comun con .
+C 0xae59 lo guarda donde apunta HL: la mascara
+C 0xae5a HL al byte siguiente, para la proxima
+C 0xae5b DE al byte siguiente de una linea de la figura
+C 0xae5c repite desde 0xAE57, B vueltas: la mascara
+C 0xae5e HL otra vez: y encima, los puntos
+C 0xae5f el ancho de la figura, en bytes, a B
+C 0xae60 y encima, los puntos
+C 0xae61 el ancho de la figura, en bytes, junto con .
+C 0xae62 lo guarda donde apunta HL: y encima, los puntos
+C 0xae63 HL al byte siguiente, para la proxima
+C 0xae64 DE al byte siguiente de una linea de la figura
+C 0xae65 repite desde 0xAE60, B vueltas: y encima, los puntos
+C 0xae67 HL otra vez: 32 bytes por linea del bufer
+C 0xae68 32 bytes por linea del bufer
+C 0xae6b HL + 32 bytes por linea del bufer
+C 0xae6c BC otra vez, como en 0xAE17
+C 0xae6d repite desde 0xAE17, B vueltas
+C 0xae6f fin de pinta_una_figura
+C 0xae70 guarda BC: el bucle lo gasta
+C 0xae71 guarda HL: el bucle lo gasta
+C 0xae72 guarda HL: el bucle lo gasta
+C 0xae73 el ancho de la figura, en bytes, a B
+C 0xae74 por donde va la figura
+C 0xae78 la mascara: deja el fondo donde la figura es transparente
+C 0xae7a lo guarda donde apunta HL: la mascara
+C 0xae7b HL al byte siguiente, para la proxima
+C 0xae7c DE al byte siguiente de por donde va la figura
+C 0xae7d repite desde 0xAE78, B vueltas: la mascara
+C 0xae7f el ancho de la figura, en bytes, a B
+C 0xae80 HL otra vez: y encima, los puntos
+C 0xae81 y encima, los puntos
+C 0xae83 lo guarda donde apunta HL: y encima, los puntos
+C 0xae84 HL al byte siguiente, para la proxima
+C 0xae85 DE al byte siguiente de por donde va la figura
+C 0xae86 repite desde 0xAE81, B vueltas: y encima, los puntos
+C 0xae88 guarda por donde va la figura
+C 0xae8c HL otra vez: la linea de abajo del bufer
+C 0xae8d la linea de abajo del bufer
+C 0xae90 HL + la linea de abajo del bufer
+C 0xae91 BC otra vez, como en 0xAE70
+C 0xae92 repite desde 0xAE70, B vueltas: por donde va la figura
+C 0xae94 fin de pinta_sin_mover
+C 0xae95 la linea
+C 0xae96 H a cero, para multiplicar solo L
+C 0xae98 x 32: la linea
+C 0xae99 x 32: la linea
+C 0xae9a x 32: la linea
+C 0xae9b x 32: la linea
+C 0xae9c por 32: lo que ocupa cada linea
+C 0xae9d B a cero: solo cuenta C
+C 0xae9f y la columna
+C 0xaea0 donde empieza el bufer
+C 0xaea3 HL + el bufer de los puntos
+C 0xaea4 lo mismo que lleva corrido el decorado, para que la figura no tiemble con el
+C 0xaea7 en cual de las cuatro columnas del trozo va el, a C
+C 0xaea8 B a cero: solo cuenta C
+C 0xaeaa el bufer de los puntos + BC
+C 0xaeab fin de sitio_en_el_bufer
+C 0xaeac con la pila cambiada, una interrupcion escribiria en el bufer
+C 0xaead la pila de verdad
+C 0xaeb1 dos bytes a cero cada vez
+C 0xaeb4 1.152 veces: 2.304 bytes
+C 0xaeb7 el final del bufer: se borra hacia atras
+C 0xaeba guarda HL: se saca mas adelante, en otra parte
+C 0xaebb BC, una vuelta menos
+C 0xaebc queda algo en BC?
+C 0xaebd cero si los dos bytes de BC lo son
+C 0xaebe no: atras, a 0xAEBA
+C 0xaec0 la pila, mientras se usa para borrar
+C 0xaec4 en la escena de la posta es un nop
+C 0xaec5 fin de borra_el_camino
+C 0xaec6 la primera baldosa que se ve
+C 0xaec9 guarda el trozo que se esta pintando
+C 0xaecc los colores de la tira
+C 0xaecf sus puntos
+C 0xaed2 dieciseis baldosas
+C 0xaed4 guarda BC mientras llama a copia_baldosa y copia_colores_de_baldosa
+C 0xaed5 guarda DE mientras llama a copia_baldosa
+C 0xaed6 guarda HL: hace falta para otra cosa (el trozo que se esta pintando)
+C 0xaed7 el trozo que se esta pintando
+C 0xaeda lee el trozo que se esta pintando
+C 0xaedb guarda la baldosa que toca
+C 0xaede el bit 7 es la ultima de la tira
+C 0xaee0 HL al byte siguiente de el trozo que se esta pintando
+C 0xaee1 guarda el trozo que se esta pintando
+C 0xaee4 el trozo que se esta pintando, a L
+C 0xaee5 H a cero, para multiplicar solo L
+C 0xaee7 x 4: el trozo que se esta pintando
+C 0xaee8 x 4: el trozo que se esta pintando
+C 0xaee9 H a cero, para multiplicar solo L, a D
+C 0xaeea el trozo que se esta pintando, a E
+C 0xaeeb por 36: 32 de puntos y 4 de colores
+C 0xaeec x 8: por 36: 32 de puntos y 4 de colores
+C 0xaeed x 8: por 36: 32 de puntos y 4 de colores
+C 0xaeee HL + DE
+C 0xaeef 32 de 16 por 16 puntos
+C 0xaef2 HL + 32 de 16 por 16 puntos
+C 0xaef3 donde empiezan las baldosas
+C 0xaef4 HL otra vez: 16 lineas de dos bytes
+C 0xaef5 guarda DE, que saldra en HL
+C 0xaef6 guarda HL mientras llama a copia_baldosa
+C 0xaef7 16 lineas de dos bytes
+C 0xaefa HL otra vez: dos columnas a la derecha
+C 0xaefb dos columnas a la derecha
+C 0xaefc HL al byte siguiente, para la proxima
+C 0xaefd cambia al otro juego de registros: 32: la fila de colores de abajo
+C 0xaefe HL, con lo que habia en DE
+C 0xaeff 32: la fila de colores de abajo
+C 0xaf02 HL + 32: la fila de colores de abajo
+C 0xaf03 DE otra vez: dos filas de dos
+C 0xaf04 guarda DE mientras llama a copia_colores_de_baldosa y tira_siguiente
+C 0xaf05 dos filas de dos
+C 0xaf08 vuelve a los de antes: la baldosa que toca
+C 0xaf09 la baldosa que toca
+C 0xaf0c bit 7 de la baldosa que toca?
+C 0xaf0e donde empiezan las baldosas de la que viene detras
+C 0xaf11 DE otra vez, como en 0xAF04
+C 0xaf12 DE al byte siguiente, para la proxima
+C 0xaf13 DE al byte siguiente, para la proxima
+C 0xaf14 BC otra vez: la baldosa siguiente
+C 0xaf15 repite desde 0xAED4, 16 vueltas: el trozo que se esta pintando
+C 0xaf17 la baldosa siguiente: 16 puntos por vuelta, el doble que el decorado
+C 0xaf1a en la escena de la posta es un nop, y el suelo se para
+C 0xaf1b guarda por que baldosa de la tira va
+C 0xaf1e era la ultima?
+C 0xaf20 no: los puntos y los colores de la tira
+C 0xaf22 la tira siguiente
+C 0xaf25 HL al byte siguiente de por que tira del suelo va
+C 0xaf26 guarda por que tira del suelo va
+C 0xaf29 lee por que tira del suelo va
+C 0xaf2a por que tira del suelo va, a L
+C 0xaf2b H a cero, para multiplicar solo L
+C 0xaf2d x 2: por que tira del suelo va
+C 0xaf2e por que tira del suelo va, a E
+C 0xaf2f H a cero, para multiplicar solo L, a D
+C 0xaf30 HL x 2, y ya esta
+C 0xaf31 HL + DE
+C 0xaf32 HL x 2, y ya esta
+C 0xaf33 HL + DE
+C 0xaf34 por 28 baldosas
+C 0xaf35 cinco de 28 baldosas
+C 0xaf38 HL + cinco de 28 baldosas
+C 0xaf39 guarda por que baldosa de la tira va
+C 0xaf3c sin interrupciones mientras escribe en la VRAM
+C 0xaf3d 16 lineas de 32 bytes y dos filas de colores
+C 0xaf40 la VRAM: linea 176, tercera columna
+C 0xaf43 28 columnas
+C 0xaf45 guarda BC mientras llama a apunta_a_la_vram
+C 0xaf46 guarda DE mientras llama a apunta_a_la_vram
+C 0xaf47 guarda HL mientras llama a apunta_a_la_vram
+C 0xaf48 para escribir en HL
+C 0xaf4b dieciseis lineas
+C 0xaf4d HL pasa a DE: dieciseis lineas
+C 0xaf4e guarda BC: hace falta para otra cosa (a la VRAM)
+C 0xaf4f lee el byte que toca: a la VRAM
+C 0xaf50 a la VRAM
+C 0xaf52 32: para sumarlo
+C 0xaf55 HL + 32: para sumarlo
+C 0xaf56 BC otra vez, como en 0xAF4E
+C 0xaf58 no: atras, a 0xAF4E: a la VRAM
+C 0xaf5a HL otra vez, como en 0xAF47
+C 0xaf5b 64: para sumarlo
+C 0xaf5e HL + 64: para sumarlo
+C 0xaf5f DE otra vez: los colores de la tira
+C 0xaf60 DE al byte siguiente, para la proxima
+C 0xaf61 los colores de la tira
+C 0xaf62 repite desde 0xAF45, 28 vueltas: para escribir en HL
+C 0xaf67 sus colores en la VRAM
+C 0xaf6a 28 vueltas
+C 0xaf6c guarda BC mientras llama a apunta_a_la_vram y color_al_msx
+C 0xaf6d guarda DE mientras llama a apunta_a_la_vram y color_al_msx
+C 0xaf6e guarda HL mientras llama a apunta_a_la_vram y color_al_msx
+C 0xaf6f para escribir en HL
+C 0xaf72 dos filas
+C 0xaf74 HL pasa a DE: dos filas
+C 0xaf75 guarda BC mientras llama a color_al_msx
+C 0xaf76 lee el byte que toca: del color del Spectrum al del MSX
+C 0xaf77 del color del Spectrum al del MSX
+C 0xaf7a el mismo en las ocho lineas
+C 0xaf7c a la VRAM
+C 0xaf7e tiempo muerto: el VDP no va mas deprisa
+C 0xaf7f tiempo muerto: el VDP no va mas deprisa
+C 0xaf80 repite desde 0xAF7C, 8 vueltas: a la VRAM
+C 0xaf82 32: para sumarlo
+C 0xaf85 HL + 32: para sumarlo
+C 0xaf86 BC otra vez, como en 0xAF75
+C 0xaf88 no: atras, a 0xAF75: del color del Spectrum al del MSX
+C 0xaf8a HL otra vez, como en 0xAF6E
+C 0xaf8b 64: para sumarlo
+C 0xaf8e HL + 64: para sumarlo
+C 0xaf8f DE otra vez, como en 0xAF6D
+C 0xaf90 DE al byte siguiente, para la proxima
+C 0xaf91 BC otra vez, como en 0xAF6C
+C 0xaf92 repite desde 0xAF6C, 28 vueltas: para escribir en HL
+C 0xaf94 vuelven las interrupciones, y con ellas la musica
+C 0xaf95 fin de saca_el_suelo
+C 0xaf96 guarda HL: hace falta para otra cosa (por que tira del suelo va)
+C 0xaf97 por que tira del suelo va
+C 0xaf9a HL al byte siguiente de por que tira del suelo va
+C 0xaf9b lee por que tira del suelo va
+C 0xaf9c por que tira del suelo va, a L
+C 0xaf9d H a cero, para multiplicar solo L
+C 0xaf9f x 2: por que tira del suelo va
+C 0xafa0 por que tira del suelo va, a E
+C 0xafa1 H a cero, para multiplicar solo L, a D
+C 0xafa2 HL x 2, y ya esta
+C 0xafa3 HL + DE
+C 0xafa4 HL x 2, y ya esta
+C 0xafa5 HL + DE
+C 0xafa6 HL x 2, y ya esta
+C 0xafa7 cinco de 28 baldosas
+C 0xafaa HL + cinco de 28 baldosas
+C 0xafab guarda el trozo que se esta pintando
+C 0xafae HL otra vez, como en 0xAF96
+C 0xafaf fin de tira_siguiente
+C 0xafb0 HL pasa a DE, y al reves
+C 0xafb3 copia un byte
+C 0xafb5 copia un byte
+C 0xafb7 HL pasa a DE, y al reves
+C 0xafb8 30: para sumarlo
+C 0xafbb HL + 30: para sumarlo
+C 0xafbc HL pasa a DE, y al reves
+C 0xafbe no: atras, a 0xAFB3
+C 0xafc0 fin de copia_baldosa
+C 0xafc3 copia un byte
+C 0xafc5 copia un byte
+C 0xafc7 HL pasa a DE, y al reves
+C 0xafc8 30: para sumarlo
+C 0xafcb HL + 30: para sumarlo
+C 0xafcc HL pasa a DE, y al reves
+C 0xafce no: atras, a 0xAFC3
+C 0xafd0 fin de copia_colores_de_baldosa
+C 0xafd1 HL pasa a DE, y al reves
+C 0xafd4 copia un byte
+C 0xafd6 copia un byte
+C 0xafd8 copia un byte
+C 0xafda copia un byte
+C 0xafdc HL pasa a DE, y al reves
+C 0xafdd 28: para sumarlo
+C 0xafe0 HL + 28: para sumarlo
+C 0xafe1 HL pasa a DE, y al reves
+C 0xafe3 no: atras, a 0xAFD4
+C 0xafe5 fin de copia_trozo
+C 0xafe8 copia un byte
+C 0xafea copia un byte
+C 0xafec copia un byte
+C 0xafee copia un byte
+C 0xaff0 HL pasa a DE, y al reves
+C 0xaff1 28: para sumarlo
+C 0xaff4 HL + 28: para sumarlo
+C 0xaff5 HL pasa a DE, y al reves
+C 0xaff7 no: atras, a 0xAFE8
+C 0xaff9 fin de copia_colores_de_trozo
+C 0xb05a del color del Spectrum al del MSX
+C 0xb05d sin interrupciones mientras: para escribir en HL
+C 0xb05e guarda BC mientras llama a apunta_a_la_vram y linea_de_abajo
+C 0xb05f guarda HL mientras llama a apunta_a_la_vram y linea_de_abajo
+C 0xb060 guarda BC mientras llama a apunta_a_la_vram y linea_de_abajo
+C 0xb061 guarda HL mientras llama a apunta_a_la_vram
+C 0xb062 para escribir en HL
+C 0xb065 8 vueltas
+C 0xb067 a la VRAM
+C 0xb069 tiempo muerto: el VDP no va mas deprisa
+C 0xb06a tiempo muerto: el VDP no va mas deprisa
+C 0xb06b repite desde 0xB067, 8 vueltas: a la VRAM
+C 0xb06d HL otra vez: 8 vueltas
+C 0xb06e 8 vueltas
+C 0xb070 cada 64 lineas salta al tercio siguiente
+C 0xb073 repite desde 0xB070, 8 vueltas: cada 64 lineas salta al tercio siguiente
+C 0xb075 BC otra vez, como en 0xB060
+C 0xb076 repite desde 0xB060, B vueltas: para escribir en HL
+C 0xb078 HL otra vez, como en 0xB05F
+C 0xb079 64: para sumarlo
+C 0xb07c HL + 64: para sumarlo
+C 0xb07d BC otra vez, como en 0xB05E
+C 0xb07f no: atras, a 0xB05E: para escribir en HL
+C 0xb081 vuelven las interrupciones, y con ellas la musica
+C 0xb082 fin de pinta_colores
+C 0xb083 los colores a negro, para que no se vea pintar
+C 0xb086 sin interrupciones mientras: los colores del marcador
+C 0xb087 los colores del marcador
+C 0xb08a la VRAM de los colores
+C 0xb08d 32 columnas
+C 0xb08f guarda BC mientras llama a apunta_a_la_vram y color_al_msx
+C 0xb090 guarda DE mientras llama a apunta_a_la_vram y color_al_msx
+C 0xb091 guarda HL mientras llama a apunta_a_la_vram y color_al_msx
+C 0xb092 para escribir en HL
+C 0xb095 HL pasa a DE: para escribir en HL
+C 0xb096 tres filas
+C 0xb098 guarda BC mientras llama a color_al_msx
+C 0xb099 lee el byte que toca: del color del Spectrum al del MSX
+C 0xb09a del color del Spectrum al del MSX
+C 0xb09d 8 vueltas
+C 0xb09f a la VRAM
+C 0xb0a1 tiempo muerto: el VDP no va mas deprisa
+C 0xb0a2 tiempo muerto: el VDP no va mas deprisa
+C 0xb0a3 repite desde 0xB09F, 8 vueltas: a la VRAM
+C 0xb0a5 32: para sumarlo
+C 0xb0a8 HL + 32: para sumarlo
+C 0xb0a9 BC otra vez, como en 0xB098
+C 0xb0ab no: atras, a 0xB098: del color del Spectrum al del MSX
+C 0xb0ad HL otra vez, como en 0xB091
+C 0xb0ae 64: para sumarlo
+C 0xb0b1 HL + 64: para sumarlo
+C 0xb0b2 DE otra vez: las columnas de los lados: 21 filas
+C 0xb0b3 DE al byte siguiente, para la proxima
+C 0xb0b4 BC otra vez: las columnas de los lados: 21 filas
+C 0xb0b5 repite desde 0xB08F, 32 vueltas: para escribir en HL
+C 0xb0b7 las columnas de los lados: 21 filas
+C 0xb0bc 0x70, amarillo oscuro y negro
+C 0xb0c1 guarda BC mientras llama a pinta_colores
+C 0xb0c2 guarda A y banderas mientras llama a pinta_colores
+C 0xb0c3 un rectangulo de la pantalla de un solo color
+C 0xb0c6 A y banderas otra vez: un rectangulo de la pantalla de un solo
+C 0xb0c7 BC otra vez: un rectangulo de la pantalla de un solo
+C 0xb0cb guarda BC mientras llama a pinta_colores
+C 0xb0cc un rectangulo de la pantalla de un solo color
+C 0xb0cf BC otra vez: 0x30, el centro de las columnas, mas oscuro
+C 0xb0d0 0x30, el centro de las columnas, mas oscuro
+C 0xb0d5 guarda BC mientras llama a pinta_colores
+C 0xb0d6 guarda A y banderas mientras llama a pinta_colores
+C 0xb0d7 un rectangulo de la pantalla de un solo color
+C 0xb0da A y banderas otra vez: un rectangulo de la pantalla de un solo
+C 0xb0db BC otra vez: un rectangulo de la pantalla de un solo
+C 0xb0df un rectangulo de la pantalla de un solo color
+C 0xb0e6 la mitad izquierda del marcador
+C 0xb0ec guarda BC mientras llama a pinta_un_dibujo
+C 0xb0ed B lineas por C columnas, desde DE
+C 0xb0f2 el coche pequenio de en medio
+C 0xb0f4 24 lineas por 4 columnas
+C 0xb0fa B lineas por C columnas, desde DE
+C 0xb0fd BC otra vez: la mitad derecha
+C 0xb0fe la mitad derecha
+C 0xb104 B lineas por C columnas, desde DE
+C 0xb107 la columna de la izquierda: 168 lineas
+C 0xb10b guarda BC mientras llama a pinta_un_dibujo
+C 0xb10c 168 lineas por 2 columnas
+C 0xb10f guarda DE mientras llama a pinta_un_dibujo
+C 0xb113 B lineas por C columnas, desde DE
+C 0xb116 DE otra vez: la de la derecha es el mismo dibujo
+C 0xb117 BC otra vez: la de la derecha es el mismo dibujo
+C 0xb118 la de la derecha es el mismo dibujo
+C 0xb11b B lineas por C columnas, desde DE
+C 0xb122 la sierra: blanco sobre negro
+C 0xb127 un rectangulo de la pantalla de un solo color
+C 0xb12e el camino: negro sobre amarillo
+C 0xb133 un rectangulo de la pantalla de un solo color
+C 0xb13a el suelo
+C 0xb13f un rectangulo de la pantalla de un solo color
+C 0xb142 el jugador 1
+C 0xb146 a que se dedica
+C 0xb149 esta en juego?
+C 0xb14a si: adelante, a 0xB175: el jugador 2, lo mismo
+C 0xb14c que esta haciendo?
+C 0xb14f 0xFF: nada, y puede hacer caso al mando
+C 0xb151 si: adelante, a 0xB158: la C
+C 0xb153 acaba lo que tenia entre manos
+C 0xb156 adelante, a 0xB175: el jugador 2, lo mismo
+C 0xb158 la C?
+C 0xb15b lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb15e es 0xFF? (lo que hace)
+C 0xb160 no: adelante, a 0xB175: el jugador 2, lo mismo
+C 0xb162 el cambio acaba de empezar: esta vuelta ya no mira el mando
+C 0xb165 5, el cochero
+C 0xb167 no: adelante, a 0xB16E: 6, el pistolero
+C 0xb169 lee el mando del jugador 1 y lleva el coche
+C 0xb16c adelante, a 0xB175: el jugador 2, lo mismo
+C 0xb16e 6, el pistolero
+C 0xb170 no: adelante, a 0xB175: el jugador 2, lo mismo
+C 0xb172 lee el mando del jugador 1 y apunta
+C 0xb175 el jugador 2, lo mismo
+C 0xb179 su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb17c es cero? (su oficio)
+C 0xb17d si: el coche, los caballos y las dos ruedas, con el bote si lo hay
+C 0xb17f lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb182 es 0xFF? (lo que hace)
+C 0xb184 si: adelante, a 0xB18B: con la C
+C 0xb186 girar, cambiar de puesto, caer o salir del coche
+C 0xb189 el coche, los caballos y las dos ruedas, con el bote si lo hay
+C 0xb18b con la C, el que se ha quedado solo pasa de las riendas al rifle, o al reves
+C 0xb18e lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb191 es 0xFF? (lo que hace)
+C 0xb193 no: el coche, los caballos y las dos ruedas, con el bote si lo hay
+C 0xb195 su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb198 5, el cochero
+C 0xb19a no: adelante, a 0xB1A1: 6, el pistolero
+C 0xb19c lee el mando del jugador 2 y lleva el coche
+C 0xb19f el coche, los caballos y las dos ruedas, con el bote si lo hay
+C 0xb1a1 6, el pistolero
+C 0xb1a3 no: el coche, los caballos y las dos ruedas, con el bote si lo hay
+C 0xb1a5 lee el mando del jugador 2 y apunta
+C 0xb1a8 el coche
+C 0xb1ac su columna y su linea, con el bote
+C 0xb1af la figura del coche
+C 0xb1b1 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xb1b4 los caballos
+C 0xb1b8 su columna
+C 0xb1bb van 18 pasos mas a la derecha
+C 0xb1bd su columna, a C
+C 0xb1be su linea
+C 0xb1c1 y 12 lineas mas abajo
+C 0xb1c3 su linea, a B
+C 0xb1c4 su paso
+C 0xb1c7 su paso + 1
+C 0xb1c8 tres pasos
+C 0xb1ca si: adelante, a 0xB1CD: su paso
+C 0xb1cc A a cero, para su paso
+C 0xb1cd guarda su paso
+C 0xb1d0 los tres del galope
+C 0xb1d4 D a cero: solo cuenta E
+C 0xb1d6 las figuras del galope + DE
+C 0xb1d7 lee las figuras del galope
+C 0xb1d8 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xb1db las dos ruedas
+C 0xb1df el codigo de neg
+C 0xb1e2 las ruedas botan al reves que la caja
+C 0xb1e5 la linea del coche, o la que diga el bote
+C 0xb1ee 32 lineas mas abajo que el coche
+C 0xb1f0 su paso
+C 0xb1f3 su paso + 1
+C 0xb1f4 tres pasos
+C 0xb1f6 si: adelante, a 0xB1F9: su paso
+C 0xb1f8 A a cero, para su paso
+C 0xb1f9 guarda su paso
+C 0xb1fc los tres de la rueda
+C 0xb200 D a cero: solo cuenta E
+C 0xb202 las figuras de la rueda + DE
+C 0xb203 lee las figuras de la rueda
+C 0xb204 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xb207 la linea del coche, o la que diga el bote
+C 0xb20a la de delante, diez pasos a la derecha
+C 0xb20c la de delante, diez pasos a la derecha + C
+C 0xb212 su paso
+C 0xb215 su paso + 1
+C 0xb216 su paso: 3?
+C 0xb218 si: adelante, a 0xB21B: las figuras de la rueda
+C 0xb21a A a cero, y sin acarreo
+C 0xb21b las figuras de la rueda
+C 0xb21f dos nop: deshace el neg
+C 0xb221 las figuras de la rueda + DE
+C 0xb222 lee las figuras de la rueda
+C 0xb226 guarda el neg que da la vuelta al bote para las ruedas de detras
+C 0xb229 guarda A y banderas: hace falta para otra cosa (si el coche va dando un bote)
+C 0xb22a si el coche va dando un bote
+C 0xb22d es cero? (si el coche va dando un bote)
+C 0xb22e si: adelante, a 0xB237: pinta la rueda de delante
+C 0xb230 el bote, un paso mas alla
+C 0xb233 HL al byte siguiente de por donde va el bote
+C 0xb234 guarda por donde va el bote
+C 0xb237 pinta la rueda de delante
+C 0xb238 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xb23b donde va el jugador 1
+C 0xb23f su clase
+C 0xb242 es cero? (su clase)
+C 0xb243 si: adelante, a 0xB263: donde va el jugador 2
+C 0xb248 es 0xFF?
+C 0xb24a si: adelante, a 0xB250: su clase
+C 0xb24c girando el rifle tambien va en su sitio
+C 0xb24e no: adelante, a 0xB263: donde va el jugador 2
+C 0xb250 su clase
+C 0xb253 el cochero, en el pescante
+C 0xb255 no: adelante, a 0xB25C: el pistolero, en el techo
+C 0xb257 el cochero, delante
+C 0xb25a adelante, a 0xB263: donde va el jugador 2
+C 0xb25c el pistolero, en el techo
+C 0xb25e no: adelante, a 0xB263: donde va el jugador 2
+C 0xb260 el pistolero, encima del coche
+C 0xb263 donde va el jugador 2
+C 0xb267 su clase
+C 0xb26a es cero? (su clase)
+C 0xb26b si: adelante, a 0xB28B: acaba de salir uno: la portezuela, abierta
+C 0xb270 es 0xFF?
+C 0xb272 si: adelante, a 0xB278: su clase
+C 0xb274 8?
+C 0xb276 no: adelante, a 0xB28B: acaba de salir uno: la portezuela, abierta
+C 0xb278 su clase
+C 0xb27b su clase: 5?
+C 0xb27d no: adelante, a 0xB284: el pistolero, encima del coche
+C 0xb27f el cochero, delante
+C 0xb282 adelante, a 0xB28B: acaba de salir uno: la portezuela, abierta
+C 0xb284 su clase: 6?
+C 0xb286 no: adelante, a 0xB28B: acaba de salir uno: la portezuela, abierta
+C 0xb288 el pistolero, encima del coche
+C 0xb28b acaba de salir uno: la portezuela, abierta?
+C 0xb28e es cero? (acaba de salir uno: la portezuela, abierta)
+C 0xb28f si: al que toque y como este
+C 0xb291 A a cero, para la portezuela, abierta
+C 0xb292 guarda la portezuela, abierta
+C 0xb295 su columna
+C 0xb298 su columna + 6
+C 0xb29a su columna, a C
+C 0xb29b su linea
+C 0xb29e su linea + 8
+C 0xb2a0 su linea, a B
+C 0xb2a1 la figura de la portezuela
+C 0xb2a3 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xb2a6 la ficha del jugador 1
+C 0xb2aa su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb2ad es cero? (su oficio)
+C 0xb2ae si: adelante, a 0xB2EF: la ficha del jugador 2
+C 0xb2b0 lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb2b3 es 0xFF? (lo que hace)
+C 0xb2b5 si: adelante, a 0xB2BB: el pistolero se pinta de otra manera si va
+C 0xb2b7 lo que hace: 9?
+C 0xb2b9 no: adelante, a 0xB2EF: la ficha del jugador 2
+C 0xb2bb el pistolero se pinta de otra manera si va tumbado
+C 0xb2be el pistolero se pinta de otra manera si va tumbado: 6?
+C 0xb2c0 su linea
+C 0xb2c3 su columna
+C 0xb2c6 si: adelante, a 0xB2D0: cuantas vueltas lleva apretado el disparo
+C 0xb2c8 su figura
+C 0xb2cb la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xb2ce adelante, a 0xB2EF: la ficha del jugador 2
+C 0xb2d0 cuantas vueltas lleva apretado el disparo
+C 0xb2d3 es cero? (cuantas vueltas lleva apretado el disparo)
+C 0xb2d4 si: atras, a 0xB2C8: su figura
+C 0xb2d6 3?
+C 0xb2d8 si: atras, a 0xB2C8: su figura
+C 0xb2da hacia que lado
+C 0xb2dd tumbado, con el rifle hacia un lado
+C 0xb2df hacia que lado: 3?
+C 0xb2e1 si: adelante, a 0xB2E9: tumbado, hacia el otro lado
+C 0xb2e3 hacia que lado: 7?
+C 0xb2e5 si: adelante, a 0xB2E9: tumbado, hacia el otro lado
+C 0xb2e7 adelante, a 0xB2EB: la A en la columna C
+C 0xb2e9 tumbado, hacia el otro lado
+C 0xb2eb tumbado, hacia el otro lado, a A
+C 0xb2ec la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xb2ef la ficha del jugador 2
+C 0xb2f3 su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb2f6 es cero? (su oficio)
+C 0xb2f7 si: O al que sale del coche
+C 0xb2f9 lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb2fc es 0xFF? (lo que hace)
+C 0xb2fe si: adelante, a 0xB304: el jugador 2, lo mismo
+C 0xb300 lo que hace: 9?
+C 0xb302 no: O al que sale del coche
+C 0xb304 el jugador 2, lo mismo
+C 0xb307 el jugador 2, lo mismo: 6?
+C 0xb309 su linea
+C 0xb30c su columna
+C 0xb30f si: adelante, a 0xB319: las vueltas que lleva apretado el disparo
+C 0xb311 su figura
+C 0xb314 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xb317 O al que sale del coche
+C 0xb319 las vueltas que lleva apretado el disparo
+C 0xb31c es cero? (las vueltas que lleva apretado el disparo)
+C 0xb31d si: atras, a 0xB311: su figura
+C 0xb31f 3?
+C 0xb321 si: atras, a 0xB311: su figura
+C 0xb323 hacia donde apunta
+C 0xb326 tumbado, con el rifle hacia un lado
+C 0xb328 hacia donde apunta: 3?
+C 0xb32a si: adelante, a 0xB332: tumbado, hacia el otro lado
+C 0xb32c hacia donde apunta: 7?
+C 0xb32e si: adelante, a 0xB332: tumbado, hacia el otro lado
+C 0xb330 adelante, a 0xB334: la A en la columna C
+C 0xb332 tumbado, hacia el otro lado
+C 0xb334 tumbado, hacia el otro lado, a A
+C 0xb335 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xb338 el hombre que cae, o el que sale del coche
+C 0xb33c la figura del que cae
+C 0xb33f es cero? (la figura del que cae)
+C 0xb340 sale de pinta_al_que_cae si es cero: la figura del que cae
+C 0xb341 la columna del que cae
+C 0xb344 la linea del que cae
+C 0xb347 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xb34a que hace?
+C 0xb34d es 0xFF? (que hace)
+C 0xb34f si esta girando, va de pie
+C 0xb351 las vueltas que lleva apretado el disparo
+C 0xb354 es cero? (las vueltas que lleva apretado el disparo)
+C 0xb355 si: adelante, a 0xB35B: cuatro pasos a la derecha del coche
+C 0xb357 3?
+C 0xb359 tres vueltas con el disparo apretado: tumbado
+C 0xb35b cuatro pasos a la derecha del coche
+C 0xb35e cuatro pasos a la derecha del coche + 4
+C 0xb360 guarda su columna
+C 0xb363 24 lineas mas arriba: de pie en el techo
+C 0xb366 24 lineas mas arriba: de pie en el techo - 0x18
+C 0xb368 guarda su linea
+C 0xb36b sin bote no pasa nada
+C 0xb36e es cero? (sin bote no pasa nada)
+C 0xb36f sale de sube_al_techo si es cero: sin bote no pasa nada
+C 0xb370 en que momento del bote va
+C 0xb373 lee por donde va el bote
+C 0xb374 en el paso mas brusco del bote, cuatro lineas de golpe, sale despedido
+C 0xb376 sale de sube_al_techo si no es igual (en el paso mas brusco del bote)
+C 0xb377 si ya se esta cayendo alguien, se libra
+C 0xb37a es cero? (si ya se esta cayendo alguien, se libra)
+C 0xb37b sale de sube_al_techo si no es cero: si ya se esta cayendo alguien, se libra
+C 0xb37c una vida menos
+C 0xb37f su columna
+C 0xb382 catorce pasos a la derecha del coche
+C 0xb384 guarda su columna
+C 0xb387 su linea
+C 0xb38a ocho lineas mas arriba
+C 0xb38c guarda su linea
+C 0xb38f fin de sube_al_pescante
+C 0xb390 la linea del coche, o la que diga el bote
+C 0xb394 cuatro pasos a la derecha
+C 0xb396 guarda su columna
+C 0xb39a ocho lineas mas arriba: tumbado se le ve menos
+C 0xb39c guarda su linea
+C 0xb39f fin de tumbado_en_el_techo
+C 0xb3a0 si el coche va dando un bote
+C 0xb3a3 es cero? (si el coche va dando un bote)
+C 0xb3a4 no: adelante, a 0xB3AD: por donde va el bote
+C 0xb3a6 su linea
+C 0xb3a9 su columna
+C 0xb3ac fin de altura_con_bote
+C 0xb3ad por donde va el bote
+C 0xb3b0 lee por donde va el bote
+C 0xb3b1 0x80: el bote se ha acabado
+C 0xb3b3 si: adelante, a 0xB3BF: y sigue como si no hubiera pasado nada
+C 0xb3b5 aqui se escribe un neg para las ruedas
+C 0xb3b7 por donde va el bote, a B
+C 0xb3b8 su linea
+C 0xb3bb su linea + por donde va el bote
+C 0xb3bc su linea + por donde va el bote, a B
+C 0xb3bd atras, a 0xB3A9: su columna
+C 0xb3bf y sigue como si no hubiera pasado nada
+C 0xb3c0 guarda si el coche va dando un bote
+C 0xb3c3 la linea del coche, o la que diga el bote
+C 0xb3da cual de los dos?
+C 0xb3dc y ya esta en HL
+C 0xb3dd el jugador 1
+C 0xb3e0 la ficha del jugador 1, byte alto, a A
+C 0xb3e1 la ficha del jugador 1, byte alto, contra H
+C 0xb3e2 no: adelante, a 0xB3FC: las vidas del jugador 2
+C 0xb3e4 la ficha del jugador 1, byte bajo, a A
+C 0xb3e5 la ficha del jugador 1, byte bajo, contra L
+C 0xb3e6 no: adelante, a 0xB3FC: las vidas del jugador 2
+C 0xb3e8 las vidas del jugador 1
+C 0xb3eb todavia le quedan?
+C 0xb3ec si: adelante, a 0xB40E: el que cae, desde donde estaba
+C 0xb3ee el truco lo deja en nop
+C 0xb3ef guarda las vidas del jugador 1
+C 0xb3f2 las vidas del jugador 1, en BCD
+C 0xb3f5 el truco lo deja en nop
+C 0xb3f6 las vidas que se pintan van en BCD
+C 0xb3f7 guarda las vidas del jugador 1, en BCD
+C 0xb3fa adelante, a 0xB40E: el que cae, desde donde estaba
+C 0xb3fc las vidas del jugador 2
+C 0xb3ff es cero? (las vidas del jugador 2)
+C 0xb400 si: adelante, a 0xB40E: el que cae, desde donde estaba
+C 0xb402 el truco lo deja en nop
+C 0xb403 guarda las vidas del jugador 2
+C 0xb406 las vidas del jugador 2, en BCD
+C 0xb409 el truco lo deja en nop
+C 0xb40b guarda las vidas del jugador 2, en BCD
+C 0xb40e el que cae, desde donde estaba
+C 0xb412 nueve: cayendo
+C 0xb414 guarda la figura del que cae
+C 0xb417 guarda lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb41a su columna
+C 0xb41d guarda la columna del que cae
+C 0xb420 su linea
+C 0xb423 guarda la linea del que cae
+C 0xb426 su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb429 el cochero?
+C 0xb42b si: adelante, a 0xB432: la caida del cochero
+C 0xb42d la caida del pistolero
+C 0xb430 adelante, a 0xB435: por donde va el guion
+C 0xb432 la caida del cochero
+C 0xb435 guarda por donde va el guion
+C 0xb438 guarda el guion, byte alto
+C 0xb43b fin de matan_a_uno
+C 0xb47a el coche
+C 0xb47e el jugador 1
+C 0xb482 si sigue en juego
+C 0xb485 es cero? (si sigue en juego)
+C 0xb486 si: adelante, a 0xB492: la ficha del jugador 2
+C 0xb488 nueve: cayendo
+C 0xb48b nueve: cayendo: 9?
+C 0xb48d no: adelante, a 0xB492: la ficha del jugador 2
+C 0xb48f un sitio del guion por vuelta
+C 0xb492 la ficha del jugador 2
+C 0xb496 su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb499 es cero? (su oficio)
+C 0xb49a sale de cae_el_muerto si es cero: su oficio
+C 0xb49b lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb49e el jugador 2 tampoco es el que cae
+C 0xb4a0 sale de cae_el_muerto si no es igual (el jugador 2 tampoco es el que cae)
+C 0xb4a1 el que cae
+C 0xb4a5 por donde va su guion
+C 0xb4a8 el guion, byte alto
+C 0xb4ab HL al byte siguiente, para la proxima
+C 0xb4ac la linea del paso anterior
+C 0xb4ad columna y linea
+C 0xb4ae 0x80: ha llegado al suelo
+C 0xb4b0 si: si le quedan vidas, sale otro del coche
+C 0xb4b2 guarda por donde va el guion
+C 0xb4b5 guarda el guion, byte alto
+C 0xb4b8 la columna del que cae
+C 0xb4bb A + la columna del que cae
+C 0xb4bc guarda la columna del que cae
+C 0xb4bf HL al byte siguiente, que es el que toca
+C 0xb4c0 lee el byte que toca: la linea del que cae
+C 0xb4c1 la linea del que cae
+C 0xb4c4 A + la linea del que cae
+C 0xb4c5 guarda la linea del que cae
+C 0xb4c8 la figura de espaldas, en el aire
+C 0xb4ca guarda la figura del que cae
+C 0xb4cd fin de paso_de_la_caida
+C 0xb4ce la ficha del jugador 1
+C 0xb4d2 su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb4d5 es cero? (su oficio)
+C 0xb4d6 si: adelante, a 0xB4EA: la ficha del jugador 2
+C 0xb4d8 lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb4db el jugador 1 es el que caia?
+C 0xb4dd no: adelante, a 0xB4EA: la ficha del jugador 2
+C 0xb4df las vidas del jugador 1
+C 0xb4e2 es cero? (las vidas del jugador 1)
+C 0xb4e3 sin vidas, no sale nadie
+C 0xb4e6 diez: el relevo sale del coche
+C 0xb4ea la ficha del jugador 2
+C 0xb4ee su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb4f1 es cero? (su oficio)
+C 0xb4f2 si: por la portezuela
+C 0xb4f4 lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb4f7 el jugador 2 es el que caia?
+C 0xb4f9 no: por la portezuela
+C 0xb4fb las vidas del jugador 2
+C 0xb4fe es cero? (las vidas del jugador 2)
+C 0xb4ff sin vidas, no sale nadie
+C 0xb501 diez: el relevo sale del coche
+C 0xb505 el relevo
+C 0xb509 la ficha del coche
+C 0xb50d diez: saliendo
+C 0xb511 su columna
+C 0xb514 a la altura de la portezuela: diez pasos a la derecha
+C 0xb516 guarda la columna del que cae
+C 0xb519 ocho lineas mas abajo
+C 0xb51c ocho lineas mas abajo + 8
+C 0xb51e guarda la linea del que cae
+C 0xb521 su guion
+C 0xb524 guarda por donde va el guion
+C 0xb527 guarda el guion, byte alto
+C 0xb52a si el que queda es el jugador 1
+C 0xb52e su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb531 es cero? (su oficio)
+C 0xb532 si: adelante, a 0xB54B: si el que queda es el jugador 2
+C 0xb534 lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb537 lo que hace: 0x0A?
+C 0xb539 si: adelante, a 0xB54B: si el que queda es el jugador 2
+C 0xb53b su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb53e y llevaba las riendas
+C 0xb540 no: adelante, a 0xB54B: si el que queda es el jugador 2
+C 0xb542 las suelta para coger el rifle
+C 0xb546 de cochero a pistolero o al reves
+C 0xb549 adelante, a 0xB56C: mientras sube al pescante
+C 0xb54b si el que queda es el jugador 2
+C 0xb54f su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb552 es cero? (su oficio)
+C 0xb553 si: adelante, a 0xB56C: mientras sube al pescante
+C 0xb555 lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb558 lo que hace: 0x0A?
+C 0xb55a si: adelante, a 0xB56C: mientras sube al pescante
+C 0xb55c su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb55f y llevaba las riendas
+C 0xb561 no: adelante, a 0xB56C: mientras sube al pescante
+C 0xb563 las suelta para coger el rifle
+C 0xb567 de cochero a pistolero o al reves
+C 0xb56a adelante, a 0xB56C: mientras sube al pescante
+C 0xb56c mientras sube al pescante
+C 0xb56e ese puesto queda vacio: si es el del cochero, el coche ya no se puede mover
+C 0xb572 el hombre que cae, o el que sale del coche
+C 0xb576 su oficio: 5, cochero; 6, pistolero; 0, ya no esta, a cero
+C 0xb57a fin de ya_no_quedan
+C 0xb58e la ficha del coche
+C 0xb592 la ficha del jugador 1
+C 0xb596 pinta la portezuela
+C 0xb598 guarda la portezuela, abierta
+C 0xb59b su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb59e es cero? (su oficio)
+C 0xb59f si: adelante, a 0xB5AD: la ficha del coche
+C 0xb5a1 lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb5a4 lo que hace: 0x0A?
+C 0xb5a6 no: adelante, a 0xB5AD: la ficha del coche
+C 0xb5a8 un sitio del guion por vuelta
+C 0xb5ab adelante, a 0xB5AD: la ficha del coche
+C 0xb5ad la ficha del coche
+C 0xb5b1 la ficha del jugador 2
+C 0xb5b5 su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb5b8 es cero? (su oficio)
+C 0xb5b9 sale de trepa_el_relevo si es cero: su oficio
+C 0xb5ba lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb5bd lo que hace: 0x0A?
+C 0xb5bf sale de trepa_el_relevo si no es igual (lo que hace)
+C 0xb5c0 el que sale
+C 0xb5c4 por donde va el guion
+C 0xb5c7 el guion, byte alto
+C 0xb5ca lee el byte que toca: 0x80: ya esta arriba
+C 0xb5cb 0x80: ya esta arriba
+C 0xb5cd si: adelante, a 0xB5F3: el relevo es siempre el cochero
+C 0xb5cf HL al byte siguiente, que es el que toca
+C 0xb5d1 lee el byte que toca
+C 0xb5d2 HL al byte siguiente, que es el que toca
+C 0xb5d4 lee el byte que toca
+C 0xb5d5 HL al byte siguiente, para la proxima
+C 0xb5d6 guarda por donde va el guion
+C 0xb5d9 guarda el guion, byte alto
+C 0xb5dc guarda A en el otro juego: la columna del que cae
+C 0xb5dd la columna del que cae
+C 0xb5e0 la columna del que cae + B
+C 0xb5e1 guarda la columna del que cae
+C 0xb5e4 la linea del que cae
+C 0xb5e7 la linea del que cae, a B
+C 0xb5e8 recupera el A guardado: la linea del que cae
+C 0xb5e9 A + la linea del que cae
+C 0xb5eb guarda la linea del que cae
+C 0xb5ef guarda la figura del que cae
+C 0xb5f2 fin de paso_del_relevo
+C 0xb5f3 el relevo es siempre el cochero
+C 0xb5f7 y ya hace caso al mando
+C 0xb5fb la figura del que cae, a cero
+C 0xb5ff la ficha del coche
+C 0xb603 fin de paso_del_relevo
+C 0xb604 la primera
+C 0xb607 lee por que pantalla del decorado va
+C 0xb608 por que pantalla del decorado va, a L
+C 0xb609 H a cero, para multiplicar solo L
+C 0xb60b x 2: la primera
+C 0xb60c por que pantalla del decorado va, a E
+C 0xb60d H a cero, para multiplicar solo L, a D
+C 0xb60e HL x 2, y ya esta
+C 0xb60f HL + DE
+C 0xb610 HL x 2, y ya esta
+C 0xb611 por 14
+C 0xb612 donde empiezan las pantallas
+C 0xb615 HL + 36
+C 0xb616 guarda por que trozo de la pantalla va
+C 0xb619 fin de primer_decorado
+C 0xb61a la primera
+C 0xb61d lee por que tira del suelo va
+C 0xb61e por que tira del suelo va, a L
+C 0xb61f H a cero, para multiplicar solo L
+C 0xb621 x 2: la primera
+C 0xb622 por que tira del suelo va, a E
+C 0xb623 H a cero, para multiplicar solo L, a D
+C 0xb624 HL x 2, y ya esta
+C 0xb625 HL + DE
+C 0xb626 HL x 2, y ya esta
+C 0xb627 HL + DE
+C 0xb628 por 28
+C 0xb629 donde empiezan las tiras
+C 0xb62c HL + cinco de 28 baldosas
+C 0xb62d guarda por que baldosa de la tira va
+C 0xb630 fin de primera_tira
+C 0xb631 hacia donde apunta ahora
+C 0xb634 la tabla de las ocho rutinas
+C 0xb637 x 2: hacia donde apunta ahora
+C 0xb638 hacia donde apunta ahora + hacia donde apunta, a E
+C 0xb639 D a cero: solo cuenta E
+C 0xb63b las ocho de los guiones de giro + DE
+C 0xb63c E, byte bajo de las ocho de los guiones de giro
+C 0xb63d HL al byte siguiente de las ocho de los guiones de giro
+C 0xb63e D, byte alto de las ocho de los guiones de giro
+C 0xb63f HL pasa a DE: las ocho de los guiones de giro
+C 0xb640 salta a donde diga HL
+C 0xb641 ocho por ocho
+C 0xb644 adelante, a 0xB667: hacia donde quiere apuntar
+C 0xb649 adelante, a 0xB667: hacia donde quiere apuntar
+C 0xb64e adelante, a 0xB667: hacia donde quiere apuntar
+C 0xb653 adelante, a 0xB667: hacia donde quiere apuntar
+C 0xb658 adelante, a 0xB667: hacia donde quiere apuntar
+C 0xb65d adelante, a 0xB667: hacia donde quiere apuntar
+C 0xb662 adelante, a 0xB667: hacia donde quiere apuntar
+C 0xb664 0xB732: a lo que se suma
+C 0xb667 hacia donde quiere apuntar
+C 0xb66a x 2: hacia donde quiere apuntar
+C 0xb66b hacia donde quiere apuntar + hacia donde quiere, a E
+C 0xb66c D a cero: solo cuenta E
+C 0xb66e 0xB732: a lo que se suma + DE
+C 0xb66f E, byte bajo: por donde va su guion
+C 0xb670 HL al byte siguiente, que es el que toca
+C 0xb671 D, byte alto: por donde va su guion
+C 0xb672 HL pasa a DE, y al reves
+C 0xb673 guarda por donde va su guion
+C 0xb676 guarda su guion, byte alto
+C 0xb679 desde ya apunta hacia alli
+C 0xb67c guarda hacia donde apunta
+C 0xb67f que esta haciendo?
+C 0xb682 8, cambiar de puesto
+C 0xb684 si: anda por encima del coche hasta el otro puesto
+C 0xb687 9, caer
+C 0xb689 si: mientras dura su caida
+C 0xb68c 10, salir del coche
+C 0xb68e no: mientras sube al pescante
+C 0xb691 girando se le olvida lo de tumbarse
+C 0xb692 guarda las vueltas que lleva apretado el disparo
+C 0xb695 por donde va su guion
+C 0xb698 su guion, byte alto
+C 0xb69b la figura de este paso
+C 0xb69c quita el bit 7 de A
+C 0xb69e guarda su figura
+C 0xb6a1 el bit 7: es la ultima
+C 0xb6a3 no: adelante, a 0xB6AD
+C 0xb6a5 HL al byte siguiente, para la proxima
+C 0xb6a6 guarda por donde va su guion
+C 0xb6a9 guarda su guion, byte alto
+C 0xb6ac fin de hace_lo_que_estaba_haciendo
+C 0xb6ad ya esta: libre
+C 0xb6b1 fin de hace_lo_que_estaba_haciendo
+C 0xb7c2 el que se eligio en el menu
+C 0xb7c5 la ficha del jugador 1
+C 0xb7c9 derecha, izquierda, abajo y arriba, sin salirse del camino
+C 0xb7cb el que se eligio en el menu
+C 0xb7ce la ficha del jugador 2
+C 0xb7d2 el coche se mueve entero con el cochero
+C 0xb7d7 nada pulsado?
+C 0xb7d8 no: adelante, a 0xB7E0: de frente
+C 0xb7da la figura del cochero sin hacer nada
+C 0xb7dc guarda su figura
+C 0xb7df fin de lleva_el_coche
+C 0xb7e0 de frente
+C 0xb7e2 derecha
+C 0xb7e4 si: adelante, a 0xB7F2: izquierda
+C 0xb7e6 su columna
+C 0xb7e9 el tope de la derecha, 28
+C 0xb7eb no: adelante, a 0xB7F2: izquierda
+C 0xb7ed un paso: cuatro puntos
+C 0xb7f0 arrea a los caballos
+C 0xb7f2 izquierda
+C 0xb7f4 si: adelante, a 0xB802: su figura
+C 0xb7f6 su columna
+C 0xb7f9 hasta la columna 0
+C 0xb7fb si: adelante, a 0xB802: su figura
+C 0xb7fd guarda su columna
+C 0xb800 frena
+C 0xb802 guarda su figura
+C 0xb805 abajo
+C 0xb807 si: adelante, a 0xB815: arriba
+C 0xb809 su linea
+C 0xb80c cuatro lineas
+C 0xb80e la linea 80 es la ultima
+C 0xb810 no: adelante, a 0xB815: arriba
+C 0xb812 guarda su linea
+C 0xb815 arriba
+C 0xb817 sale de lleva_el_coche si es cero: arriba
+C 0xb818 su linea
+C 0xb81b cuatro lineas
+C 0xb81d la linea 36 es la primera
+C 0xb81f sale de lleva_el_coche si es menor (la linea 36 es la primera)
+C 0xb820 guarda su linea
+C 0xb823 fin de lleva_el_coche
+C 0xb824 el que se eligio en el menu
+C 0xb827 la ficha del jugador 1
+C 0xb82b el arma va hacia donde se empuja el mando
+C 0xb82d el que se eligio en el menu
+C 0xb830 la ficha del jugador 2
+C 0xb834 los cuatro lados y el disparo
+C 0xb835 A: solo los bits de 0x1F
+C 0xb837 hay algo pulsado
+C 0xb839 ha soltado el disparo
+C 0xb83a guarda las vueltas que lleva apretado el disparo
+C 0xb83d hacia donde apunta
+C 0xb840 una figura por lado, desde la 24
+C 0xb842 guarda su figura
+C 0xb845 fin de apunta
+C 0xb846 guarda A y banderas mientras llama a dispara
+C 0xb847 el disparo
+C 0xb849 guarda A y banderas mientras llama a dispara
+C 0xb84a primero dispara
+C 0xb84d A y banderas otra vez: ha soltado el disparo
+C 0xb84e no: adelante, a 0xB854: hacia donde apunta
+C 0xb850 ha soltado el disparo
+C 0xb851 guarda las vueltas que lleva apretado el disparo
+C 0xb854 hacia donde apunta
+C 0xb857 hacia donde apunta, a C
+C 0xb858 A y banderas otra vez: solo la direccion
+C 0xb859 solo la direccion
+C 0xb85b derecha
+C 0xb85d si: adelante, a 0xB88C: 4: derecha
+C 0xb85f izquierda
+C 0xb861 si: adelante, a 0xB87D: 0: izquierda
+C 0xb863 abajo
+C 0xb865 si: adelante, a 0xB894: 6: abajo
+C 0xb867 abajo y derecha
+C 0xb869 si: adelante, a 0xB890: 5: abajo y derecha
+C 0xb86b abajo e izquierda
+C 0xb86d si: adelante, a 0xB898: 7: abajo e izquierda
+C 0xb86f arriba
+C 0xb871 si: adelante, a 0xB884: 2: arriba
+C 0xb873 arriba y derecha
+C 0xb875 si: adelante, a 0xB888: 3: arriba y derecha
+C 0xb877 arriba e izquierda
+C 0xb879 si: adelante, a 0xB880: 1: arriba e izquierda
+C 0xb87b atras, a 0xB83D: hacia donde apunta
+C 0xb87d 0: izquierda
+C 0xb87e adelante, a 0xB89A: ya apunta hacia alli
+C 0xb880 1: arriba e izquierda
+C 0xb882 adelante, a 0xB89A: ya apunta hacia alli
+C 0xb884 2: arriba
+C 0xb886 adelante, a 0xB89A: ya apunta hacia alli
+C 0xb888 3: arriba y derecha
+C 0xb88a adelante, a 0xB89A: ya apunta hacia alli
+C 0xb88c 4: derecha
+C 0xb88e adelante, a 0xB89A: ya apunta hacia alli
+C 0xb890 5: abajo y derecha
+C 0xb892 adelante, a 0xB89A: ya apunta hacia alli
+C 0xb894 6: abajo
+C 0xb896 adelante, a 0xB89A: ya apunta hacia alli
+C 0xb898 7: abajo e izquierda
+C 0xb89a ya apunta hacia alli?
+C 0xb89b si: atras, a 0xB83D: hacia donde apunta
+C 0xb89d guarda lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xb8a0 busca el guion que va de donde apunta a donde quiere apuntar
+C 0xb8a3 cuantas vueltas lleva apretado
+C 0xb8a6 las vueltas que lleva apretado el disparo + 1
+C 0xb8a7 guarda las vueltas que lleva apretado el disparo
+C 0xb8aa las vueltas que lleva apretado el disparo: 3?
+C 0xb8ac a la tercera no dispara: se tumba, y hay que soltar para volver a disparar
+C 0xb8ad lo que falta para poder disparar otra vez
+C 0xb8b0 todavia no ha pasado la espera
+C 0xb8b1 sale de dispara si no es cero: todavia no ha pasado la espera
+C 0xb8b2 guarda IX mientras llama a prepara_la_voz
+C 0xb8b4 las dos balas de los jugadores
+C 0xb8b8 dos balas a la vez como mucho
+C 0xb8ba si hay bala
+C 0xb8bd es cero? (si hay bala)
+C 0xb8be no: adelante, a 0xB900
+C 0xb8c0 la voz A
+C 0xb8c1 el efecto del disparo
+C 0xb8c4 borra la ficha de la voz A y le apunta la partitura DE
+C 0xb8c7 el galope se ha cortado: la vuelta que viene lo arranca otra vez
+C 0xb8c8 guarda si suena el galope
+C 0xb8cb hacia donde apunta
+C 0xb8ce guarda hacia donde va la bala
+C 0xb8d1 si hay bala
+C 0xb8d5 la ficha del coche
+C 0xb8d9 su columna
+C 0xb8dc sale seis pasos a la derecha del coche
+C 0xb8de guarda la columna de la bala
+C 0xb8e1 su linea
+C 0xb8e4 16 lineas mas arriba
+C 0xb8e6 guarda la linea de la bala
+C 0xb8e9 hacia donde va la bala
+C 0xb8ec hacia la derecha sale un poco mas alta
+C 0xb8ee no: adelante, a 0xB8F8: cinco vueltas de espera
+C 0xb8f0 la linea de la bala
+C 0xb8f3 la linea de la bala - 4
+C 0xb8f5 guarda la linea de la bala
+C 0xb8f8 IX otra vez: cinco vueltas de espera
+C 0xb8fa cinco vueltas de espera
+C 0xb8fc guarda lo que falta para poder disparar otra vez
+C 0xb8ff fin de dispara
+C 0xb900 5: para sumarlo
+C 0xb903 IY, 5 mas: a lo que sigue
+C 0xb905 repite desde 0xB8BA, 2 vueltas: si hay bala
+C 0xb907 saca IX, que se guardo antes de llegar aqui
+C 0xb909 fin de dispara
+C 0xb90a la ficha del que pregunta
+C 0xb90c la tecla C
+C 0xb914 el teclado siempre, aunque se juegue con joystick
+C 0xb917 IX otra vez: con los dos vivos no hay cambio
+C 0xb91a A: solo los bits de 1
+C 0xb91c sale de cambio_de_puesto si es cero
+C 0xb91d con los dos vivos no hay cambio: la C es para el que se queda solo
+C 0xb91f la ficha del jugador 1
+C 0xb923 su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb926 es cero? (su oficio)
+C 0xb927 si: adelante, a 0xB936: ocho: cambiando de puesto
+C 0xb929 la ficha del jugador 2
+C 0xb92d su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb930 es cero? (su oficio)
+C 0xb931 si: adelante, a 0xB936: ocho: cambiando de puesto
+C 0xb933 IX otra vez, como en 0xB91D
+C 0xb935 fin de cambio_de_puesto
+C 0xb936 saca IX, que se guardo antes de llegar aqui
+C 0xb938 ocho: cambiando de puesto
+C 0xb93c de cochero a pistolero o al reves
+C 0xb941 espacio, Q, A, O y P, en los bits 4 a 0 de E
+C 0xb944 fin de mando_del_1
+C 0xb945 espacio, Q, A, O y P, en los bits 4 a 0 de E
+C 0xb948 fin de mando_del_2
+C 0xb949 a que se dedica?
+C 0xb94c el cochero
+C 0xb94e si: adelante, a 0xB959: columna y figura
+C 0xb950 el pistolero
+C 0xb952 si: adelante, a 0xB968: columna y figura
+C 0xb954 cualquier otra cosa: no hace nada
+C 0xb958 fin de empieza_el_cambio
+C 0xb959 columna y figura, hasta la que lleva el bit 7
+C 0xb95c guarda por donde va su guion
+C 0xb95f guarda su guion, byte alto
+C 0xb962 desde ya es el pistolero
+C 0xb966 anda por encima del coche hasta el otro puesto
+C 0xb968 columna y figura, hasta la que lleva el bit 7
+C 0xb96b guarda por donde va su guion
+C 0xb96e guarda su guion, byte alto
+C 0xb971 desde ya es el cochero
+C 0xb975 anda por encima del coche hasta el otro puesto
+C 0xb99f al cambiar se levanta
+C 0xb9a0 guarda las vueltas que lleva apretado el disparo
+C 0xb9a3 el coche
+C 0xb9a7 su columna
+C 0xb9aa por donde va su guion
+C 0xb9ad su guion, byte alto
+C 0xb9b0 lee columna y figura, hasta la que lleva el bit 7
+C 0xb9b1 el guion cuenta desde el coche
+C 0xb9b2 guarda su columna
+C 0xb9b5 HL al byte siguiente de columna y figura
+C 0xb9b6 su linea
+C 0xb9b9 24 lineas mas arriba: anda por el techo
+C 0xb9bb guarda su linea
+C 0xb9be lee columna y figura, hasta la que lleva el bit 7
+C 0xb9bf guarda A y banderas: hace falta para otra cosa (su figura)
+C 0xb9c0 HL al byte siguiente de columna y figura
+C 0xb9c1 quita el bit 7 de A
+C 0xb9c3 guarda su figura
+C 0xb9c6 guarda por donde va su guion
+C 0xb9c9 guarda su guion, byte alto
+C 0xb9cc A y banderas otra vez: el bit 7: el ultimo paso
+C 0xb9cd el bit 7: el ultimo paso
+C 0xb9cf sale de paso_del_cambio si es cero: el bit 7: el ultimo paso
+C 0xb9d0 su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xb9d3 su oficio: 5, cochero; 6, pistolero; 0, ya no esta: 5?
+C 0xb9d5 si: adelante, a 0xB9DF: la figura de su puesto nuevo
+C 0xb9d7 el pistolero empieza mirando a la izquierda
+C 0xb9dd adelante, a 0xB9E1: la figura de su puesto nuevo
+C 0xb9df 0x20, para la figura de su puesto nuevo
+C 0xb9e1 la figura de su puesto nuevo
+C 0xb9e4 libre
+C 0xb9e8 la ficha del coche
+C 0xb9ec fin de paso_del_cambio
+C 0xb9ed las dos nuestras y las tres suyas, seguidas
+C 0xb9f1 cinco
+C 0xb9f3 guarda BC mientras llama a sigue_en_la_ventana y pinta_una_figura
+C 0xb9f4 si hay bala
+C 0xb9f7 es cero? (si hay bala)
+C 0xb9f8 si: adelante, a 0xBA55: cinco bytes por bala
+C 0xb9fa de momento, quieta
+C 0xb9fd hacia donde va la bala
+C 0xba00 es cero? (hacia donde va la bala)
+C 0xba01 0, izquierda
+C 0xba04 1, arriba e izquierda
+C 0xba07 2, arriba
+C 0xba0a 3, arriba y derecha
+C 0xba0d 4, derecha
+C 0xba10 5, abajo y derecha
+C 0xba13 6, abajo
+C 0xba15 7: tres pasos a la izquierda
+C 0xba17 y ocho lineas hacia abajo
+C 0xba19 adelante, a 0xBA3B: la columna de la bala
+C 0xba1b tres pasos: doce puntos
+C 0xba1d adelante, a 0xBA3B: la columna de la bala
+C 0xba23 adelante, a 0xBA3B: la columna de la bala
+C 0xba27 adelante, a 0xBA3B: la columna de la bala
+C 0xba29 cuatro pasos: dieciseis puntos; hacia la derecha van mas deprisa
+C 0xba2d adelante, a 0xBA3B: la columna de la bala
+C 0xba31 adelante, a 0xBA3B: la columna de la bala
+C 0xba37 adelante, a 0xBA3B: la columna de la bala
+C 0xba3b la columna de la bala
+C 0xba3e la columna de la bala + E
+C 0xba3f guarda la columna de la bala
+C 0xba43 la linea de la bala
+C 0xba46 la linea de la bala + D
+C 0xba47 guarda la linea de la bala
+C 0xba4b con acarreo si se ve
+C 0xba4e no: adelante, a 0xBA5E: se ha salido
+C 0xba50 la figura de la bala
+C 0xba52 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xba55 cinco bytes por bala
+C 0xba58 IX, 5 mas: a lo que sigue
+C 0xba5a BC otra vez, como en 0xB9F3
+C 0xba5b repite desde 0xB9F3, 5 vueltas: si hay bala
+C 0xba5d fin de mueve_las_balas
+C 0xba5e se ha salido
+C 0xba62 atras, a 0xBA55: cinco bytes por bala
+C 0xba64 la columna de la bala
+C 0xba67 la columna 55
+C 0xba69 sale de sigue_en_la_ventana si es mayor o igual (la columna 55)
+C 0xba6a la linea de la bala
+C 0xba6d la linea 128
+C 0xba6f sale con las banderas de esa comparacion de sigue_en_la_ventana
+C 0xba70 la direccion se conserva
+C 0xba71 el registro R cambia con cada instruccion
+C 0xba73 un numero al azar: solo los bits de 0x3F
+C 0xba75 un numero al azar + 0x80
+C 0xba77 entre 0x80 y 0xBF
+C 0xba78 otra vez R, que ya es otro
+C 0xba7a un numero al azar, comparado, bit a bit, con un numero al azar
+C 0xba7b para apuntar a un sitio cualquiera entre 0x8000 y 0xBFFF
+C 0xba7c y R otra vez
+C 0xba7e mezclado con lo que haya alli
+C 0xba7f HL otra vez, como en 0xBA70
+C 0xba80 fin de azar
+C 0xba81 el camino se ha acabado
+C 0xba84 es cero? (el camino se ha acabado)
+C 0xba85 en la posta no hay peligros
+C 0xba86 lo que falta para otro bache
+C 0xba89 es cero? (lo que falta para otro bache)
+C 0xba8a si: adelante, a 0xBA91: en cual de las cuatro columnas del trozo va
+C 0xba8c hace poco que ha puesto uno
+C 0xba8d guarda lo que falta para otro bache
+C 0xba90 fin de pon_un_bache
+C 0xba91 en cual de las cuatro columnas del trozo va el decorado
+C 0xba94 es cero? (en cual de las cuatro columnas del trozo va)
+C 0xba95 solo cuando el decorado estrena trozo
+C 0xba96 del registro R y de lo que haya en la memoria
+C 0xba99 una de cada ocho veces
+C 0xba9b sale de pon_un_bache si no es cero: una de cada ocho veces
+C 0xba9c del registro R y de lo que haya en la memoria
+C 0xba9f una linea de las quince
+C 0xbaa1 si: atras, a 0xBA9C: del registro R y de lo que haya
+C 0xbaa4 del registro R y de lo que haya en la memoria
+C 0xbaa7 A: solo los bits de 1
+C 0xbaa9 de que clase: 9 o 10
+C 0xbaac los dos baches
+C 0xbab0 dos como mucho
+C 0xbab2 si hay bache, y de que clase
+C 0xbab5 es cero? (si hay bache, y de que clase)
+C 0xbab6 no: adelante, a 0xBAD2
+C 0xbab8 guarda si hay bache, y de que clase
+C 0xbabb por la derecha
+C 0xbac2 D a cero: solo cuenta E
+C 0xbac4 quince lineas donde puede salir
+C 0xbac7 quince lineas donde puede salir + DE
+C 0xbac8 lee quince lineas donde puede salir
+C 0xbac9 guarda la linea del bache
+C 0xbacc veinte vueltas sin otro
+C 0xbace guarda lo que falta para otro bache
+C 0xbad1 fin de pon_un_bache
+C 0xbad2 3: para sumarlo
+C 0xbad5 IX, 3 mas: a lo que sigue
+C 0xbad7 repite desde 0xBAB2, 2 vueltas: si hay bache, y de que clase
+C 0xbad9 fin de pon_un_bache
+C 0xbae9 los dos baches
+C 0xbaed 2 vueltas
+C 0xbaef si hay bache, y de que clase
+C 0xbaf2 es cero? (si hay bache, y de que clase)
+C 0xbaf3 si: adelante, a 0xBB05: los dos baches
+C 0xbaf5 la columna del bache
+C 0xbaf8 dos pasos a la izquierda: ocho puntos, lo mismo que el decorado
+C 0xbafa guarda la columna del bache
+C 0xbafd se ha salido por la izquierda
+C 0xbaff si: adelante, a 0xBB05: los dos baches
+C 0xbb01 si hay bache, y de que clase, a cero
+C 0xbb05 3: para sumarlo
+C 0xbb08 IX, 3 mas: a lo que sigue
+C 0xbb0a repite desde 0xBAEF, 2 vueltas: si hay bache, y de que clase
+C 0xbb0c los dos baches
+C 0xbb10 la ficha del coche
+C 0xbb14 la linea del coche
+C 0xbb17 60 lineas mas abajo: donde pisan las ruedas
+C 0xbb19 la linea del coche, a C
+C 0xbb1a 2 vueltas
+C 0xbb1c guarda BC mientras llama a pinta_una_figura
+C 0xbb1d si hay bache, y de que clase
+C 0xbb20 es cero? (si hay bache, y de que clase)
+C 0xbb21 si: adelante, a 0xBB3D
+C 0xbb23 la linea del bache
+C 0xbb26 la linea del bache, contra la linea del coche
+C 0xbb27 si: adelante, a 0xBB2B: la columna del bache
+C 0xbb29 no: adelante, a 0xBB3D
+C 0xbb2b la linea del bache, a B
+C 0xbb2c la columna del bache
+C 0xbb2f si hay bache, y de que clase
+C 0xbb32 si hay bache, y de que clase: 9?
+C 0xbb34 9: el hoyo pequenio
+C 0xbb36 si: adelante, a 0xBB3A: la A en la columna C
+C 0xbb38 10: el grande
+C 0xbb3a la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xbb3d 3: para sumarlo
+C 0xbb40 IX, 3 mas: a lo que sigue
+C 0xbb42 BC otra vez, como en 0xBB1C
+C 0xbb43 repite desde 0xBB1C, 2 vueltas: si hay bache, y de que clase
+C 0xbb45 fin de baches_de_detras
+C 0xbb46 los dos baches
+C 0xbb4a la ficha del coche
+C 0xbb4e su linea
+C 0xbb51 60 lineas mas abajo: donde pisan las ruedas
+C 0xbb53 su linea, a C
+C 0xbb54 2 vueltas
+C 0xbb56 guarda BC mientras llama a pinta_una_figura
+C 0xbb57 si hay bache, y de que clase
+C 0xbb5a es cero? (si hay bache, y de que clase)
+C 0xbb5b si: adelante, a 0xBB75
+C 0xbb5d la linea del bache
+C 0xbb60 la linea del bache, contra su linea
+C 0xbb61 los de mas abajo, por delante
+C 0xbb63 la linea del bache, a B
+C 0xbb64 la columna del bache
+C 0xbb67 si hay bache, y de que clase
+C 0xbb6a si hay bache, y de que clase: 9?
+C 0xbb6e si: adelante, a 0xBB72: la A en la columna C
+C 0xbb72 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xbb75 3: para sumarlo
+C 0xbb78 IX, 3 mas: a lo que sigue
+C 0xbb7a BC otra vez, como en 0xBB56
+C 0xbb7b repite desde 0xBB56, 2 vueltas: si hay bache, y de que clase
+C 0xbb7d fin de baches_de_delante
+C 0xbb7e lo que falta para otro bandido
+C 0xbb81 es cero? (lo que falta para otro bandido)
+C 0xbb82 si: adelante, a 0xBB89: en cual de las cuatro columnas del trozo va
+C 0xbb84 hace poco que ha salido otro
+C 0xbb85 guarda lo que falta para otro bandido
+C 0xbb88 fin de pon_un_bandido
+C 0xbb89 en cual de las cuatro columnas del trozo va el decorado
+C 0xbb8c es cero? (en cual de las cuatro columnas del trozo va)
+C 0xbb8d 1?
+C 0xbb8f solo cuando el decorado estrena columna
+C 0xbb90 por que trozo de la pantalla va
+C 0xbb93 quince trozos mas alla: el que esta entrando por la derecha
+C 0xbb95 bit 7 de por que trozo de la pantalla va?
+C 0xbb97 si: adelante, a 0xBB9E: y si se acaba la pantalla
+C 0xbb99 HL al byte siguiente de por que trozo de la pantalla va
+C 0xbb9a repite desde 0xBB95, 15 vueltas
+C 0xbb9c adelante, a 0xBBA3: 13: arena sin nada
+C 0xbb9e y si se acaba la pantalla, sigue por la que viene
+C 0xbba1 repite desde 0xBB95, 15 vueltas
+C 0xbba3 lee el byte que toca: 13: arena sin nada
+C 0xbba4 13: arena sin nada
+C 0xbba6 si: adelante, a 0xBBB1: dos clases: 11 y 12
+C 0xbba8 39: la sombra del costado de una casa
+C 0xbbaa si: adelante, a 0xBBB1: dos clases: 11 y 12
+C 0xbbac 49: la de una casa blanca
+C 0xbbae si: adelante, a 0xBBB1: dos clases: 11 y 12
+C 0xbbb0 fin de pon_un_bandido
+C 0xbbb1 dos clases: 11 y 12
+C 0xbbb4 A: solo los bits de 1
+C 0xbbb6 0x0B, para si hay bandido, y de que clase
+C 0xbbb8 A + 0x0B
+C 0xbbba la ficha del bandido
+C 0xbbbe si hay bandido, y de que clase
+C 0xbbc1 es cero? (si hay bandido, y de que clase)
+C 0xbbc2 sale de pon_un_bandido si no es cero: si hay bandido, y de que clase
+C 0xbbc3 guarda si hay bandido, y de que clase
+C 0xbbc6 por la derecha
+C 0xbbca a la altura de la acera
+C 0xbbce del registro R y de lo que haya en la memoria
+C 0xbbd1 A: solo los bits de 0x0F
+C 0xbbd3 guarda lo que le falta para disparar
+C 0xbbd6 veinte vueltas sin otro
+C 0xbbd8 guarda lo que falta para otro bandido
+C 0xbbdb fin de pon_un_bandido
+C 0xbbdc el camino se ha acabado
+C 0xbbdf es cero? (el camino se ha acabado)
+C 0xbbe0 sale de bandido_de_a_pie si no es cero: el camino se ha acabado
+C 0xbbe1 la ficha del bandido
+C 0xbbe5 si hay bandido, y de que clase
+C 0xbbe8 es cero? (si hay bandido, y de que clase)
+C 0xbbe9 sale de bandido_de_a_pie si es cero: si hay bandido, y de que clase
+C 0xbbea la ficha del coche
+C 0xbbee su columna
+C 0xbbf1 nueve pasos a la derecha: el centro del coche
+C 0xbbf3 su columna, a C
+C 0xbbf4 la columna del bandido
+C 0xbbf7 ocho puntos por vuelta: va clavado al decorado
+C 0xbbf9 guarda la columna del bandido
+C 0xbbfc la columna del bandido: 0x38?
+C 0xbbfe si: adelante, a 0xBC05: las tres figuras de uno
+C 0xbc00 si hay bandido, y de que clase, a cero
+C 0xbc04 fin de bandido_de_a_pie
+C 0xbc05 las tres figuras de uno
+C 0xbc07 si hay bandido, y de que clase
+C 0xbc0a si hay bandido, y de que clase: 0x0B?
+C 0xbc0c si: adelante, a 0xBC10: la columna del bandido
+C 0xbc0e y las tres del otro
+C 0xbc10 la columna del bandido
+C 0xbc13 la columna del bandido, contra su columna
+C 0xbc14 si: adelante, a 0xBC1F: lo tiene justo debajo: 6
+C 0xbc16 si: adelante, a 0xBC28: el coche queda a la derecha
+C 0xbc18 el coche ha quedado a la izquierda
+C 0xbc19 7: abajo e izquierda
+C 0xbc1d adelante, a 0xBC2F: la columna del bandido
+C 0xbc21 A + y las tres del otro
+C 0xbc22 lo tiene justo debajo: 6
+C 0xbc26 adelante, a 0xBC2F: la columna del bandido
+C 0xbc2a A + y las tres del otro
+C 0xbc2b el coche queda a la derecha: 5, abajo y derecha
+C 0xbc2f la columna del bandido
+C 0xbc32 la linea del bandido
+C 0xbc35 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xbc38 lo que le falta para disparar
+C 0xbc3b es cero? (lo que le falta para disparar)
+C 0xbc3c si: adelante, a 0xBC42: si hay sitio para otra bala
+C 0xbc3e lo que le falta para disparar, uno menos
+C 0xbc41 fin de bandido_de_a_pie
+C 0xbc42 si hay sitio para otra bala
+C 0xbc45 del registro R y de lo que haya en la memoria
+C 0xbc48 A: solo los bits de 0x0F
+C 0xbc4a de 15 a 30 vueltas hasta el siguiente
+C 0xbc4c guarda lo que le falta para disparar
+C 0xbc4f fin de bandido_de_a_pie
+C 0xbc50 las tres balas de los enemigos
+C 0xbc54 tres balas suyas a la vez como mucho
+C 0xbc56 si hay bala
+C 0xbc59 es cero? (si hay bala)
+C 0xbc5a no: adelante, a 0xBC82
+C 0xbc5c A a cero, para borra la ficha de la voz A y le apunta
+C 0xbc5d el mismo efecto que nuestro disparo
+C 0xbc60 borra la ficha de la voz A y le apunta la partitura DE
+C 0xbc63 A a cero, para si suena el galope
+C 0xbc64 guarda si suena el galope
+C 0xbc67 hacia donde dispara
+C 0xbc6a guarda hacia donde va la bala
+C 0xbc6d si hay bala: 8
+C 0xbc71 la columna del bandido
+C 0xbc74 la columna del bandido + 2
+C 0xbc76 guarda la columna de la bala
+C 0xbc79 la linea del bandido
+C 0xbc7c la linea del bandido + 8
+C 0xbc7e guarda la linea de la bala
+C 0xbc81 fin de dispara_el_bandido
+C 0xbc82 5: para sumarlo
+C 0xbc85 IY, 5 mas: a lo que sigue
+C 0xbc87 repite desde 0xBC56, 3 vueltas: si hay bala
+C 0xbc89 fin de dispara_el_bandido
+C 0xbc8a el camino se ha acabado
+C 0xbc8d es cero? (el camino se ha acabado)
+C 0xbc8e sale de pon_un_jinete si no es cero: el camino se ha acabado
+C 0xbc8f lo que falta para otro jinete 1
+C 0xbc92 es cero? (lo que falta para otro jinete 1)
+C 0xbc93 si: adelante, a 0xBC9A: del registro R y de lo que haya
+C 0xbc95 hace poco que ha salido otro
+C 0xbc96 guarda lo que falta para otro jinete 1
+C 0xbc99 fin de pon_un_jinete
+C 0xbc9a del registro R y de lo que haya en la memoria
+C 0xbc9d A: solo los bits de 0x0F
+C 0xbc9f una de cada dieciseis vueltas
+C 0xbca0 del registro R y de lo que haya en la memoria
+C 0xbca3 A: solo los bits de 0x0F
+C 0xbca5 si: atras, a 0xBCA0: del registro R y de lo que haya
+C 0xbca9 la ficha del jinete 1
+C 0xbcad solo uno
+C 0xbcaf si hay jinete
+C 0xbcb2 es cero? (si hay jinete)
+C 0xbcb3 no: adelante, a 0xBCF4
+C 0xbcb5 si hay jinete: 0x0E
+C 0xbcb9 por la izquierda: ocho pasos antes del canto
+C 0xbcbe D a cero: solo cuenta E
+C 0xbcc0 quince lineas donde puede salir
+C 0xbcc3 quince lineas donde puede salir + DE
+C 0xbcc4 lee quince lineas donde puede salir
+C 0xbcc5 guarda la linea del jinete
+C 0xbcc8 el paso del caballo, a cero
+C 0xbccc del registro R y de lo que haya en la memoria
+C 0xbccf A: solo los bits de 0x0F
+C 0xbcd1 lo que tarda en disparar
+C 0xbcd4 si va muerto, a cero
+C 0xbcd8 la figura del hombre: 9
+C 0xbcdc avanza
+C 0xbce0 sin uso, a cero
+C 0xbce4 del registro R y de lo que haya en la memoria
+C 0xbce7 A: solo los bits de 0x3F
+C 0xbce9 A + 0x40
+C 0xbceb de 64 a 127 vueltas antes de retirarse
+C 0xbcee 0x14, para lo que falta para otro jinete 1
+C 0xbcf0 guarda lo que falta para otro jinete 1
+C 0xbcf3 fin de pon_un_jinete
+C 0xbcf4 12: para sumarlo
+C 0xbcf7 IX, 12 mas: a lo que sigue
+C 0xbcf9 repite desde 0xBCAF, 1 vueltas: si hay jinete
+C 0xbcfb fin de pon_un_jinete
+C 0xbd0b la ficha del coche
+C 0xbd0f la ficha del jinete 1
+C 0xbd13 si hay jinete
+C 0xbd16 es cero? (si hay jinete)
+C 0xbd17 sale de jinete_1 si es cero: si hay jinete
+C 0xbd18 que no se meta en el coche
+C 0xbd1b si va muerto
+C 0xbd1e es cero? (si va muerto)
+C 0xbd1f no: adelante, a 0xBDD1: la ficha del jinete 1
+C 0xbd22 lo que aguanta antes de retirarse
+C 0xbd25 es cero? (lo que aguanta antes de retirarse)
+C 0xbd26 no: adelante, a 0xBD2E: lo que aguanta antes de retirarse, uno menos
+C 0xbd28 se cansa: se retira
+C 0xbd2c adelante, a 0xBD31: si se retira
+C 0xbd2e lo que aguanta antes de retirarse, uno menos
+C 0xbd31 si se retira
+C 0xbd34 es cero? (si se retira)
+C 0xbd35 no: adelante, a 0xBD47: un paso hacia atras
+C 0xbd37 se mueve una vuelta de cada dos
+C 0xbd3a se mueve una vuelta de cada dos, con los bits de 1 del reves
+C 0xbd3c guarda una vuelta si y otra no
+C 0xbd3f si: adelante, a 0xBDC5: el paso del caballo
+C 0xbd42 un paso hacia delante
+C 0xbd45 adelante, a 0xBD4A: se ha salido por la izquierda
+C 0xbd47 un paso hacia atras
+C 0xbd4a se ha salido por la izquierda?
+C 0xbd4d se ha salido por la izquierda: 0x37?
+C 0xbd4f si: adelante, a 0xBD57: la columna del jinete
+C 0xbd51 se ha salido por la izquierda: 0xF8?
+C 0xbd53 no: adelante, a 0xBD57: la columna del jinete
+C 0xbd55 adelante, a 0xBD83: si hay jinete, a cero
+C 0xbd57 la columna del jinete
+C 0xbd5a no adelanta la columna 30
+C 0xbd5c si: adelante, a 0xBD69: su columna
+C 0xbd5e la columna del jinete: 0xF8?
+C 0xbd60 no: adelante, a 0xBD68: su columna
+C 0xbd62 la columna del jinete: 0x1D
+C 0xbd66 adelante, a 0xBD69: su columna
+C 0xbd68 A a cero, y sin acarreo
+C 0xbd6a su columna
+C 0xbd6d dos pasos por delante del coche
+C 0xbd6f su columna, contra B
+C 0xbd70 no: adelante, a 0xBD78: la columna del jinete
+C 0xbd72 los ha pasado: afloja el doble
+C 0xbd75 la columna del jinete, uno menos
+C 0xbd78 la columna del jinete
+C 0xbd7b la columna del jinete: 0x37?
+C 0xbd7d si: adelante, a 0xBD88: lo que le falta para disparar
+C 0xbd7f la columna del jinete: 0xF8?
+C 0xbd81 no: adelante, a 0xBD88: lo que le falta para disparar
+C 0xbd83 si hay jinete, a cero
+C 0xbd87 fin de jinete_1
+C 0xbd88 lo que le falta para disparar
+C 0xbd8b es cero? (lo que le falta para disparar)
+C 0xbd8c si: adelante, a 0xBD97: del registro R y de lo que haya
+C 0xbd8e lo que le falta para disparar, uno menos
+C 0xbd91 mientras espera, la figura con el arma levantada
+C 0xbd95 adelante, a 0xBDC5: el paso del caballo
+C 0xbd97 del registro R y de lo que haya en la memoria
+C 0xbd9a A: solo los bits de 0x0F
+C 0xbd9c de 15 a 30 vueltas hasta el siguiente
+C 0xbd9e guarda lo que le falta para disparar
+C 0xbda1 su linea
+C 0xbda4 la linea del jinete
+C 0xbda7 a que altura va el coche
+C 0xbda8 si: adelante, a 0xBDB8: 4: derecha
+C 0xbdaa si: adelante, a 0xBDB2: 3: arriba y derecha
+C 0xbdac 5: abajo y derecha
+C 0xbdae la figura que dispara hacia abajo
+C 0xbdb0 adelante, a 0xBDBC: hacia donde dispara
+C 0xbdb2 3: arriba y derecha
+C 0xbdb4 la figura que dispara hacia arriba
+C 0xbdb6 adelante, a 0xBDBC: hacia donde dispara
+C 0xbdb8 4: derecha
+C 0xbdba la figura que dispara de frente
+C 0xbdbc guarda hacia donde dispara
+C 0xbdbf guarda la figura del hombre
+C 0xbdc2 si hay sitio para otra bala
+C 0xbdc5 el paso del caballo
+C 0xbdc8 el paso del caballo + 1
+C 0xbdc9 tres pasos de galope
+C 0xbdcb si: adelante, a 0xBDCE: el paso del caballo
+C 0xbdcd A a cero, para el paso del caballo
+C 0xbdce guarda el paso del caballo
+C 0xbdd1 la ficha del jinete 1
+C 0xbdd5 su linea
+C 0xbdd8 24 lineas mas abajo que el coche
+C 0xbdda su linea, a C
+C 0xbddb 1 vueltas
+C 0xbddd guarda BC: hace falta para otra cosa (si hay jinete)
+C 0xbdde si hay jinete
+C 0xbde1 es cero? (si hay jinete)
+C 0xbde2 si: adelante, a 0xBE14
+C 0xbde4 la linea del jinete
+C 0xbde7 la linea del jinete, contra su linea
+C 0xbde8 va por delante: se pinta luego
+C 0xbdea la linea del jinete, a B
+C 0xbdeb si va muerto
+C 0xbdee es cero? (si va muerto)
+C 0xbdef muerto: el caballo sigue solo
+C 0xbdf1 BC otra vez, como en 0xBDDD
+C 0xbdf2 el hombre cae y el caballo se escapa hacia delante
+C 0xbdf5 la columna del jinete
+C 0xbdf8 el paso del caballo
+C 0xbdfb las figuras del galope del jinete
+C 0xbdfe el paso del caballo, a E
+C 0xbdff D a cero: solo cuenta E
+C 0xbe01 las figuras del galope del jinete + DE
+C 0xbe02 lee las figuras del galope del jinete
+C 0xbe03 guarda BC mientras llama a pinta_una_figura
+C 0xbe04 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xbe07 primero el caballo
+C 0xbe08 y el hombre, dos pasos a la derecha
+C 0xbe0b ocho lineas mas arriba
+C 0xbe0e la figura del hombre
+C 0xbe11 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xbe14 12: para sumarlo
+C 0xbe17 IX, 12 mas: a lo que sigue
+C 0xbe19 saca BC, que se guardo antes de llegar aqui
+C 0xbe1a repite desde 0xBDDD, 1 vueltas: si hay jinete
+C 0xbe1c fin de jinete_1
+C 0xbe1d la ficha del coche
+C 0xbe21 la ficha del jinete 1
+C 0xbe25 su linea
+C 0xbe28 24 lineas mas abajo que el coche
+C 0xbe2a su linea, a C
+C 0xbe2b 1 vueltas
+C 0xbe2d guarda BC: hace falta para otra cosa (si hay jinete)
+C 0xbe2e si hay jinete
+C 0xbe31 es cero? (si hay jinete)
+C 0xbe32 si: adelante, a 0xBE6A
+C 0xbe34 la linea del jinete
+C 0xbe37 la linea del jinete, contra su linea
+C 0xbe38 va por detras: ya esta pintado
+C 0xbe3a la linea del jinete, a B
+C 0xbe3b si va muerto
+C 0xbe3e es cero? (si va muerto)
+C 0xbe3f si: adelante, a 0xBE45: la columna del jinete
+C 0xbe41 BC otra vez, como en 0xBE2D
+C 0xbe42 el hombre cae y el caballo se escapa hacia delante
+C 0xbe45 la columna del jinete
+C 0xbe48 el paso del caballo
+C 0xbe4b las figuras del galope del jinete
+C 0xbe4e el paso del caballo, a E
+C 0xbe4f D a cero: solo cuenta E
+C 0xbe51 las figuras del galope del jinete + DE
+C 0xbe52 lee las figuras del galope del jinete
+C 0xbe53 guarda BC mientras llama a pinta_una_figura
+C 0xbe54 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xbe57 BC otra vez: si va muerto
+C 0xbe58 si va muerto
+C 0xbe5b es cero? (si va muerto)
+C 0xbe5c no: adelante, a 0xBE6A
+C 0xbe61 A - 8
+C 0xbe64 la figura del hombre
+C 0xbe67 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xbe6a 12: para sumarlo
+C 0xbe6d IX, 12 mas: a lo que sigue
+C 0xbe6f saca BC, que se guardo antes de llegar aqui
+C 0xbe70 repite desde 0xBE2D, 1 vueltas: si hay jinete
+C 0xbe72 fin de jinete_1_delante
+C 0xbe73 el camino se ha acabado
+C 0xbe76 es cero? (el camino se ha acabado)
+C 0xbe77 sale de pon_otro_jinete si no es cero: el camino se ha acabado
+C 0xbe78 lo que falta para otro jinete 2
+C 0xbe7b es cero? (lo que falta para otro jinete 2)
+C 0xbe7c si: adelante, a 0xBE83: del registro R y de lo que haya
+C 0xbe7f guarda lo que falta para otro jinete 2
+C 0xbe82 fin de pon_otro_jinete
+C 0xbe83 del registro R y de lo que haya en la memoria
+C 0xbe86 una de cada 32 vueltas
+C 0xbe88 sale de pon_otro_jinete si no es cero: una de cada 32 vueltas
+C 0xbe89 del registro R y de lo que haya en la memoria
+C 0xbe8c A: solo los bits de 0x0F
+C 0xbe8e si: atras, a 0xBE89: del registro R y de lo que haya
+C 0xbe92 la ficha del jinete 2
+C 0xbe96 si hay jinete
+C 0xbe99 es cero? (si hay jinete)
+C 0xbe9a solo uno
+C 0xbe9b si hay jinete: 0x0E
+C 0xbe9f por la izquierda
+C 0xbea4 D a cero: solo cuenta E
+C 0xbea6 quince lineas, las mismas
+C 0xbea9 quince lineas, las mismas + DE
+C 0xbeaa lee quince lineas, las mismas
+C 0xbeab guarda la linea del jinete
+C 0xbeae el paso del caballo, a cero
+C 0xbeb2 la ficha del jinete 1
+C 0xbeb6 su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xbeb9 es cero? (su oficio)
+C 0xbeba si: adelante, a 0xBEC2: del registro R y de lo que haya
+C 0xbebc su linea
+C 0xbebf no en la misma linea que el jinete 1
+C 0xbec0 si: atras, a 0xBE89: del registro R y de lo que haya
+C 0xbec2 del registro R y de lo que haya en la memoria
+C 0xbec5 A: solo los bits de 0x0F
+C 0xbec7 guarda lo que le falta para disparar
+C 0xbeca si va muerto, a cero
+C 0xbece la figura del hombre: 9
+C 0xbed2 si se retira, a cero
+C 0xbed6 sin uso, a cero
+C 0xbeda del registro R y de lo que haya en la memoria
+C 0xbedd A: solo los bits de 0x1F
+C 0xbedf A + 0x40
+C 0xbee1 guarda lo que aguanta antes de retirarse
+C 0xbee4 sesenta vueltas sin otro
+C 0xbee6 guarda lo que falta para otro jinete 2
+C 0xbee9 fin de pon_otro_jinete
+C 0xbef9 la ficha del coche
+C 0xbefd la ficha del jinete 2
+C 0xbf01 si hay jinete
+C 0xbf04 es cero? (si hay jinete)
+C 0xbf05 sale de jinete_2 si es cero: si hay jinete
+C 0xbf06 que no se meta en el coche
+C 0xbf09 si va muerto
+C 0xbf0c es cero? (si va muerto)
+C 0xbf0d no: adelante, a 0xBF75: la ficha del jinete 2
+C 0xbf10 una vuelta si y otra no
+C 0xbf13 se mueve una vuelta de cada dos
+C 0xbf15 guarda una vuelta si y otra no
+C 0xbf18 si: adelante, a 0xBF69: el paso del caballo
+C 0xbf1b un paso hacia delante, y nunca se retira
+C 0xbf1e la columna del jinete
+C 0xbf21 ha cruzado la ventana entera?
+C 0xbf23 si: adelante, a 0xBF2E: lo que le falta para disparar
+C 0xbf25 la columna del jinete: 0xF8?
+C 0xbf27 no: adelante, a 0xBF2E: lo que le falta para disparar
+C 0xbf29 fuera
+C 0xbf2d fin de jinete_2
+C 0xbf2e lo que le falta para disparar
+C 0xbf31 es cero? (lo que le falta para disparar)
+C 0xbf32 si: adelante, a 0xBF3D: del registro R y de lo que haya
+C 0xbf34 lo que le falta para disparar, uno menos
+C 0xbf37 la figura del hombre: 0x0A
+C 0xbf3b adelante, a 0xBF69: el paso del caballo
+C 0xbf3d del registro R y de lo que haya en la memoria
+C 0xbf40 A: solo los bits de 0x0F
+C 0xbf42 de 0 a 15 vueltas hasta el siguiente: dispara mas que el otro
+C 0xbf45 su linea
+C 0xbf48 la linea del jinete
+C 0xbf4b su linea, contra la linea del jinete
+C 0xbf4c si: adelante, a 0xBF5C: hacia donde dispara
+C 0xbf4e si: adelante, a 0xBF56
+C 0xbf54 adelante, a 0xBF60: hacia donde dispara
+C 0xbf5a adelante, a 0xBF60: hacia donde dispara
+C 0xbf5c 4, para hacia donde dispara
+C 0xbf5e 0x0A, para la figura del hombre
+C 0xbf60 guarda hacia donde dispara
+C 0xbf63 guarda la figura del hombre
+C 0xbf66 si hay sitio para otra bala
+C 0xbf69 el paso del caballo
+C 0xbf6c el paso del caballo + 1
+C 0xbf6d el paso del caballo: 3?
+C 0xbf6f si: adelante, a 0xBF72: el paso del caballo
+C 0xbf71 A a cero, para el paso del caballo
+C 0xbf72 guarda el paso del caballo
+C 0xbf75 la ficha del jinete 2
+C 0xbf79 su linea
+C 0xbf7c su linea + 0x18
+C 0xbf7e su linea, a C
+C 0xbf7f si hay jinete
+C 0xbf82 es cero? (si hay jinete)
+C 0xbf83 sale de jinete_2 si es cero: si hay jinete
+C 0xbf84 la linea del jinete
+C 0xbf87 la linea del jinete, contra su linea
+C 0xbf88 sale de jinete_2 si es mayor o igual (la linea del jinete)
+C 0xbf89 la linea del jinete, a B
+C 0xbf8a si va muerto
+C 0xbf8d es cero? (si va muerto)
+C 0xbf8e no: el hombre cae y el caballo se escapa hacia delante
+C 0xbf91 la columna del jinete
+C 0xbf94 el paso del caballo
+C 0xbf97 las figuras del galope del jinete
+C 0xbf9a el paso del caballo, a E
+C 0xbf9b D a cero: solo cuenta E
+C 0xbf9d las figuras del galope del jinete + DE
+C 0xbf9e lee las figuras del galope del jinete
+C 0xbf9f guarda BC mientras llama a pinta_una_figura
+C 0xbfa0 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xbfa3 BC otra vez, como en 0xBF9F
+C 0xbfa7 A - 8
+C 0xbfaa la figura del hombre
+C 0xbfad la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xbfb0 la ficha del coche
+C 0xbfb4 la ficha del jinete 2
+C 0xbfb8 su linea
+C 0xbfbb su linea + 0x18
+C 0xbfbd su linea, a C
+C 0xbfbe si hay jinete
+C 0xbfc1 es cero? (si hay jinete)
+C 0xbfc2 sale de jinete_2_delante si es cero: si hay jinete
+C 0xbfc3 la linea del jinete
+C 0xbfc6 la linea del jinete, contra su linea
+C 0xbfc7 sale de jinete_2_delante si es menor (la linea del jinete)
+C 0xbfc8 la linea del jinete, a B
+C 0xbfc9 si va muerto
+C 0xbfcc es cero? (si va muerto)
+C 0xbfcd no: el hombre cae y el caballo se escapa hacia delante
+C 0xbfd0 la columna del jinete
+C 0xbfd3 el paso del caballo
+C 0xbfd6 las figuras del galope del jinete
+C 0xbfd9 el paso del caballo, a E
+C 0xbfda D a cero: solo cuenta E
+C 0xbfdc las figuras del galope del jinete + DE
+C 0xbfdd lee las figuras del galope del jinete
+C 0xbfde guarda BC mientras llama a pinta_una_figura
+C 0xbfdf la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xbfe2 BC otra vez, como en 0xBFDE
+C 0xbfe6 A - 8
+C 0xbfe9 la figura del hombre
+C 0xbfec la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xbff2 las tres balas de los enemigos
+C 0xbff6 3 vueltas
+C 0xbff8 si hay bala
+C 0xbffb es cero? (si hay bala)
+C 0xbffc no: adelante, a 0xC022
+C 0xbffe A a cero, para borra la ficha de la voz A y le apunta
+C 0xbfff un golpe de ruido que se apaga
+C 0xc002 borra la ficha de la voz A y le apunta la partitura DE
+C 0xc005 A a cero, para si suena el galope
+C 0xc006 guarda si suena el galope
+C 0xc009 hacia donde dispara
+C 0xc00c guarda hacia donde va la bala
+C 0xc00f si hay bala: 8
+C 0xc013 la columna del jinete
+C 0xc016 la columna del jinete + 3
+C 0xc018 guarda la columna de la bala
+C 0xc01b la linea del jinete
+C 0xc01e guarda la linea de la bala
+C 0xc021 fin de dispara_el_jinete
+C 0xc022 5: para sumarlo
+C 0xc025 IY, 5 mas: a lo que sigue
+C 0xc027 repite desde 0xBFF8, 3 vueltas: si hay bala
+C 0xc029 fin de dispara_el_jinete
+C 0xc02a los dos baches
+C 0xc02e la ficha del coche
+C 0xc032 2 vueltas
+C 0xc034 los dos baches
+C 0xc035 si hay bache, y de que clase
+C 0xc038 es cero? (si hay bache, y de que clase)
+C 0xc039 si: adelante, a 0xC081
+C 0xc03b su columna
+C 0xc03e su columna + 0x0C
+C 0xc040 las ruedas: de 12 a 20 pasos a la derecha del coche
+C 0xc041 su columna + 8
+C 0xc043 su columna, a B
+C 0xc044 su linea
+C 0xc047 su linea + 0x20
+C 0xc049 de 32 a 56 lineas mas abajo
+C 0xc04a su linea + 0x18
+C 0xc04c su linea, a D
+C 0xc04d la columna del bache
+C 0xc050 la columna del bache, contra su columna
+C 0xc051 no: adelante, a 0xC081
+C 0xc053 la columna del bache, contra su columna
+C 0xc054 si: adelante, a 0xC081
+C 0xc056 la linea del bache
+C 0xc059 la linea del bache, contra su linea
+C 0xc05a si: adelante, a 0xC081
+C 0xc05c la linea del bache, contra su linea
+C 0xc05d no: adelante, a 0xC081
+C 0xc05f si ya va botando, no cuenta
+C 0xc062 es cero? (si ya va botando, no cuenta)
+C 0xc063 no: adelante, a 0xC081
+C 0xc065 empieza un bote
+C 0xc067 guarda si el coche va dando un bote
+C 0xc06a lo que sube y baja el coche en cada vuelta
+C 0xc06d guarda por donde va el bote
+C 0xc070 una raya menos en el coche del marcador
+C 0xc073 y otra
+C 0xc076 las rayas que le faltan al coche
+C 0xc079 con 19 borradas ya no queda coche: diez baches
+C 0xc07b si: adelante, a 0xC081
+C 0xc07d quita de la pila la cuenta: de aqui no se vuelve
+C 0xc07e las ruedas se van solas y los caballos siguen sin el
+C 0xc081 3: para sumarlo
+C 0xc084 IX, 3 mas: a lo que sigue
+C 0xc086 saca BC, que se guardo antes de llegar aqui
+C 0xc087 repite desde 0xC034, 2 vueltas: los dos baches
+C 0xc089 fin de coche_contra_baches
+C 0xc08a la linea del coche
+C 0xc08d 8 lineas mas abajo
+C 0xc08f la linea del coche, a B
+C 0xc090 y 20 mas
+C 0xc092 la linea del coche, a C
+C 0xc093 la linea del jinete
+C 0xc096 por encima del coche
+C 0xc097 sale de aparta_al_jinete si es menor (por encima del coche)
+C 0xc098 por debajo
+C 0xc099 sale de aparta_al_jinete si es mayor o igual (por debajo)
+C 0xc09a en que mitad ha caido
+C 0xc09b la linea del jinete - la linea del coche: 0x0E?
+C 0xc09d la linea del jinete
+C 0xc0a0 no: adelante, a 0xC0A8
+C 0xc0a2 hacia el lado mas cercano
+C 0xc0a4 guarda la linea del jinete
+C 0xc0a7 fin de aparta_al_jinete
+C 0xc0a8 la linea del jinete + 4
+C 0xc0aa atras, a 0xC0A4: la linea del jinete
+C 0xc0ac las dos nuestras
+C 0xc0b2 guarda BC: hace falta para otra cosa (el bandido de a pie)
+C 0xc0b3 el bandido de a pie
+C 0xc0b7 si hay bala
+C 0xc0ba es cero? (si hay bala)
+C 0xc0bb si: adelante, a 0xC1BB
+C 0xc0be su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xc0c1 es cero? (su oficio)
+C 0xc0c2 si: adelante, a 0xC0F9: el jinete 1
+C 0xc0c4 su columna
+C 0xc0c7 su linea
+C 0xc0ca su columna + 1
+C 0xc0cb su linea + 4
+C 0xc0cd su linea, a D
+C 0xc0ce la columna de la bala
+C 0xc0d1 la columna de la bala, contra su columna
+C 0xc0d2 lo que ocupa: cuatro pasos
+C 0xc0d4 su columna + 1
+C 0xc0d5 su columna + 1
+C 0xc0d6 su columna + 1
+C 0xc0d7 su columna + 1
+C 0xc0d8 la columna de la bala, contra su columna
+C 0xc0d9 no: adelante, a 0xC0F9: el jinete 1
+C 0xc0db la linea de la bala
+C 0xc0de la linea de la bala, contra su linea
+C 0xc0df si: adelante, a 0xC0F9: el jinete 1
+C 0xc0e1 guarda A en el otro juego: y doce lineas
+C 0xc0e2 su linea, a A
+C 0xc0e3 y doce lineas
+C 0xc0e5 su linea, a D
+C 0xc0e6 recupera el A guardado
+C 0xc0e7 la linea de la bala, contra su linea
+C 0xc0e8 no: adelante, a 0xC0F9: el jinete 1
+C 0xc0ea A a cero, para la bala se gasta
+C 0xc0eb la bala se gasta
+C 0xc0ee y el bandido desaparece
+C 0xc0f1 50 puntos
+C 0xc0f3 guarda los puntos que hay que sumar
+C 0xc0f6 adelante, a 0xC1BB
+C 0xc0f9 el jinete 1
+C 0xc0fd su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xc100 es cero? (su oficio)
+C 0xc101 si: adelante, a 0xC15B: el jinete 2, lo mismo
+C 0xc103 su guion, byte alto
+C 0xc106 a un muerto no se le vuelve a dar
+C 0xc108 si: adelante, a 0xC15B: el jinete 2, lo mismo
+C 0xc10a su columna
+C 0xc10d su linea
+C 0xc110 su columna + 1
+C 0xc111 su linea - 4
+C 0xc113 su linea, a D
+C 0xc114 la columna de la bala
+C 0xc117 la columna de la bala, contra su columna
+C 0xc118 si: adelante, a 0xC15B: el jinete 2, lo mismo
+C 0xc11a su columna + 1
+C 0xc11b su columna + 1
+C 0xc11c su columna + 1
+C 0xc11d su columna + 1
+C 0xc11e la columna de la bala, contra su columna
+C 0xc11f no: adelante, a 0xC15B: el jinete 2, lo mismo
+C 0xc121 la linea de la bala
+C 0xc124 20 lineas
+C 0xc125 si: adelante, a 0xC15B: el jinete 2, lo mismo
+C 0xc127 guarda A en el otro juego
+C 0xc128 su linea, a A
+C 0xc129 su linea + 0x14
+C 0xc12b su linea, a D
+C 0xc12c recupera el A guardado: la bala se gasta
+C 0xc12d la linea de la bala, contra su linea
+C 0xc12e no: adelante, a 0xC15B: el jinete 2, lo mismo
+C 0xc130 la bala se gasta
+C 0xc134 el caballo sigue, sin el
+C 0xc138 50 puntos
+C 0xc13a guarda los puntos que hay que sumar
+C 0xc13d guarda IX: hace falta para otra cosa (el jinete que cae del caballo)
+C 0xc13f el jinete que cae del caballo
+C 0xc143 el hombre, cayendo
+C 0xc147 su columna
+C 0xc14a su columna - 4
+C 0xc14c guarda la columna de la bala
+C 0xc14f su linea
+C 0xc152 su linea - 8
+C 0xc154 guarda la linea de la bala
+C 0xc157 IX otra vez, como en 0xC13D
+C 0xc159 adelante, a 0xC1BB
+C 0xc15b el jinete 2, lo mismo
+C 0xc15f su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xc162 es cero? (su oficio)
+C 0xc163 si: adelante, a 0xC1BB
+C 0xc165 su guion, byte alto
+C 0xc168 su guion, byte alto: 1?
+C 0xc16a si: adelante, a 0xC1BB
+C 0xc16c su columna
+C 0xc16f su linea
+C 0xc172 su columna + 1
+C 0xc173 su linea - 4
+C 0xc175 su linea, a D
+C 0xc176 la columna de la bala
+C 0xc179 la columna de la bala, contra su columna
+C 0xc17a si: adelante, a 0xC1BB
+C 0xc17c su columna + 1
+C 0xc17d su columna + 1
+C 0xc17e su columna + 1
+C 0xc17f su columna + 1
+C 0xc180 la columna de la bala, contra su columna
+C 0xc181 no: adelante, a 0xC1BB
+C 0xc183 la linea de la bala
+C 0xc186 la linea de la bala, contra su linea
+C 0xc187 si: adelante, a 0xC1BB
+C 0xc189 guarda A en el otro juego
+C 0xc18a su linea, a A
+C 0xc18b su linea + 0x14
+C 0xc18d su linea, a D
+C 0xc18e recupera el A guardado: si hay bala, a cero
+C 0xc18f la linea de la bala, contra su linea
+C 0xc190 no: adelante, a 0xC1BB
+C 0xc192 si hay bala, a cero
+C 0xc196 el caballo sigue, sin el
+C 0xc19a 50 puntos
+C 0xc19c guarda los puntos que hay que sumar
+C 0xc19f guarda IX: hace falta para otra cosa (el jinete que cae del caballo)
+C 0xc1a1 el jinete que cae del caballo
+C 0xc1a5 si hay bala: 0x0D
+C 0xc1a9 su columna
+C 0xc1ac su columna - 4
+C 0xc1ae guarda la columna de la bala
+C 0xc1b1 su linea
+C 0xc1b4 su linea - 8
+C 0xc1b6 guarda la linea de la bala
+C 0xc1b9 IX otra vez, como en 0xC19F
+C 0xc1bb 5: para sumarlo
+C 0xc1be IX, 5 mas: a lo que sigue
+C 0xc1c0 BC otra vez: las tres suyas
+C 0xc1c2 no: atras, a 0xC0B2: el bandido de a pie
+C 0xc1c5 las tres suyas
+C 0xc1c7 la ficha del jugador 1
+C 0xc1cb si hay bala
+C 0xc1ce es cero? (si hay bala)
+C 0xc1cf si: adelante, a 0xC1E1
+C 0xc1d1 mientras cae uno, al otro no le dan
+C 0xc1d4 es cero? (mientras cae uno, al otro no le dan)
+C 0xc1d5 no: adelante, a 0xC1E1
+C 0xc1d7 si le da y no esta tumbado, lo matan
+C 0xc1da y el jugador 2
+C 0xc1de si le da y no esta tumbado, lo matan
+C 0xc1e1 5: para sumarlo
+C 0xc1e4 IX, 5 mas: a lo que sigue
+C 0xc1e7 no: atras, a 0xC1C7: la ficha del jugador 1
+C 0xc1e9 fin de balas_contra_todos
+C 0xc1ea su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xc1ed es cero? (su oficio)
+C 0xc1ee sale de bala_contra_hombre si es cero: su oficio
+C 0xc1ef lo que hace: 0 a 7, girarse; 8, cambiar de puesto; 9, caer; 10, salir del coche; 0xFF, nada
+C 0xc1f2 si esta libre
+C 0xc1f4 si: adelante, a 0xC1F9: lo que ocupa: cuatro pasos
+C 0xc1f6 o girando el rifle; cambiando de puesto, cayendo o saliendo del coche, no
+C 0xc1f8 sale de bala_contra_hombre si es mayor o igual (o girando el rifle)
+C 0xc1f9 lo que ocupa: cuatro pasos
+C 0xc1fc su linea
+C 0xc1ff lo que ocupa: cuatro pasos + 1
+C 0xc200 su linea + 4
+C 0xc202 su linea, a D
+C 0xc203 la columna de la bala
+C 0xc206 la columna de la bala, contra lo que ocupa: cuatro pasos
+C 0xc207 sale de bala_contra_hombre si es menor (la columna de la bala)
+C 0xc208 lo que ocupa: cuatro pasos + 1
+C 0xc209 lo que ocupa: cuatro pasos + 1
+C 0xc20a lo que ocupa: cuatro pasos + 1
+C 0xc20b lo que ocupa: cuatro pasos + 1
+C 0xc20c la columna de la bala, contra lo que ocupa: cuatro pasos
+C 0xc20d sale de bala_contra_hombre si es mayor o igual
+C 0xc20e la linea de la bala
+C 0xc211 la linea de la bala, contra su linea
+C 0xc212 sale de bala_contra_hombre si es menor (la linea de la bala)
+C 0xc213 guarda A en el otro juego: y veinte lineas
+C 0xc214 su linea, a A
+C 0xc215 y veinte lineas
+C 0xc217 su linea, a D
+C 0xc218 recupera el A guardado: su oficio
+C 0xc219 la linea de la bala, contra su linea
+C 0xc21a sale de bala_contra_hombre si es mayor o igual
+C 0xc21b su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xc21e al cochero siempre
+C 0xc220 si: adelante, a 0xC228: si hay bala, a cero
+C 0xc222 las vueltas que lleva apretado el disparo
+C 0xc225 tres vueltas con el disparo apretado: tumbado, las balas no le dan
+C 0xc227 sale de bala_contra_hombre si es mayor o igual (tres vueltas con el disparo apretado)
+C 0xc228 si hay bala, a cero
+C 0xc22c quita de la pila la vuelta: a esta bala no se le mira nada mas
+C 0xc22d una vida menos y empieza su caida
+C 0xc230 el jinete que cae del caballo
+C 0xc234 la figura del que cae
+C 0xc237 es cero? (la figura del que cae)
+C 0xc238 si: adelante, a 0xC25D: si hay jinete
+C 0xc23a la linea del que cae
+C 0xc23d cuatro lineas por vuelta
+C 0xc23f guarda la linea del que cae
+C 0xc242 la linea del jinete
+C 0xc245 hasta 24 mas abajo que el caballo
+C 0xc247 la linea del que cae
+C 0xc24a si: adelante, a 0xC259: la figura del que cae, a cero
+C 0xc24c la columna del que cae
+C 0xc24f la linea del que cae
+C 0xc252 la figura del que cae
+C 0xc254 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc257 adelante, a 0xC25D: si hay jinete
+C 0xc259 la figura del que cae, a cero
+C 0xc25d si hay jinete
+C 0xc260 es cero? (si hay jinete)
+C 0xc261 sale de jinete_muerto si es cero: si hay jinete
+C 0xc262 el caballo, un paso por vuelta: el doble que con jinete
+C 0xc265 la columna del jinete
+C 0xc268 la columna del jinete: 0x36?
+C 0xc26a no: adelante, a 0xC28B: fuera: ya puede salir otro
+C 0xc26c el paso del caballo
+C 0xc26f el paso del caballo + 1
+C 0xc270 el paso del caballo: 3?
+C 0xc272 no: adelante, a 0xC275: el paso del caballo
+C 0xc274 A a cero, para el paso del caballo
+C 0xc275 guarda el paso del caballo
+C 0xc278 la columna del jinete
+C 0xc27b la linea del jinete
+C 0xc27e el paso del caballo
+C 0xc281 D a cero: solo cuenta E
+C 0xc283 las figuras del galope del jinete
+C 0xc286 las figuras del galope del jinete + DE
+C 0xc287 lee las figuras del galope del jinete
+C 0xc288 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc28b fuera: ya puede salir otro
+C 0xc28f fin de jinete_muerto
+C 0xc290 sin interrupciones mientras: las rayas que le faltan al coche
+C 0xc291 las rayas que le faltan al coche
+C 0xc294 el principio del coche del marcador
+C 0xc297 es cero? (las rayas que le faltan al coche)
+C 0xc298 si: adelante, a 0xC2A2: cuatro columnas
+C 0xc29a baja hasta la primera linea que quede
+C 0xc29b cada 64 lineas salta al tercio siguiente
+C 0xc29e A y banderas otra vez: cuatro columnas
+C 0xc2a0 no: atras, a 0xC29A: baja hasta la primera linea que quede
+C 0xc2a2 cuatro columnas
+C 0xc2a4 para escribir en HL
+C 0xc2a7 a cero: borrada
+C 0xc2a9 64: para sumarlo
+C 0xc2ac HL + 64: para sumarlo
+C 0xc2ad repite desde 0xC2A4, 4 vueltas: para escribir en HL
+C 0xc2af las rayas que le faltan al coche
+C 0xc2b2 las rayas que le faltan al coche + 1
+C 0xc2b3 guarda las rayas que le faltan al coche
+C 0xc2b6 vuelven las interrupciones, y con ellas la musica
+C 0xc2b7 fin de una_raya_menos
+C 0xc2b8 siete vidas a cada uno
+C 0xc2ba guarda las vidas del jugador 1
+C 0xc2bd en BCD, que es lo que se pinta
+C 0xc2c0 guarda las vidas del jugador 2
+C 0xc2c3 guarda las vidas del jugador 2, en BCD
+C 0xc2c6 A a cero, para los puntos, las dos ultimas cifras
+C 0xc2c7 los puntos
+C 0xc2ca guarda los puntos, en BCD
+C 0xc2cd guarda los puntos, las dos ultimas cifras
+C 0xc2d0 el coche, entero
+C 0xc2d3 guarda los puntos que hay que sumar
+C 0xc2d6 la fase 1
+C 0xc2d8 guarda la fase
+C 0xc2db 28 vueltas: una pantalla
+C 0xc2dd guarda lo que falta para los siete puntos
+C 0xc2e4 el coche del marcador, como nuevo
+C 0xc2ea B lineas por C columnas, desde DE
+C 0xc2ed los puntos que hay que sumar
+C 0xc2f0 es cero? (los puntos que hay que sumar)
+C 0xc2f1 no: adelante, a 0xC30C: 0x47, blanco: los puntos
+C 0xc2f3 lo que falta para los siete puntos
+C 0xc2f6 una vuelta menos
+C 0xc2f7 guarda lo que falta para los siete puntos
+C 0xc2fa no: adelante, a 0xC30C: 0x47, blanco: los puntos
+C 0xc2fc 28 vueltas: una pantalla de camino
+C 0xc2fe guarda lo que falta para los siete puntos
+C 0xc301 el camino se ha acabado
+C 0xc304 es cero? (el camino se ha acabado)
+C 0xc305 en la posta no se puntua
+C 0xc307 siete puntos por pantalla
+C 0xc309 guarda los puntos que hay que sumar
+C 0xc30c 0x47, blanco: los puntos
+C 0xc30e del color del Spectrum al del MSX
+C 0xc311 guarda A en el otro juego: Y el record, si lo pasa
+C 0xc312 Y el record, si lo pasa
+C 0xc315 0x45, azul claro: las vidas
+C 0xc317 del color del Spectrum al del MSX
+C 0xc31a recupera el A guardado: las del jugador 1
+C 0xc31b las del jugador 1
+C 0xc31e las vidas del jugador 1, en BCD
+C 0xc321 en BCD
+C 0xc324 las del jugador 2
+C 0xc327 las vidas del jugador 2, en BCD
+C 0xc32a en BCD
+C 0xc32c 0x30: con la cifra detras, el codigo de la letra
+C 0xc32e HL pasa a DE: las del jugador 2
+C 0xc331 HL pasa a DE, y al reves
+C 0xc332 guarda DE mientras llama a pinta_una_letra
+C 0xc333 guarda A y banderas mientras llama a pinta_una_letra
+C 0xc334 guarda HL mientras llama a pinta_una_letra
+C 0xc335 la A en HL, con el color de la otra A
+C 0xc338 HL otra vez, como en 0xC334
+C 0xc339 A y banderas otra vez, como en 0xC333
+C 0xc33a 64: para sumarlo
+C 0xc33d HL + 64: para sumarlo
+C 0xc33e DE otra vez, como en 0xC332
+C 0xc33f HL pasa a DE, y al reves
+C 0xc342 HL pasa a DE, y al reves
+C 0xc343 guarda DE mientras llama a pinta_una_letra
+C 0xc344 guarda A y banderas mientras llama a pinta_una_letra
+C 0xc345 guarda HL mientras llama a pinta_una_letra
+C 0xc346 la A en HL, con el color de la otra A
+C 0xc349 HL otra vez, como en 0xC345
+C 0xc34a A y banderas otra vez, como en 0xC344
+C 0xc34b 64: para sumarlo
+C 0xc34e HL + 64: para sumarlo
+C 0xc34f DE otra vez, como en 0xC343
+C 0xc350 HL pasa a DE, y al reves
+C 0xc353 HL pasa a DE, y al reves
+C 0xc354 DE al byte siguiente, para la proxima
+C 0xc355 fin de segunda_cifra
+C 0xc356 lo ganado en esta vuelta
+C 0xc359 los puntos, las dos ultimas cifras
+C 0xc35c los puntos que hay que sumar + los puntos, las dos ultimas cifras
+C 0xc35d la suma, en BCD
+C 0xc35e lo guarda en los puntos, las dos ultimas cifras
+C 0xc35f 0, para no se cuenta dos veces
+C 0xc361 no se cuenta dos veces
+C 0xc364 HL, al byte de antes de los puntos, las dos ultimas cifras
+C 0xc365 0, para no se cuenta dos veces + los puntos, las dos ultimas cifras
+C 0xc367 lo guarda en los puntos, las dos ultimas cifras
+C 0xc368 0, para guardarloa en los puntos, las dos ultimas cifras
+C 0xc36a HL, al byte de antes de los puntos, las dos ultimas cifras
+C 0xc36b 0 + los puntos, las dos ultimas cifras
+C 0xc36d lo guarda en los puntos, las dos ultimas cifras
+C 0xc36e contra el record
+C 0xc371 0 + los puntos - el record, en BCD
+C 0xc372 salta: los de la partida y los del record
+C 0xc375 no: adelante, a 0xC389: el record, en BCD
+C 0xc377 los puntos, las dos cifras de en medio
+C 0xc37a HL al byte siguiente de el record, en BCD
+C 0xc37b los puntos, las dos cifras de en medio - el record, en BCD
+C 0xc37c salta: los de la partida y los del record
+C 0xc37f no: adelante, a 0xC389: el record, en BCD
+C 0xc381 los puntos, las dos ultimas cifras
+C 0xc384 HL al byte siguiente de el record, en BCD
+C 0xc385 los puntos, las dos ultimas cifras - el record, en BCD
+C 0xc386 salta: los de la partida y los del record
+C 0xc389 el record, en BCD
+C 0xc38c los puntos, en BCD
+C 0xc38f el record es la partida de ahora
+C 0xc392 copia los puntos, en BCD en: el record, en BCD
+C 0xc394 el record, en BCD
+C 0xc39a el record
+C 0xc39d los puntos, en BCD
+C 0xc3a0 los puntos
+C 0xc3a3 la primera no se pinta
+C 0xc3a7 HL pasa a DE: los puntos
+C 0xc3ac HL pasa a DE, y al reves
+C 0xc3ad Y deja el byte como estaba
+C 0xc3b0 2 vueltas
+C 0xc3b2 guarda BC mientras llama a pinta_dos_cifras
+C 0xc3b3 en BCD
+C 0xc3b6 BC otra vez, como en 0xC3B2
+C 0xc3b7 repite desde 0xC3B2, 2 vueltas: en BCD
+C 0xc3b9 fin de cinco_cifras
+C 0xc3ba si suena el galope
+C 0xc3bd es cero? (si suena el galope)
+C 0xc3be ya suena
+C 0xc3c0 la voz C
+C 0xc3c2 el efecto del galope, que no para solo
+C 0xc3c5 borra la ficha de la voz A y le apunta la partitura DE
+C 0xc3c8 1, para si suena el galope
+C 0xc3ca guarda si suena el galope
+C 0xc3cd mientras a uno le quede una, se sigue
+C 0xc3d0 es cero? (mientras a uno le quede una, se sigue)
+C 0xc3d1 sale de galope_y_final si no es cero: mientras a uno le quede una, se sigue
+C 0xc3d2 las vidas del jugador 2
+C 0xc3d5 es cero? (las vidas del jugador 2)
+C 0xc3d6 sale de galope_y_final si no es cero: las vidas del jugador 2
+C 0xc3d7 y mientras haya alguien cayendo
+C 0xc3da es cero? (y mientras haya alguien cayendo)
+C 0xc3db sale de galope_y_final si no es cero: y mientras haya alguien cayendo
+C 0xc3dc TE HAN ELIMINADO y al menu
+C 0xc3de las tres voces
+C 0xc3e1 sin interrupciones mientras: siete puntos por pantalla de camino
+C 0xc3e2 siete puntos por pantalla de camino, las vidas y los puntos
+C 0xc3e5 cincuenta copias: unos dos segundos con la ventana quieta
+C 0xc3e7 6912 bytes
+C 0xc3f0 copia BC bytes de HL a DE
+C 0xc3f2 cincuenta copias - 1
+C 0xc3f3 no: atras, a 0xC3E7
+C 0xc3f5 sin interrupciones mientras: los colores, a 1
+C 0xc3f6 los colores, a 1
+C 0xc3f9 TE HAN ELIMINADO
+C 0xc3ff el texto de DE en HL
+C 0xc408 el texto de DE en HL
+C 0xc40b hasta que no haya ninguna
+C 0xc40e hasta que haya alguna
+C 0xc414 la pantalla, el menu, el marco y la primera fase
+C 0xc43b silencio
+C 0xc43e sin interrupciones mientras: el bote no sigue
+C 0xc43f A a cero, para el bote no sigue
+C 0xc440 el bote no sigue
+C 0xc443 el coche
+C 0xc447 los caballos, desde donde estan
+C 0xc44b su columna
+C 0xc44e su columna + 0x12
+C 0xc450 guarda su columna
+C 0xc453 su linea
+C 0xc456 su linea + 0x0C
+C 0xc458 guarda su linea
+C 0xc45b la ficha de las ruedas
+C 0xc45f su columna
+C 0xc462 su columna + 2
+C 0xc464 guarda su columna
+C 0xc467 su linea
+C 0xc46a su linea + 0x20
+C 0xc46c guarda su linea
+C 0xc46f el hombre que cae, o el que sale del coche
+C 0xc473 su clase: 3
+C 0xc477 guarda su linea
+C 0xc47a su columna
+C 0xc47d su columna + 0x0A
+C 0xc47f guarda su columna
+C 0xc482 lo que se mueven el coche y cada rueda
+C 0xc486 treinta pasos
+C 0xc488 guarda BC mientras llama a pinta_el_fondo y prepara_la_voz
+C 0xc489 guarda IY mientras llama a pinta_el_fondo
+C 0xc48b la sierra, el decorado, el camino vacio y el suelo
+C 0xc48e IY otra vez: otra vez el golpe del galope
+C 0xc492 otra vez el golpe del galope
+C 0xc495 borra la ficha de la voz A y le apunta la partitura DE
+C 0xc498 la ficha del coche
+C 0xc49c su columna
+C 0xc49f lo que se mueve el coche a lo ancho
+C 0xc4a2 lo que se mueve el coche a lo ancho + su columna
+C 0xc4a3 lo que se mueve el coche a lo + su columna, a C
+C 0xc4a4 guarda su columna
+C 0xc4a7 su linea
+C 0xc4aa lo que se mueve el coche a lo alto
+C 0xc4ad lo que se mueve el coche a lo alto + su linea
+C 0xc4ae guarda su linea
+C 0xc4b1 lo que se mueve el coche a lo + su linea, a B
+C 0xc4b4 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc4b7 la ficha de los caballos
+C 0xc4bb los caballos se van hacia delante
+C 0xc4be su columna
+C 0xc4c1 hasta el canto
+C 0xc4c3 se ha salido de la ventana
+C 0xc4c6 su clase
+C 0xc4c9 es cero? (su clase)
+C 0xc4ca si: adelante, a 0xC4E9: una rueda
+C 0xc4cc su columna
+C 0xc4cf su linea
+C 0xc4d2 su paso
+C 0xc4d5 su paso + 1
+C 0xc4d6 su paso: 3?
+C 0xc4d8 no: adelante, a 0xC4DB: su paso
+C 0xc4da A a cero, para su paso
+C 0xc4db guarda su paso
+C 0xc4df D a cero: solo cuenta E
+C 0xc4e1 las figuras del galope
+C 0xc4e4 las figuras del galope + DE
+C 0xc4e5 lee las figuras del galope
+C 0xc4e6 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc4e9 una rueda
+C 0xc4ed su columna
+C 0xc4f0 lo que se mueve una rueda a lo ancho
+C 0xc4f3 lo que se mueve una rueda a lo ancho + su columna
+C 0xc4f4 lo que se mueve una rueda a + su columna, a C
+C 0xc4f5 guarda su columna
+C 0xc4f8 su linea
+C 0xc4fb lo que se mueve una rueda a lo alto
+C 0xc4fe lo que se mueve una rueda a lo alto + su linea
+C 0xc4ff lo que se mueve una rueda a + su linea, a B
+C 0xc500 guarda su linea
+C 0xc503 lo que se mueve una rueda a + su columna, a A
+C 0xc504 lo que se mueve una rueda a + su columna: 0x38?
+C 0xc506 se ha salido de la ventana
+C 0xc509 su clase
+C 0xc50c es cero? (su clase)
+C 0xc50d si: adelante, a 0xC545: la ficha del coche
+C 0xc50f su paso
+C 0xc512 su paso + 1
+C 0xc513 su paso: 3?
+C 0xc515 no: adelante, a 0xC518: su paso
+C 0xc517 A a cero, para su paso
+C 0xc518 guarda su paso
+C 0xc51b las figuras de la rueda
+C 0xc51f D a cero: solo cuenta E
+C 0xc521 las figuras de la rueda + DE
+C 0xc522 lee las figuras de la rueda
+C 0xc523 guarda A y banderas mientras llama a pinta_una_figura
+C 0xc524 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc527 la otra
+C 0xc52b su columna
+C 0xc52e lo que se mueve la otra rueda a lo ancho
+C 0xc531 lo que se mueve la otra rueda a lo ancho + su columna
+C 0xc532 lo que se mueve la otra rueda + su columna, a C
+C 0xc533 guarda su columna
+C 0xc536 su linea
+C 0xc539 lo que se mueve la otra rueda a lo alto
+C 0xc53c lo que se mueve la otra rueda a lo alto + su linea
+C 0xc53d lo que se mueve la otra rueda + su linea, a B
+C 0xc53e guarda su linea
+C 0xc541 A y banderas otra vez: la A en la columna C
+C 0xc542 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc545 guarda IY mientras llama a a_la_pantalla
+C 0xc547 la ficha del coche
+C 0xc54b la ventana entera
+C 0xc54e IY otra vez: seis bytes por paso
+C 0xc550 seis bytes por paso
+C 0xc553 IY, 6 mas: a lo que sigue
+C 0xc555 BC otra vez, como en 0xC488
+C 0xc557 no: uno de los treinta
+C 0xc55a sin interrupciones: va a usar la pila o el VDP
+C 0xc55d guarda A en el otro juego
+C 0xc561 BC, una vuelta menos
+C 0xc562 queda algo en BC?
+C 0xc563 cero si los dos bytes de BC lo son
+C 0xc564 no: atras, a 0xC561
+C 0xc566 recupera el A guardado: los colores, a 1
+C 0xc568 no: cinco cuentas de 65536
+C 0xc56a los colores, a 1
+C 0xc56d PRUEBA OTRA VEZ
+C 0xc573 el texto de DE en HL
+C 0xc576 hasta que no haya ninguna
+C 0xc579 hasta que haya alguna
+C 0xc57f y a empezar desde el menu: no hay mas partida
+C 0xc582 su oficio: 5, cochero; 6, pistolero; 0, ya no esta, a cero
+C 0xc586 fin de ya_no_se_pinta
+C 0xc661 el horizonte
+C 0xc664 las casas, los arboles y las rocas
+C 0xc667 el camino, limpio
+C 0xc66a y la tira de abajo
+C 0xc66d silencio
+C 0xc670 los colores, a 1
+C 0xc673 FELICIDADES HAS GANADO
+C 0xc679 el texto de DE en HL
+C 0xc67c PULSA ENTER PARA CARGAR EL FINAL
+C 0xc682 el texto de DE en HL
+C 0xc685 O
+C 0xc68b el texto de DE en HL
+C 0xc68e ESPACIO PARA EMPEZAR DE NUEVO
+C 0xc694 el texto de DE en HL
+C 0xc697 espacio y RETURN
+C 0xc69f B teclas de la tabla IX
+C 0xc6a2 bit 0 de E?
+C 0xc6a4 RETURN: a por la cinta
+C 0xc6a7 espacio
+C 0xc6a9 si: atras, a 0xC697: espacio y RETURN
+C 0xc6ab deshace todo lo que toco la escena de la posta
+C 0xc6ac guarda el camino se ha acabado
+C 0xc6af el codigo de ld a,(nn): el decorado vuelve a andar
+C 0xc6b1 guarda el avance del decorado: ld o ret
+C 0xc6b4 el codigo de inc hl: el suelo vuelve a andar
+C 0xc6b6 guarda el avance del suelo: inc hl o nop
+C 0xc6b9 el codigo de ei
+C 0xc6bb guarda las interrupciones de detras de borrar: ei o nop
+C 0xc6c1 y desde el principio
+C 0xc720 encima de las figuras y de medio programa, pero no de este trozo
+C 0xc724 16.384 bytes
+C 0xc727 leer, no comprobar
+C 0xc728 la marca de los bloques de datos
+C 0xc72a la LD-BYTES del Spectrum, con los puertos del MSX
+C 0xc72d si la suma no cuadra, tampoco se entera
+C 0xc730 al acabar ira a esta rutina: apaga el motor
+C 0xc733 guarda HL: se saca mas adelante, en otra parte
+C 0xc734 guarda A y banderas: hace falta para otra cosa (elige el registro del PSG)
+C 0xc73b elige el registro del PSG
+C 0xc73d A y banderas otra vez, como en 0xC734
+C 0xc73f guarda A en el otro juego
+C 0xc741 sin interrupciones mientras: mide medio pulso y cambia el borde
+C 0xc746 mide medio pulso y cambia el borde
+C 0xc749 no: hasta oirlo
+C 0xc74e repite desde 0xC74E, B vueltas
+C 0xc750 HL, al byte de antes
+C 0xc751 queda algo en HL?
+C 0xc752 cero si los dos bytes de HL lo son
+C 0xc753 no: atras, a 0xC74E
+C 0xc755 mide un pulso entero
+C 0xc758 no: hasta oirlo
+C 0xc75c mide un pulso entero
+C 0xc75f no: hasta oirlo
+C 0xc764 no: hasta oirlo
+C 0xc767 no: atras, a 0xC75A: mide un pulso entero
+C 0xc76b mide medio pulso y cambia el borde
+C 0xc76e no: hasta oirlo
+C 0xc771 0xD4?
+C 0xc773 no: el pulso corto
+C 0xc775 mide medio pulso y cambia el borde
+C 0xc778 sale de busca_el_sincronismo si un_flanco vuelve con NC
+C 0xc77d adelante, a 0xC797: mide un pulso entero
+C 0xc77f guarda A en el otro juego: su oficio
+C 0xc780 no: adelante, a 0xC787
+C 0xc782 guarda su oficio: 5, cochero; 6, pistolero; 0, ya no esta
+C 0xc785 adelante, a 0xC791
+C 0xc787 C: a la derecha, con el acarreo
+C 0xc78a sale de busca_el_sincronismo si no es cero
+C 0xc78c A: a la izquierda, con el acarreo
+C 0xc78e DE al byte siguiente, para la proxima
+C 0xc78f adelante, a 0xC793: mide un pulso entero
+C 0xc791 IX al byte siguiente
+C 0xc793 DE, al byte de antes
+C 0xc794 recupera el A guardado: mide un pulso entero
+C 0xc799 mide un pulso entero
+C 0xc79c sale de busca_el_sincronismo si dos_flancos vuelve con NC
+C 0xc7a0 L: a la izquierda, con el acarreo
+C 0xc7a4 no: atras, a 0xC799: mide un pulso entero
+C 0xc7aa DE es cero?
+C 0xc7ab cero si los dos bytes de DE lo son
+C 0xc7ac no: atras, a 0xC77F: su oficio
+C 0xc7af 1?
+C 0xc7b1 sale con las banderas de esa comparacion de busca_el_sincronismo
+C 0xc7b2 mide medio pulso y cambia el borde
+C 0xc7b5 sale de dos_flancos si un_flanco vuelve con NC
+C 0xc7b9 no: atras, a 0xC7B8
+C 0xc7bb mira si A es cero
+C 0xc7be sale de un_flanco si es cero
+C 0xc7c5 A: solo los bits de 0x80
+C 0xc7c7 si: atras, a 0xC7BC
+C 0xc7cd un numero al azar: el registro R
+C 0xc7cf un numero al azar: solo los bits de 0x0F
+C 0xc7d1 al VDP
+C 0xc7d5 al VDP
+C 0xc7d7 acarreo: un_flanco dice que no
+C 0xc7d8 sale con acarreo de un_flanco
+C 0xc7e1 al VDP
+C 0xc7e5 al VDP
+C 0xc7e7 fin de fin_de_lectura
+C 0xc7e8 el coche
+C 0xc7ec su columna
+C 0xc7ef esta en la columna 8?
+C 0xc7f1 si: adelante, a 0xC808: su linea
+C 0xc7f3 no: adelante, a 0xC7FA: y si se ha adelantado, espera
+C 0xc7f5 si se ha quedado atras, adelanta
+C 0xc7f8 adelante, a 0xC7FD: mientras, todo se sigue pintando
+C 0xc7fa y si se ha adelantado, espera
+C 0xc7fd mientras, todo se sigue pintando
+C 0xc800 el coche, los caballos y las dos ruedas, con el bote si lo hay
+C 0xc803 la ventana entera
+C 0xc806 lleva el coche al medio, y empieza la escena
+C 0xc808 su linea
+C 0xc80b linea 64
+C 0xc80d si: adelante, a 0xC81F: todos los guiones por el principio
+C 0xc80f no: adelante, a 0xC818: y si va muy abajo, sube
+C 0xc811 si va muy arriba, baja
+C 0xc813 guarda su linea
+C 0xc816 atras, a 0xC7FD: mientras, todo se sigue pintando
+C 0xc818 y si va muy abajo, sube
+C 0xc81a guarda su linea
+C 0xc81d atras, a 0xC7FD: mientras, todo se sigue pintando
+C 0xc81f todos los guiones por el principio
+C 0xc822 A a cero, para el paso cero
+C 0xc823 el paso cero
+C 0xc826 un nop: durante la escena no hay interrupciones
+C 0xc829 la sierra, el decorado, el camino vacio y el suelo
+C 0xc82c sin interrupciones mientras: el paso de la escena
+C 0xc82d el paso de la escena
+C 0xc830 el paso de la escena + 1
+C 0xc831 guarda el paso de la escena
+C 0xc834 desde el paso 68
+C 0xc836 guarda A y banderas mientras llama a mozo_que_se_los_lleva
+C 0xc837 desde el paso 68
+C 0xc83a A y banderas otra vez: desde el paso 134
+C 0xc83b desde el paso 134
+C 0xc83d guarda A y banderas mientras llama a caballos_de_refresco
+C 0xc83e desde el paso 134
+C 0xc841 A y banderas otra vez: desde el paso 144
+C 0xc842 desde el paso 144
+C 0xc844 desde el paso 144
+C 0xc847 con las ruedas quietas
+C 0xc84a siempre en el mismo sitio
+C 0xc84d parados y, desde el paso 68, camino de la cuadra
+C 0xc850 el que lleve las riendas
+C 0xc853 el que lleve el rifle
+C 0xc856 el paso de la escena
+C 0xc859 desde el paso 52
+C 0xc85b guarda A y banderas mientras llama a baja_el_viajero
+C 0xc85c desde el paso 52
+C 0xc85f A y banderas otra vez: el paso 132
+C 0xc860 el paso 132
+C 0xc862 no: adelante, a 0xC86F: el paso de la escena
+C 0xc864 en que fase va
+C 0xc867 la fase: 4?
+C 0xc869 la cuarta era la ultima
+C 0xc86c dos vidas mas a cada uno, el coche como nuevo y el letrero del nivel
+C 0xc86f el paso de la escena
+C 0xc872 desde el paso 170
+C 0xc874 guarda A y banderas mientras llama a sube_el_viajero_1
+C 0xc875 desde el paso 170
+C 0xc878 A y banderas otra vez: desde el paso 200
+C 0xc879 desde el paso 200
+C 0xc87b guarda A y banderas mientras llama a sube_el_viajero_2
+C 0xc87c desde el paso 200
+C 0xc87f A y banderas otra vez: desde el paso 212
+C 0xc880 desde el paso 212
+C 0xc882 guarda A y banderas mientras llama a sube_el_viajero_3 y a_la_pantalla
+C 0xc883 desde el paso 212
+C 0xc886 la ventana entera
+C 0xc889 A y banderas otra vez: 254 pasos
+C 0xc88a 254 pasos
+C 0xc88c si: 254 pasos
+C 0xc88f se acabo: otra vez en camino
+C 0xc890 guarda el camino se ha acabado
+C 0xc893 el codigo de ld a,(nn): el decorado vuelve a andar
+C 0xc895 guarda el avance del decorado: ld o ret
+C 0xc898 el codigo de inc hl: el suelo vuelve a andar
+C 0xc89a guarda el avance del suelo: inc hl o nop
+C 0xc89d la fase
+C 0xc8a0 la fase 2
+C 0xc8a2 61 pantallas, y 0xFF
+C 0xc8a5 una tira por pantalla
+C 0xc8a8 si: adelante, a 0xC8BA: por que pantalla del decorado va
+C 0xc8aa la fase 3
+C 0xc8ac 81 pantallas, y 0xFF
+C 0xc8af una tira por pantalla
+C 0xc8b2 si: adelante, a 0xC8BA: por que pantalla del decorado va
+C 0xc8b4 y la 4
+C 0xc8b7 una tira por pantalla
+C 0xc8ba guarda por que pantalla del decorado va
+C 0xc8bd HL pasa a DE: 99 pantallas,
+C 0xc8be guarda por que tira del suelo va
+C 0xc8c1 lo que toque
+C 0xc8c4 donde empieza la primera tira del suelo
+C 0xc8c7 el coche, los caballos, las ruedas y los dos hombres en su sitio
+C 0xc8cd a jugar, sin tocar las vidas ni los puntos
+C 0xc8d0 el coche, como nuevo
+C 0xc8d1 guarda las rayas que le faltan al coche
+C 0xc8d4 las vidas del jugador 1
+C 0xc8d7 dos vidas mas
+C 0xc8d9 guarda las vidas del jugador 1
+C 0xc8dc las vidas del jugador 1, en BCD
+C 0xc8df las que se pintan
+C 0xc8e2 guarda las vidas del jugador 1, en BCD
+C 0xc8e5 las vidas del jugador 2
+C 0xc8e8 dos vidas mas
+C 0xc8ea guarda las vidas del jugador 2
+C 0xc8ed las vidas del jugador 2, en BCD
+C 0xc8f0 las que se pintan
+C 0xc8f3 guarda las vidas del jugador 2, en BCD
+C 0xc8f6 la fase siguiente
+C 0xc8f9 la fase + 1
+C 0xc8fa guarda la fase
+C 0xc8fd el codigo de la cifra
+C 0xc8ff dentro del texto
+C 0xc902 los colores, a 1
+C 0xc905 NIVEL, y el numero
+C 0xc90b el texto de DE en HL
+C 0xc90e cincuenta copias: unos dos segundos
+C 0xc916 6912 bytes
+C 0xc919 copia BC bytes de HL a DE
+C 0xc91b cincuenta copias: unos dos segundos - 1
+C 0xc91c no: atras, a 0xC910
+C 0xc91e el marcador otra vez
+C 0xc921 siete puntos por pantalla de camino, las vidas y los puntos
+C 0xc92d Y luego, a la cuadra
+C 0xc930 guarda el guion de los caballos parados
+C 0xc933 adelante, a 0xCA8F
+C 0xc936 guarda el guion del cochero
+C 0xc939 figura, columna y linea, hasta 0x80
+C 0xc93c guarda el guion del pistolero
+C 0xc93f los tres hombres acaban andando igual
+C 0xc942 guarda el guion de un segundo viajero que baja; su rutina no se usa
+C 0xc945 guarda el guion de un tercer viajero que baja; su rutina no se usa
+C 0xc948 guarda el guion del viajero que baja
+C 0xc94b anda hasta los caballos y se van juntos
+C 0xc94e guarda el guion del mozo que se lleva los caballos
+C 0xc951 llegan por la izquierda
+C 0xc954 guarda el guion de los caballos de refresco
+C 0xc957 con ellos
+C 0xc95a guarda el guion del mozo que trae los de refresco
+C 0xc95d los tres viajeros usan el mismo
+C 0xc960 guarda el guion del primer viajero que sube
+C 0xc963 guarda el guion del segundo viajero que sube
+C 0xc966 guarda el guion del tercer viajero que sube
+C 0xc969 fin de prepara_la_escena
+C 0xc96a lee el byte que toca: 0x80: el personaje ya ha acabado
+C 0xc96b 0x80: el personaje ya ha acabado
+C 0xc96d si: adelante, a 0xC975: quita de la pila la vuelta
+C 0xc96f figura, columna y linea
+C 0xc970 C, byte bajo de la direccion leida
+C 0xc971 HL al byte siguiente, que es el que toca
+C 0xc972 B, byte alto de la direccion leida
+C 0xc973 HL al byte siguiente, para la proxima
+C 0xc974 fin de paso_del_guion
+C 0xc975 quita de la pila la vuelta: ese personaje no se pinta
+C 0xc976 fin de paso_del_guion
+C 0xc977 el guion de un segundo viajero que baja; su rutina no se usa
+C 0xc97a figura, columna y linea
+C 0xc97d guarda el guion de un segundo viajero que baja; su rutina no se usa
+C 0xc980 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc983 el guion de un tercer viajero que baja; su rutina no se usa
+C 0xc986 figura, columna y linea
+C 0xc989 guarda el guion de un tercer viajero que baja; su rutina no se usa
+C 0xc98c la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc98f el guion del viajero que baja
+C 0xc992 figura, columna y linea
+C 0xc995 guarda el guion del viajero que baja
+C 0xc998 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc99b el guion del primer viajero que sube
+C 0xc99e figura, columna y linea
+C 0xc9a1 guarda el guion del primer viajero que sube
+C 0xc9a4 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc9a7 el guion del segundo viajero que sube
+C 0xc9aa figura, columna y linea
+C 0xc9ad guarda el guion del segundo viajero que sube
+C 0xc9b0 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc9b3 el guion del tercer viajero que sube
+C 0xc9b6 figura, columna y linea
+C 0xc9b9 guarda el guion del tercer viajero que sube
+C 0xc9bc la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc9bf el guion de los caballos parados
+C 0xc9c2 figura, columna y linea
+C 0xc9c5 guarda el guion de los caballos parados
+C 0xc9c8 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc9cb el guion de los caballos de refresco
+C 0xc9ce figura, columna y linea
+C 0xc9d1 guarda el guion de los caballos de refresco
+C 0xc9d4 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc9d7 el guion del mozo que se lleva los caballos
+C 0xc9da figura, columna y linea
+C 0xc9dd guarda el guion del mozo que se lleva los caballos
+C 0xc9e0 siempre en la linea 64
+C 0xc9e2 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc9e5 el guion del mozo que trae los de refresco
+C 0xc9e8 figura, columna y linea
+C 0xc9eb guarda el guion del mozo que trae los de refresco
+C 0xc9ee la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc9f1 la figura de la portezuela
+C 0xc9f7 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xc9fa la ficha del jugador 1
+C 0xc9fe el jugador 1 lleva las riendas?
+C 0xca01 el jugador 1 lleva las riendas: 5?
+C 0xca03 si: adelante, a 0xCA0F: el guion del cochero
+C 0xca05 la ficha del jugador 2
+C 0xca09 y el 2?
+C 0xca0c y el 2: 5?
+C 0xca0e sale de se_baja_el_cochero si no es igual (y el 2)
+C 0xca0f el guion del cochero
+C 0xca12 figura, columna y linea
+C 0xca15 guarda el guion del cochero
+C 0xca18 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xca1b la ficha del jugador 1
+C 0xca1f el jugador 1 lleva el rifle?
+C 0xca22 el jugador 1 lleva el rifle: 6?
+C 0xca24 si: adelante, a 0xCA30: el guion del pistolero
+C 0xca26 la ficha del jugador 2
+C 0xca2a y el 2?
+C 0xca2d y el 2: 6?
+C 0xca2f sale de se_baja_el_pistolero si no es igual (y el 2)
+C 0xca30 el guion del pistolero
+C 0xca33 figura, columna y linea
+C 0xca36 guarda el guion del pistolero
+C 0xca39 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xca3c la ficha del coche
+C 0xca40 su columna
+C 0xca43 su linea
+C 0xca46 la figura del coche
+C 0xca48 guarda BC mientras llama a pinta_una_figura
+C 0xca49 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xca4c BC otra vez: las ruedas
+C 0xca4d las ruedas
+C 0xca59 guarda BC mientras llama a pinta_una_figura
+C 0xca5e D a cero: solo cuenta E
+C 0xca60 la figura que tenian al pararse
+C 0xca63 las figuras de la rueda + DE
+C 0xca64 lee las figuras de la rueda
+C 0xca65 guarda A y banderas mientras llama a pinta_una_figura
+C 0xca66 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xca69 A y banderas otra vez: y la de delante
+C 0xca6a BC otra vez: y la de delante
+C 0xca6b guarda A y banderas: hace falta para otra cosa (y la de delante)
+C 0xca6c y la de delante
+C 0xca6e y la de delante + C
+C 0xca70 A y banderas otra vez, como en 0xCA6B
+C 0xca71 la A en la columna C, de cuatro en cuatro puntos, y la linea B
+C 0xdba0 los ocho
+C 0xdba3 los 6
+C 0xdba6 cada tercio de la pantalla se numera de arriba abajo, no de lado
+C 0xdbab todo del color B
+C 0xdbae vuelven las interrupciones, y con ellas la musica
+C 0xdbb1 el puerto de los registros
+C 0xdbb3 los valores, del ultimo registro al primero
+C 0xdbba B ya cuenta uno menos: del 7 al 0
+C 0xdbbb A, con los bits de 0x80 puestos
+C 0xdbbf A: solo los bits de 0x7F
+C 0xdbc1 no: atras, a 0xDBB8: B ya cuenta uno menos: del 7 al 0
+C 0xdbc3 fin de registros_del_vdp
+C 0xdbcf los 16 K
+C 0xdbd2 0 vueltas
+C 0xdbd4 adelante, a 0xDBDE: para escribir en HL
+C 0xdbd9 los colores
+C 0xdbdc 17 vueltas
+C 0xdbde para escribir en HL
+C 0xdbe5 DE, una vuelta menos
+C 0xdbe6 queda algo en DE?
+C 0xdbe7 cero si los dos bytes de DE lo son
+C 0xdbe8 no: atras, a 0xDBE3
+C 0xdbea fin de borra_los_colores
+C 0xdbee la tabla de nombres
+C 0xdbf3 tres tercios
+C 0xdbf5 A a cero, y sin acarreo
+C 0xdbf8 la casilla de la derecha es ocho mas: por eso una columna son 64 bytes seguidos
+C 0xdbfa no: atras, a 0xDBF6: la casilla de la derecha es ocho mas
+C 0xdbfc la fila siguiente
+C 0xdbfd ocho filas
+C 0xdbff no: atras, a 0xDBF6: la casilla de la derecha es ocho mas
+C 0xdc01 repite desde 0xDBF5, 3 vueltas: la casilla de la derecha es ocho mas
+C 0xdc03 fin de nombres_en_columnas
+C 0xdc06 pantalla encendida, interrupciones y 16 K
+C 0xdc08 en el registro 1
+C 0xdc0e fin de enciende_la_pantalla
+C 0xdc0f ni una interrupcion hasta acabar
+C 0xdc10 los puntos
+C 0xdc13 lo que lleva corrido el decorado
+C 0xdc16 en cual de las cuatro columnas del trozo va el, a E
+C 0xdc17 D a cero: solo cuenta E
+C 0xdc19 el bufer de los puntos + DE
+C 0xdc1a se guarda para los otros dos tercios
+C 0xdc1b la linea 40, tercera columna
+C 0xdc1e los colores, en el otro juego
+C 0xdc1f en cual de las cuatro columnas del trozo va el decorado
+C 0xdc22 en cual de las cuatro columnas del trozo va el, a E
+C 0xdc23 D a cero: solo cuenta E
+C 0xdc25 el bufer de los colores del decorado
+C 0xdc28 el bufer de los colores del decorado + DE
+C 0xdc29 la VRAM de sus colores
+C 0xdc2c otra vez los puntos
+C 0xdc2d 24 lineas en el primer tercio
+C 0xdc2f 28 columnas, B lineas de alto
+C 0xdc32 cambia al otro juego de registros: tres filas de colores
+C 0xdc33 tres filas de colores
+C 0xdc35 28 columnas, B casillas de alto
+C 0xdc38 vuelve a los de antes: 24 lineas mas abajo
+C 0xdc39 HL otra vez: 24 lineas mas abajo
+C 0xdc3a guarda HL mientras llama a saca_puntos y saca_colores
+C 0xdc3b 24 lineas mas abajo
+C 0xdc3e HL + 24 lineas mas abajo
+C 0xdc3f el segundo tercio
+C 0xdc42 64 lineas
+C 0xdc44 28 columnas, B lineas de alto
+C 0xdc47 cambia al otro juego de registros: tres filas mas abajo
+C 0xdc48 tres filas mas abajo
+C 0xdc4b en cual de las cuatro columnas del trozo va el decorado
+C 0xdc4e en cual de las cuatro columnas del trozo va el, a E
+C 0xdc4f D a cero: solo cuenta E
+C 0xdc51 los colores del camino + DE
+C 0xdc52 los colores del segundo tercio
+C 0xdc55 cinco filas: las tres de abajo son siempre camino
+C 0xdc57 28 columnas, B casillas de alto
+C 0xdc5a vuelve a los de antes: 88 lineas mas abajo
+C 0xdc5b HL otra vez: 88 lineas mas abajo
+C 0xdc5c 88 lineas mas abajo
+C 0xdc5f HL + 88 lineas mas abajo
+C 0xdc60 el ultimo tercio
+C 0xdc63 48 lineas
+C 0xdc65 28 columnas, B lineas de alto
+C 0xdc68 vuelven las interrupciones, y con ellas la musica
+C 0xdc69 fin de a_la_pantalla
+C 0xdc6a HL pasa a DE, y al reves
+C 0xdc6d 28 columnas
+C 0xdc6e guarda DE mientras llama a apunta_a_la_vram
+C 0xdc6f guarda HL mientras llama a apunta_a_la_vram
+C 0xdc70 para escribir en HL
+C 0xdc73 HL pasa a DE: para escribir en HL
+C 0xdc76 una columna entera, de arriba abajo: el VDP avanza solo
+C 0xdc79 32 bytes: la linea de abajo del bufer
+C 0xdc7c HL + 32 bytes: la linea de abajo del bufer
+C 0xdc7d repite desde 0xDC76, B vueltas: una columna entera
+C 0xdc7f HL otra vez: 64 bytes: la columna siguiente de la VRAM
+C 0xdc80 64 bytes: la columna siguiente de la VRAM
+C 0xdc83 HL + 64 bytes
+C 0xdc84 DE otra vez, como en 0xDC6E
+C 0xdc85 DE al byte siguiente, para la proxima
+C 0xdc86 BC otra vez, como en 0xDC6D
+C 0xdc88 no: atras, a 0xDC6D: 28 columnas
+C 0xdc8a fin de saca_puntos
+C 0xdc8b HL pasa a DE, y al reves
+C 0xdc8c 28 columnas
+C 0xdc8e guarda BC mientras llama a apunta_a_la_vram y color_al_msx
+C 0xdc8f guarda DE mientras llama a apunta_a_la_vram y color_al_msx
+C 0xdc90 guarda HL mientras llama a apunta_a_la_vram y color_al_msx
+C 0xdc91 para escribir en HL
+C 0xdc94 HL pasa a DE: para escribir en HL
+C 0xdc95 guarda BC mientras llama a color_al_msx
+C 0xdc96 el color del Spectrum
+C 0xdc97 en colores del MSX
+C 0xdc9a el mismo en las ocho lineas
+C 0xdc9c a la VRAM
+C 0xdc9e tiempo muerto: el VDP no va mas deprisa
+C 0xdc9f tiempo muerto: el VDP no va mas deprisa
+C 0xdca0 le dan tiempo al VDP
+C 0xdca2 la fila de abajo
+C 0xdca5 HL + la fila de abajo
+C 0xdca6 BC otra vez: la columna siguiente
+C 0xdca7 repite desde 0xDC95, B vueltas: el color del Spectrum
+C 0xdca9 HL otra vez: la columna siguiente
+C 0xdcaa la columna siguiente
+C 0xdcad HL + la columna siguiente
+C 0xdcae DE otra vez, como en 0xDC8F
+C 0xdcaf DE al byte siguiente, para la proxima
+C 0xdcb0 BC otra vez, como en 0xDC8E
+C 0xdcb2 no: atras, a 0xDC8E: para escribir en HL
+C 0xdcb4 fin de saca_colores
+C 0xdcb5 sin interrupciones mientras: para escribir en HL
+C 0xdcb7 guarda BC mientras llama a apunta_a_la_vram y linea_de_abajo
+C 0xdcb8 guarda DE mientras llama a apunta_a_la_vram y linea_de_abajo
+C 0xdcb9 guarda HL mientras llama a apunta_a_la_vram y linea_de_abajo
+C 0xdcba guarda BC mientras llama a apunta_a_la_vram y linea_de_abajo
+C 0xdcbb para escribir en HL
+C 0xdcbe HL pasa a DE: para escribir en HL
+C 0xdcc5 0 vueltas
+C 0xdcc7 HL + BC
+C 0xdcc8 HL pasa a DE: 0 vueltas
+C 0xdcc9 cada 64 lineas salta al tercio siguiente
+C 0xdccc BC otra vez, como en 0xDCBA
+C 0xdccd repite desde 0xDCBA, B vueltas: para escribir en HL
+C 0xdccf HL otra vez, como en 0xDCB9
+C 0xdcd0 64: para sumarlo
+C 0xdcd3 HL + 64: para sumarlo
+C 0xdcd4 DE otra vez, como en 0xDCB8
+C 0xdcd5 DE al byte siguiente, para la proxima
+C 0xdcd6 BC otra vez, como en 0xDCB7
+C 0xdcd8 no: atras, a 0xDCB7: para escribir en HL
+C 0xdcda vuelven las interrupciones, y con ellas la musica
+C 0xdcdb fin de pinta_un_dibujo
+C 0xdcdc guarda A y banderas: hace falta para otra cosa (un byte mas abajo)
+C 0xdcdd un byte mas abajo
+C 0xdcdf A: solo los bits de 0x3F
+C 0xdce1 ha acabado las 64 lineas del tercio?
+C 0xdce4 arriba de la columna
+C 0xdce7 del tercio siguiente
+C 0xdce9 del tercio siguiente + H
+C 0xdceb A y banderas otra vez, como en 0xDCDC
+C 0xdcec fin de linea_de_abajo
+C 0xdced sin interrupciones mientras: las cinco del juego
+C 0xdcee las cinco del juego
+C 0xdcf4 cinco
+C 0xdcf6 sin interrupciones mientras: con Z si esta pulsada
+C 0xdcf7 con Z si esta pulsada
+C 0xdcfa no: adelante, a 0xDD01: suelta: un 0
+C 0xdcfc pulsada: un 1
+C 0xdcfd E: a la izquierda, con el acarreo
+C 0xdcff adelante, a 0xDD04
+C 0xdd01 suelta: un 0
+C 0xdd02 E: a la izquierda, con el acarreo
+C 0xdd04 IX al byte siguiente
+C 0xdd06 IX al byte siguiente
+C 0xdd08 repite desde 0xDCF6, 5 vueltas: con Z si esta pulsada
+C 0xdd0a vuelven las interrupciones, y con ellas la musica
+C 0xdd0b fin de lee_esas_teclas
+C 0xdd0c elige esa fila en el teclado
+C 0xdd11 un 0 es una tecla pulsada
+C 0xdd13 su bit
+C 0xdd16 fin de una_tecla
+C 0xdd23 el registro 7, el de la mezcla
+C 0xdd25 elige el registro del PSG
+C 0xdd29 los dos puertos del PSG, de salida
+C 0xdd2b guarda A y banderas: hace falta para otra cosa (elige el registro del PSG)
+C 0xdd2e elige el registro del PSG
+C 0xdd30 A y banderas otra vez: su valor
+C 0xdd31 su valor
+C 0xdd33 el registro 14: el conector
+C 0xdd35 elige el registro del PSG
+C 0xdd3b arriba
+C 0xdd3c si: adelante, a 0xDD40: abajo
+C 0xdd3e pone el bit 3 de E
+C 0xdd40 abajo
+C 0xdd41 si: adelante, a 0xDD45: izquierda
+C 0xdd43 pone el bit 2 de E
+C 0xdd45 izquierda
+C 0xdd46 si: adelante, a 0xDD4A: derecha
+C 0xdd48 pone el bit 1 de E
+C 0xdd4a derecha
+C 0xdd4b si: adelante, a 0xDD4F: y el disparo
+C 0xdd4d pone el bit 0 de E
+C 0xdd4f y el disparo
+C 0xdd50 sale de lee_el_joystick si hay acarreo: y el disparo
+C 0xdd51 pone el bit 4 de E
+C 0xdd53 fin de lee_el_joystick
+C 0xdd54 sin interrupciones mientras: para escribir en HL
+C 0xdd55 guarda A y banderas mientras llama a apunta_a_la_vram
+C 0xdd56 para escribir en HL
+C 0xdd59 A y banderas otra vez: a la VRAM
+C 0xdd5b a la VRAM
+C 0xdd5e no: atras, a 0xDD5B: a la VRAM
+C 0xdd60 repite desde 0xDD5B, B vueltas: a la VRAM
+C 0xdd62 vuelven las interrupciones, y con ellas la musica
+C 0xdd63 fin de rellena_vram
+C 0xdd64 sin interrupciones mientras: para escribir en HL
+C 0xdd65 HL pasa a DE, y al reves
+C 0xdd66 para escribir en HL
+C 0xdd69 HL pasa a DE: para escribir en HL
+C 0xdd6a lee el byte que toca: a la VRAM
+C 0xdd6b a la VRAM
+C 0xdd6d HL al byte siguiente, para la proxima
+C 0xdd6e BC, una vuelta menos
+C 0xdd6f queda algo en BC?
+C 0xdd70 cero si los dos bytes de BC lo son
+C 0xdd71 no: atras, a 0xDD6A: a la VRAM
+C 0xdd74 vuelven las interrupciones, y con ellas la musica
+C 0xdd75 fin de copia_a_vram
+C 0xdd76 guarda HL: hace falta para otra cosa
+C 0xdd77 guarda BC: hace falta para otra cosa
+C 0xdd79 A: solo los bits de 7
+C 0xdd7d A: solo los bits de 0x78
+C 0xdd7f A: gira a la derecha
+C 0xdd80 A: gira a la derecha
+C 0xdd81 A: gira a la derecha
+C 0xdd83 A: solo los bits de 8
+C 0xdd88 el color del MSX para cada uno, sin brillo y con brillo
+C 0xdd8b A + el color del MSX para cada uno
+C 0xdd8e A + 0, con el acarreo
+C 0xdd92 el color del MSX para cada uno, sin brillo y con brillo
+C 0xdd96 A + el color del MSX para cada uno
+C 0xdd99 A + 0, con el acarreo
+C 0xdd9c lee el byte que toca
+C 0xdd9d A: gira a la izquierda
+C 0xdd9e A: gira a la izquierda
+C 0xdd9f A: gira a la izquierda
+C 0xdda0 A: gira a la izquierda
+C 0xdda2 BC otra vez, como en 0xDD77
+C 0xdda3 HL otra vez, como en 0xDD76
+C 0xdda4 fin de color_al_msx
+C 0xddb5 guarda A y banderas: hace falta para otra cosa (al VDP)
+C 0xddb7 al VDP
+C 0xddba solo 14 bits de direccion
+C 0xddbc bit 6: es para escribir
+C 0xddbe al VDP
+C 0xddc0 tiempo muerto: el VDP no va mas deprisa
+C 0xddc1 tiempo muerto: el VDP no va mas deprisa
+C 0xddc2 A y banderas otra vez, como en 0xDDB5
+C 0xddc3 fin de apunta_a_la_vram
+C 0xddc4 W, E, S y T
+C 0xddca cuatro teclas
+C 0xddcc B teclas de la tabla IX
+C 0xddd0 A: solo los bits de 0x0F
+C 0xddd2 las cuatro a la vez?
+C 0xddd4 no: sale de mira_el_truco
+C 0xddd5 un nop
+C 0xddd6 en lugar de cada resta de vidas
+C 0xddd9 guarda la segunda resta de vidas del jugador 1
+C 0xdddc guarda la primera resta de vidas del jugador 2
+C 0xdddf guarda la segunda resta de vidas del jugador 2
+C 0xdde2 fin de mira_el_truco
+C 0xddeb sin interrupciones mientras: los colores
+C 0xddec los colores
+C 0xddef negro sobre negro
+C 0xddf4 BC bytes de A, desde HL
+C 0xddf7 sin interrupciones: va a usar la pila o el VDP
+C 0xddf8 guarda BC mientras llama a copia_a_vram y rellena_vram
+C 0xddf9 guarda HL, que saldra en DE
+C 0xddfb H a cero, para multiplicar solo L
+C 0xddfd x 8: sin interrupciones: va a usar la pila o el VDP
+C 0xddfe x 8: sin interrupciones: va a usar la pila o el VDP
+C 0xddff HL x 2, y ya esta
+C 0xde00 ocho bytes por letra, contando desde el codigo 0
+C 0xde03 HL + ocho bytes por letra
+C 0xde04 DE, con lo que habia en HL
+C 0xde08 BC bytes de HL, a DE
+C 0xde0b HL pasa a DE: BC bytes de HL, a DE
+C 0xde0c los colores estan 0x2000 mas alla
+C 0xde0e guarda A en el otro juego: BC bytes de A, desde HL
+C 0xde0f guarda A y banderas mientras llama a rellena_vram
+C 0xde13 BC bytes de A, desde HL
+C 0xde16 A y banderas otra vez, como en 0xDE0F
+C 0xde17 recupera el A guardado
+C 0xde18 BC otra vez, como en 0xDDF8
+C 0xde19 vuelven las interrupciones, y con ellas la musica
+C 0xde1a fin de pinta_una_letra
+C 0xde1b lee el byte que toca: en colores del MSX
+C 0xde1c en colores del MSX
+C 0xde1f guarda A en el otro juego: sin la marca del final
+C 0xde20 DE al byte siguiente, que es el que toca
+C 0xde21 lee el byte que toca: sin la marca del final
+C 0xde22 sin la marca del final
+C 0xde24 guarda DE mientras llama a pinta_una_letra
+C 0xde25 guarda HL mientras llama a pinta_una_letra
+C 0xde26 la A en HL, con el color de la otra A
+C 0xde29 HL otra vez: 64 bytes: la columna siguiente
+C 0xde2a 64 bytes: la columna siguiente
+C 0xde2d HL + 64 bytes: la columna siguiente
+C 0xde2e DE otra vez: era la ultima
+C 0xde2f era la ultima?
+C 0xde30 bit 7 de A?
+C 0xde32 sale de escribe si no es cero: era la ultima
+C 0xde33 DE al byte siguiente, para la proxima
+C 0xde34 atras, a 0xDE21: sin la marca del final
+C 0xde36 con NZ si la hay
+C 0xde39 si: hasta que haya alguna
+C 0xde3b fin de espera_una_tecla
+C 0xde3c con NZ si la hay
+C 0xde3f no: hasta que no haya ninguna
+C 0xde41 fin de espera_que_suelten
+C 0xde42 desde la fila 0
+C 0xde46 los demas bits, como estaban
+C 0xde48 A + desde la fila 0
+C 0xde4d 0xFF: ninguna de esa fila
+C 0xde4f sale de hay_alguna_tecla si no es igual (0xFF: ninguna de esa fila)
+C 0xde50 nueve filas
+C 0xde51 9, a comparar con desde la fila 0
+C 0xde53 9, a comparar con desde la fila 0, contra desde la fila 0
+C 0xde54 sale de hay_alguna_tecla si es igual
+C 0xde55 atras, a 0xDE44: los demas bits, como estaban
+C 0xde57 la H
+C 0xde5f B teclas de la tabla IX
+C 0xde63 A: solo los bits de 1
+C 0xde65 sale de tecla_h si es cero
+C 0xde66 aqui no hay BIOS sino RAM a cero: resbala hasta 0x4A38, el cargador, que sigue ahi, y ese llama a donde ya no esta su rutina
+C 0xde69 hasta que no haya ninguna
+C 0xde6c hasta que haya alguna
+C 0xde6e sin interrupciones mientras: el codigo de jp
+C 0xde6f 0xC3, para el codigo de jp
+C 0xde71 el codigo de jp
+C 0xde74 en 0x0038, donde salta la interrupcion
+C 0xde77 a la del juego
+C 0xde7a las tres voces
+C 0xde7d vuelven las interrupciones, y con ellas la musica
+C 0xde7f fin de pon_la_interrupcion
+C 0xde80 sin interrupciones mientras: la musica, voz A
+C 0xde81 A a cero, para borra la ficha de la voz A y le apunta
+C 0xde82 la musica, voz A
+C 0xde85 borra la ficha de la voz A y le apunta la partitura DE
+C 0xde89 voz B
+C 0xde8c borra la ficha de la voz A y le apunta la partitura DE
+C 0xde90 voz C
+C 0xde93 borra la ficha de la voz A y le apunta la partitura DE
+C 0xde96 fin de arranca_la_musica
+C 0xde97 sin interrupciones mientras: cero: no hay partitura
+C 0xde98 A a cero, para borra la ficha de la voz A y le apunta
+C 0xde99 cero: no hay partitura
+C 0xde9c guarda DE mientras llama a prepara_la_voz
+C 0xde9d borra la ficha de la voz A y le apunta la partitura DE
+C 0xdea0 DE otra vez: borra la ficha de la voz A y le apunta
+C 0xdea2 guarda DE mientras llama a prepara_la_voz
+C 0xdea3 borra la ficha de la voz A y le apunta la partitura DE
+C 0xdea6 DE otra vez: borra la ficha de la voz A y le apunta
+C 0xdea8 borra la ficha de la voz A y le apunta la partitura DE
+C 0xdeab vuelven las interrupciones, y con ellas la musica
+C 0xdead fin de calla_la_musica
+C 0xdeae sin interrupciones mientras: al VDP
+C 0xdeaf guarda A y banderas mientras llama a toca_la_musica
+C 0xdeb0 al VDP
+C 0xdeb2 el estado del VDP: asi acepta la interrupcion
+C 0xdeb3 no es la del cuadro: se va
+C 0xdeb6 guarda BC mientras llama a toca_la_musica
+C 0xdeb7 guarda DE mientras llama a toca_la_musica
+C 0xdeb8 guarda HL mientras llama a toca_la_musica
+C 0xdeb9 cambia al otro juego de registros
+C 0xdeba guarda A en el otro juego
+C 0xdebb guarda A y banderas mientras llama a toca_la_musica
+C 0xdebc guarda BC mientras llama a toca_la_musica
+C 0xdebd guarda DE mientras llama a toca_la_musica
+C 0xdebe guarda HL mientras llama a toca_la_musica
+C 0xdebf guarda IX mientras llama a toca_la_musica
+C 0xdec1 guarda IY mientras llama a toca_la_musica
+C 0xdec3 las tres voces, la envolvente del ruido y al PSG
+C 0xdec6 IY otra vez, como en 0xDEC1
+C 0xdec8 IX otra vez, como en 0xDEBF
+C 0xdeca HL otra vez, como en 0xDEBE
+C 0xdecb DE otra vez, como en 0xDEBD
+C 0xdecc BC otra vez, como en 0xDEBC
+C 0xdecd A y banderas otra vez, como en 0xDEBB
+C 0xdece vuelve a los de antes
+C 0xdecf recupera el A guardado
+C 0xded0 HL otra vez: al VDP
+C 0xded1 DE otra vez: al VDP
+C 0xded2 BC otra vez: al VDP
+C 0xded3 al VDP
+C 0xded5 el registro 1, otra vez: pantalla encendida con interrupciones
+C 0xded7 al VDP
+C 0xdedb al VDP
+C 0xdedd A y banderas otra vez, como en 0xDEAF
+C 0xdede vuelven las interrupciones, y con ellas la musica
+C 0xdedf fin de interrupcion
+C 0xdee0 guarda A y banderas mientras llama a multiplica
+C 0xdee1 guarda DE mientras llama a multiplica
+C 0xdee2 46 bytes por ficha
+C 0xdee5 HL = A por DE
+C 0xdee8 las fichas de las voces
+C 0xdeeb HL + las fichas de las voces
+C 0xdeec guarda HL: el bucle lo gasta
+C 0xdeed A a cero, y sin acarreo
+C 0xdeee 46 vueltas
+C 0xdef0 lo guarda donde apunta HL
+C 0xdef1 HL al byte siguiente, para la proxima
+C 0xdef2 repite desde 0xDEF0, 46 vueltas
+C 0xdef4 HL otra vez, como en 0xDEEC
+C 0xdef5 DE otra vez, como en 0xDEE1
+C 0xdef7 HL al byte siguiente, que es el que toca
+C 0xdef9 HL al byte siguiente: el principio y por donde va, iguales
+C 0xdefa el principio y por donde va, iguales
+C 0xdefb HL al byte siguiente, que es el que toca
+C 0xdefd A y banderas otra vez, como en 0xDEE0
+C 0xdefe fin de prepara_la_voz
+C 0xdeff la primera ficha
+C 0xdf02 A a cero, y sin acarreo
+C 0xdf03 las fichas de las voces
+C 0xdf07 la copia de los registros del PSG
+C 0xdf0a la copia de los volumenes
+C 0xdf0d guarda A y banderas mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0xdf0e guarda HL mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0xdf0f guarda DE mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0xdf10 guarda BC mientras llama a mezcla_del_canal y elemento_de_la_tabla
+C 0xdf11 guarda que voz es
+C 0xdf14 lo que queda de la nota
+C 0xdf17 lo que queda, byte alto
+C 0xdf1a no: un cuadro menos de esta nota
+C 0xdf1d A a cero, para pone los bits de esta voz en el registro 7
+C 0xdf1e pone los bits de esta voz en el registro 7
+C 0xdf21 por donde va la partitura
+C 0xdf24 por donde va, byte alto
+C 0xdf27 BC es cero? (por donde va, byte alto)
+C 0xdf28 cero si los dos bytes de BC lo son
+C 0xdf29 si: volumen y periodo de esta voz, a la copia de los registros
+C 0xdf2d 0x80?
+C 0xdf2f si: saca su periodo de la tabla, con el transporte de la voz
+C 0xdf32 A - 0x80
+C 0xdf34 la rutina de cada orden, de 0x80 a 0x8E
+C 0xdf37 HL, la palabra A de la tabla HL
+C 0xdf3a salta a donde diga HL
+C 0xdf3b guarda A y banderas mientras llama a transporte_de_la_voz
+C 0xdf3c HL, donde se guarda
+C 0xdf3f A y banderas otra vez: el periodo del PSG para cada nota, 96
+C 0xdf41 el periodo del PSG para cada nota, 96
+C 0xdf44 HL, la palabra A de la tabla HL
+C 0xdf47 guarda el periodo
+C 0xdf4a guarda el periodo, byte alto
+C 0xdf4d BC, uno mas
+C 0xdf4e si hay tono o ruido
+C 0xdf51 pone los bits de esta voz en el registro 7
+C 0xdf54 carga las dos partes de la envolvente de volumen
+C 0xdf57 lo que suma la envolvente al volumen, a cero
+C 0xdf5b carga las tres partes de la envolvente de tono
+C 0xdf5e lo que suma la envolvente al periodo, a cero
+C 0xdf62 lo que suma al periodo, byte alto, a cero
+C 0xdf66 guarda por donde va la partitura
+C 0xdf69 guarda por donde va, byte alto
+C 0xdf6c la duracion de las notas
+C 0xdf6f la duracion, byte alto
+C 0xdf72 guarda lo que queda de la nota
+C 0xdf75 guarda lo que queda, byte alto
+C 0xdf78 lo que queda de la nota
+C 0xdf7b lo que queda, byte alto
+C 0xdf7e HL, al byte de antes
+C 0xdf7f guarda lo que queda de la nota
+C 0xdf82 guarda lo que queda, byte alto
+C 0xdf85 IX pasa a IY
+C 0xdf87 y ya esta en IY
+C 0xdf8d espera del volumen
+C 0xdf90 espera del volumen: es cero?
+C 0xdf91 si: adelante, a 0xDF9A: escalones de volumen que quedan
+C 0xdf93 espera del volumen - 1
+C 0xdf94 guarda espera del volumen
+C 0xdf98 adelante, a 0xDFBB: mira el bit 0: que envolventes dan vueltas
+C 0xdf9a escalones de volumen que quedan
+C 0xdf9d escalones de volumen que quedan: es cero?
+C 0xdf9e si: adelante, a 0xDFB6
+C 0xdfa0 escalones de volumen que quedan - 1
+C 0xdfa1 guarda escalones de volumen que quedan
+C 0xdfa4 lo que suma la envolvente al volumen
+C 0xdfa7 lo que suma cada escalon de volumen
+C 0xdfaa guarda lo que suma la envolvente al volumen
+C 0xdfad cuadros por escalon de volumen
+C 0xdfb0 guarda espera del volumen
+C 0xdfb4 adelante, a 0xDFBB: mira el bit 0: que envolventes dan vueltas
+C 0xdfb6 IY al byte siguiente
+C 0xdfb9 no: una de las dos partes de la envolvente de volumen
+C 0xdfbc A es cero?
+C 0xdfbd no: adelante, a 0xDFC6: espera del tono
+C 0xdfbf mira el bit 0: que envolventes dan vueltas
+C 0xdfc3 carga las dos partes de la envolvente de volumen
+C 0xdfc6 IX pasa a IY
+C 0xdfc8 y ya esta en IY
+C 0xdfce espera del tono
+C 0xdfd1 espera del tono: es cero?
+C 0xdfd2 si: adelante, a 0xDFDB: escalones de tono que quedan
+C 0xdfd4 espera del tono - 1
+C 0xdfd5 guarda espera del tono
+C 0xdfd9 adelante, a 0xE026: mira el bit 1: que envolventes dan vueltas
+C 0xdfdb escalones de tono que quedan
+C 0xdfde escalones de tono que quedan: es cero?
+C 0xdfdf si: adelante, a 0xE021
+C 0xdfe1 escalones de tono que quedan - 1
+C 0xdfe2 guarda escalones de tono que quedan
+C 0xdfe5 lo que suma cada escalon de tono
+C 0xdfe8 lo que suma cada escalon de tono: es cero?
+C 0xdfe9 si el escalon es positivo, lo suma tal cual
+C 0xdfec lo que suma cada escalon de tono
+C 0xdff0 lo que suma cada escalon de tono + 1
+C 0xdff1 lo que suma cada escalon de tono, a E
+C 0xdff2 lo que suma la envolvente al periodo
+C 0xdff5 lo que suma la envolvente al periodo - lo que suma cada escalon de tono
+C 0xdff6 guarda lo que suma la envolvente al periodo
+C 0xdff9 lo que suma al periodo, byte alto
+C 0xdffc lo que suma al periodo, byte alto - 0, con el acarreo
+C 0xdffe lo que suma al periodo, byte alto: solo los bits de 0x0F
+C 0xe000 guarda lo que suma al periodo, byte alto
+C 0xe003 adelante, a 0xE018: cuadros por escalon de tono
+C 0xe005 lo que suma la envolvente al periodo
+C 0xe008 lo que suma cada escalon de tono
+C 0xe00b guarda lo que suma la envolvente al periodo
+C 0xe00e lo que suma al periodo, byte alto
+C 0xe011 lo que suma al periodo, byte alto + 0, con el acarreo
+C 0xe013 lo que suma al periodo, byte alto: solo los bits de 0x0F
+C 0xe015 guarda lo que suma al periodo, byte alto
+C 0xe018 cuadros por escalon de tono
+C 0xe01b guarda espera del tono
+C 0xe01f adelante, a 0xE026: mira el bit 1: que envolventes dan vueltas
+C 0xe021 IY al byte siguiente
+C 0xe024 no: una de las tres partes de la envolvente de tono
+C 0xe027 A es cero?
+C 0xe028 no: volumen y periodo de esta voz, a la copia de los registros
+C 0xe02a mira el bit 1: que envolventes dan vueltas
+C 0xe02e carga las tres partes de la envolvente de tono
+C 0xe031 BC otra vez: el volumen
+C 0xe032 DE otra vez: el volumen
+C 0xe033 HL otra vez: el volumen
+C 0xe034 el volumen
+C 0xe037 lo que suma la envolvente al volumen
+C 0xe03a el volumen: solo los bits de 0x0F
+C 0xe03c lo guarda donde apunta HL: lo que suma la envolvente al volumen
+C 0xe03d el periodo
+C 0xe040 lo que suma la envolvente al periodo
+C 0xe043 lo guarda donde apunta DE: lo que suma la envolvente al periodo
+C 0xe044 DE al byte siguiente, que es el que toca
+C 0xe045 el periodo, byte alto
+C 0xe048 lo que suma al periodo, byte alto
+C 0xe04b lo guarda donde apunta DE: lo que suma al periodo, byte alto
+C 0xe04c DE al byte siguiente, para la proxima
+C 0xe04d guarda DE: hace falta para otra cosa
+C 0xe04e 46: para sumarlo
+C 0xe051 IX, 46 mas: a lo que sigue
+C 0xe053 DE otra vez, como en 0xE04D
+C 0xe054 A y banderas otra vez, como en 0xDF0D
+C 0xe056 HL al byte siguiente, para la proxima
+C 0xe058 no: descuenta su nota y, si se acaba, lee la siguiente
+C 0xe05b las cuentas del ruido
+C 0xe063 espera del ruido
+C 0xe066 espera del ruido: es cero?
+C 0xe067 si: adelante, a 0xE070: escalones del ruido que quedan
+C 0xe069 espera del ruido - 1
+C 0xe06a guarda espera del ruido
+C 0xe06e adelante, a 0xE091: que envolventes se repiten
+C 0xe070 escalones del ruido que quedan
+C 0xe073 escalones del ruido que quedan: es cero?
+C 0xe074 si: adelante, a 0xE08C
+C 0xe076 escalones del ruido que quedan - 1
+C 0xe077 guarda escalones del ruido que quedan
+C 0xe07a lo que suma su envolvente
+C 0xe07d lo que suma cada escalon de ruido
+C 0xe080 guarda lo que suma su envolvente
+C 0xe083 cuadros por escalon de ruido
+C 0xe086 guarda espera del ruido
+C 0xe08a adelante, a 0xE091: que envolventes se repiten
+C 0xe08c IY al byte siguiente
+C 0xe08f no: mueve el periodo del ruido
+C 0xe092 A es cero?
+C 0xe093 no: adelante, a 0xE09D: el ruido de base
+C 0xe095 que envolventes se repiten
+C 0xe098 bit 2 de que envolventes se repiten?
+C 0xe09a carga las dos partes de la envolvente del ruido
+C 0xe09d el ruido de base
+C 0xe0a0 el ruido de base, a E
+C 0xe0a1 lo que suma su envolvente
+C 0xe0a4 lo que suma su envolvente + el ruido de base
+C 0xe0a5 guarda el periodo del ruido
+C 0xe0a8 los once primeros registros, de la copia al PSG
+C 0xe0ab A y banderas otra vez, como en 0xDEFF
+C 0xe0ac fin de envolvente_del_ruido
+C 0xe0ad guarda IX: hace falta para otra cosa (cuadros por escalon de volumen)
+C 0xe0b1 cuadros por escalon de volumen
+C 0xe0b4 guarda espera del volumen
+C 0xe0b7 cuantos escalones de volumen
+C 0xe0ba guarda escalones de volumen que quedan
+C 0xe0bd IX al byte siguiente
+C 0xe0c0 no: atras, a 0xE0B1: cuadros por escalon de volumen
+C 0xe0c2 IX otra vez, como en 0xE0AD
+C 0xe0c4 fin de arranca_el_volumen
+C 0xe0c7 guarda IX: hace falta para otra cosa (cuadros por escalon de tono)
+C 0xe0c9 cuadros por escalon de tono
+C 0xe0cc guarda espera del tono
+C 0xe0cf cuantos escalones de tono
+C 0xe0d2 guarda escalones de tono que quedan
+C 0xe0d5 IX al byte siguiente
+C 0xe0d8 no: atras, a 0xE0C9: cuadros por escalon de tono
+C 0xe0da IX otra vez, como en 0xE0C7
+C 0xe0dc fin de arranca_el_tono
+C 0xe0df guarda IY: hace falta para otra cosa (las cuentas del ruido)
+C 0xe0e1 las cuentas del ruido
+C 0xe0e5 cuadros por escalon de ruido
+C 0xe0e8 guarda espera del ruido
+C 0xe0eb cuantos escalones de ruido
+C 0xe0ee guarda escalones del ruido que quedan
+C 0xe0f1 IY al byte siguiente
+C 0xe0f4 no: atras, a 0xE0E5: cuadros por escalon de ruido
+C 0xe0f6 IY otra vez, como en 0xE0DF
+C 0xe0f8 fin de arranca_el_ruido
+C 0xe0f9 BC, uno mas
+C 0xe0fb guarda el volumen
+C 0xe0fe BC, uno mas
+C 0xe0ff una nota, o una orden si el byte pasa de 0x7F
+C 0xe102 BC, uno mas
+C 0xe104 el tempo
+C 0xe10a HL = A por DE
+C 0xe10d guarda la duracion de las notas
+C 0xe110 guarda la duracion, byte alto
+C 0xe113 BC, uno mas
+C 0xe114 una nota, o una orden si el byte pasa de 0x7F
+C 0xe117 BC, uno mas
+C 0xe119 A: solo los bits de 9
+C 0xe11b guarda si hay tono o ruido
+C 0xe11e BC, uno mas
+C 0xe11f una nota, o una orden si el byte pasa de 0x7F
+C 0xe122 IX pasa a HL
+C 0xe124 y ya esta en HL
+C 0xe125 A a cero, y sin acarreo
+C 0xe126 46 vueltas
+C 0xe128 lo guarda donde apunta HL
+C 0xe129 HL al byte siguiente, para la proxima
+C 0xe12a repite desde 0xE128, 46 vueltas: que voz es
+C 0xe12c que voz es
+C 0xe12f que voz lleva el ruido
+C 0xe132 que voz es, comparado, bit a bit, con que voz lleva el ruido
+C 0xe133 no: volumen y periodo de esta voz, a la copia de los registros
+C 0xe136 las cuentas del ruido
+C 0xe13c 10 bytes
+C 0xe13f lo guarda en las cuentas del ruido
+C 0xe140 copia las cuentas del ruido
+C 0xe142 DE al byte siguiente, que es el que toca
+C 0xe143 lo guarda donde apunta DE
+C 0xe144 volumen y periodo de esta voz, a la copia de los registros
+C 0xe147 BC, uno mas
+C 0xe149 guarda BC mientras llama a multiplica y divide
+C 0xe14d HL = A por DE
+C 0xe153 HL pasa a DE
+C 0xe154 y ya esta en DE
+C 0xe155 BC entre DE
+C 0xe159 guarda el tempo
+C 0xe15c BC otra vez, como en 0xE149
+C 0xe15d BC, uno mas
+C 0xe15e una nota, o una orden si el byte pasa de 0x7F
+C 0xe161 BC, uno mas
+C 0xe163 guarda A y banderas mientras llama a arranca_el_ruido
+C 0xe164 A: solo los bits de 0x1F
+C 0xe166 guarda el ruido de base
+C 0xe169 carga las dos partes de la envolvente del ruido
+C 0xe16c A y banderas otra vez: salta
+C 0xe16d BC, uno mas
+C 0xe16e sin acarreo
+C 0xe16f salta: una nota, o una orden si el byte pasa de 0x7F
+C 0xe172 enciende el canal y arranca las envolventes
+C 0xe175 BC, uno mas
+C 0xe176 guarda por donde va y pone la duracion
+C 0xe179 el principio de la partitura
+C 0xe17c el principio, byte alto
+C 0xe17f guarda por donde va la partitura
+C 0xe182 guarda por donde va, byte alto
+C 0xe185 una nota, o una orden si el byte pasa de 0x7F
+C 0xe188 BC, uno mas
+C 0xe18a BC, uno mas
+C 0xe18e guarda A y banderas mientras llama a multiplica
+C 0xe190 guarda DE mientras llama a multiplica
+C 0xe191 el tempo
+C 0xe197 HL = A por DE
+C 0xe19a DE otra vez, como en 0xE190
+C 0xe19b HL + DE
+C 0xe19c HL pasa a DE, y al reves
+C 0xe19d BC, uno mas
+C 0xe19e A y banderas otra vez: la duracion de las notas
+C 0xe1a0 no: atras, a 0xE18E: el tempo
+C 0xe1a2 guarda la duracion de las notas
+C 0xe1a5 guarda la duracion, byte alto
+C 0xe1a8 una nota, o una orden si el byte pasa de 0x7F
+C 0xe1ab BC, uno mas
+C 0xe1ae que envolventes dan vueltas
+C 0xe1b1 guarda que envolventes dan vueltas
+C 0xe1b4 que envolventes se repiten
+C 0xe1b7 que envolventes se repiten, junto con E
+C 0xe1b8 guarda que envolventes se repiten
+C 0xe1bb BC, uno mas
+C 0xe1bc una nota, o una orden si el byte pasa de 0x7F
+C 0xe1bf BC, uno mas
+C 0xe1c0 quita el bit 0: que envolventes dan vueltas
+C 0xe1c4 quita el bit 1: que envolventes dan vueltas
+C 0xe1cc HL = A por DE
+C 0xe1cf diez de quince bytes y el del disparo, que acaba dentro de la tabla de detras
+C 0xe1d2 HL + diez de quince bytes y el del disparo
+C 0xe1d3 guarda IX: hace falta para otra cosa (cuantos escalones de volumen)
+C 0xe1d7 lee el byte que toca: cuantos escalones de volumen
+C 0xe1d8 guarda cuantos escalones de volumen
+C 0xe1db HL al byte siguiente, para la proxima
+C 0xe1dc IX al byte siguiente: espera del volumen, a cero
+C 0xe1df no: atras, a 0xE1D7: cuantos escalones de volumen
+C 0xe1e2 IX otra vez: espera del volumen, a cero
+C 0xe1e4 BC, uno mas
+C 0xe1e5 espera del volumen, a cero
+C 0xe1e9 espera del volumen, parte 2, a cero
+C 0xe1ed espera del tono, a cero
+C 0xe1f1 espera del tono, parte 2, a cero
+C 0xe1f5 espera del tono, parte 3, a cero
+C 0xe1f9 lo que suma la envolvente al volumen, a cero
+C 0xe1fd lo que suma la envolvente al periodo, a cero
+C 0xe201 lo que suma al periodo, byte alto, a cero
+C 0xe205 una nota, o una orden si el byte pasa de 0x7F
+C 0xe208 BC, uno mas
+C 0xe209 que envolventes se repiten
+C 0xe20c quita el bit 2 de que envolventes se repiten
+C 0xe20e guarda que envolventes se repiten
+C 0xe215 HL = A por DE
+C 0xe218 dos, de seis bytes
+C 0xe21b HL + dos, de seis bytes
+C 0xe21c las cuentas del ruido
+C 0xe220 espera del ruido, a cero
+C 0xe224 espera del ruido, parte 2, a cero
+C 0xe22a lee el byte que toca: cuantos escalones de ruido
+C 0xe22b guarda cuantos escalones de ruido
+C 0xe22e HL al byte siguiente, para la proxima
+C 0xe22f IY al byte siguiente
+C 0xe232 no: atras, a 0xE22A: cuantos escalones de ruido
+C 0xe234 A a cero, para lo que suma su envolvente
+C 0xe235 guarda lo que suma su envolvente
+C 0xe238 BC, uno mas
+C 0xe239 que voz es
+C 0xe23c guarda que voz lleva el ruido
+C 0xe23f una nota, o una orden si el byte pasa de 0x7F
+C 0xe242 guarda DE: hace falta para otra cosa (que voz es)
+C 0xe247 que voz es
+C 0xe24a que voz es - 1
+C 0xe24b ya esta en el bit de esta voz
+C 0xe24e acarreo: mezcla_del_canal dice que no
+C 0xe24f E: a la izquierda, con el acarreo
+C 0xe251 D: x 2
+C 0xe253 atras, a 0xE24A: ya esta en el bit de esta voz
+C 0xe255 la mezcla de los canales
+C 0xe258 la mezcla de los canales, junto con D
+C 0xe259 la mezcla de los canales, solo lo comun con E
+C 0xe25a guarda la mezcla de los canales
+C 0xe25d DE otra vez, como en 0xE242
+C 0xe25e fin de mezcla_del_canal
+C 0xe25f que voz es
+C 0xe262 BC, uno mas
+C 0xe263 dos bytes por voz
+C 0xe264 que voz es + que voz es, a L
+C 0xe268 BC, uno mas
+C 0xe269 por donde seguir tras cada frase, y el transporte de cada voz
+C 0xe26c HL + por donde seguir tras cada frase
+C 0xe26d guarda C en por donde seguir tras cada frase
+C 0xe26e HL al byte siguiente, que es el que toca
+C 0xe26f guarda B en por donde seguir tras cada frase
+C 0xe270 donde empieza cada una
+C 0xe273 HL, la palabra A de la tabla HL
+C 0xe278 una nota, o una orden si el byte pasa de 0x7F
+C 0xe27b que voz es
+C 0xe27e x 2: que voz es
+C 0xe27f que voz es + que voz es, a L
+C 0xe282 por donde seguir tras cada frase, y el transporte de cada voz
+C 0xe285 HL + por donde seguir tras cada frase
+C 0xe286 C, byte bajo de la direccion leida
+C 0xe287 HL al byte siguiente, que es el que toca
+C 0xe288 B, byte alto de la direccion leida
+C 0xe289 una nota, o una orden si el byte pasa de 0x7F
+C 0xe28c BC, uno mas
+C 0xe28d HL, donde se guarda
+C 0xe291 BC, uno mas
+C 0xe292 lo guarda donde apunta HL: HL, donde se guarda
+C 0xe293 una nota, o una orden si el byte pasa de 0x7F
+C 0xe296 que voz es
+C 0xe299 que voz es, a L
+C 0xe29c 7045 menos, al sumarlo
+C 0xe29f HL + 7045 menos, al sumarlo
+C 0xe2a0 fin de transporte_de_la_voz
+C 0xe2a4 mira si A es cero
+C 0xe2a5 sale de multiplica si es cero
+C 0xe2a6 guarda BC: el bucle lo gasta
+C 0xe2a7 8 vueltas
+C 0xe2a9 A: entre 2
+C 0xe2ab no: adelante, a 0xE2AE
+C 0xe2ad HL + DE
+C 0xe2ae E: x 2
+C 0xe2b0 D: a la izquierda, con el acarreo
+C 0xe2b2 repite desde 0xE2A9, 8 vueltas
+C 0xe2b4 BC otra vez, como en 0xE2A6
+C 0xe2b5 fin de multiplica
+C 0xe2b6 guarda A y banderas: el bucle lo gasta
+C 0xe2bb dieciseis vueltas
+C 0xe2bd C: a la izquierda, con el acarreo
+C 0xe2bf A: a la izquierda, con el acarreo
+C 0xe2c0 HL + HL
+C 0xe2c2 HL - DE
+C 0xe2c4 no: adelante, a 0xE2C7
+C 0xe2c6 HL + DE
+C 0xe2c7 el acarreo, del reves: ahora avisa de lo contrario
+C 0xe2c8 repite desde 0xE2BD, 16 vueltas
+C 0xe2ca C: a la izquierda, con el acarreo
+C 0xe2cc A: a la izquierda, con el acarreo
+C 0xe2ce A y banderas otra vez, como en 0xE2B6
+C 0xe2cf fin de divide
+C 0xe2d0 guarda A y banderas: hace falta para otra cosa (dos bytes por elemento)
+C 0xe2d1 dos bytes por elemento
+C 0xe2d4 no: adelante, a 0xE2D7
+C 0xe2d7 lee el byte que toca
+C 0xe2d8 HL al byte siguiente, que es el que toca
+C 0xe2db A y banderas otra vez, como en 0xE2D0
+C 0xe2dc fin de elemento_de_la_tabla
+C 0xe2dd la copia de los registros del PSG
+C 0xe2e2 once registros
+C 0xe2e4 guarda A y banderas: hace falta para otra cosa (elige el registro del PSG)
+C 0xe2e5 C, de la copia de los registros del PSG
+C 0xe2e6 elige el registro del PSG
+C 0xe2e8 la copia de los registros del PSG, a A
+C 0xe2e9 su valor
+C 0xe2eb A y banderas otra vez, como en 0xE2E4
+C 0xe2ed HL al byte siguiente de la copia de los registros del PSG
+C 0xe2ee once registros - 1
+C 0xe2ef no: atras, a 0xE2E4: elige el registro del PSG
+C 0xe2f1 fin de manda_al_psg
+L 0xa969 espera_mirando_teclas_1
+L 0xa96f menu_1
+L 0xa972 menu_2
+L 0xa98f menu_3
+L 0xaa0c dos_jugadores_1
+L 0xac61 mueve_la_sierra_1
+L 0xacd4 saca_la_sierra_1
+L 0xacdd saca_la_sierra_2
+L 0xad10 pinta_el_decorado_1
+L 0xad14 pinta_el_decorado_2
+L 0xad22 pinta_el_decorado_3
+L 0xad27 pinta_el_decorado_4
+L 0xad99 avanza_el_decorado_1
+L 0xadd8 corre_media_casilla_1
+L 0xaddb corre_media_casilla_2
+L 0xae17 pinta_una_figura_1
+L 0xae3d pinta_una_figura_2
+L 0xae46 pinta_una_figura_3
+L 0xae57 pinta_una_figura_4
+L 0xae60 pinta_una_figura_5
+L 0xae78 pinta_sin_mover_1
+L 0xae81 pinta_sin_mover_2
+L 0xaeba borra_el_camino_1
+L 0xaed4 mueve_el_suelo_1
+L 0xaf45 saca_el_suelo_1
+L 0xaf4e saca_el_suelo_2
+L 0xaf6c saca_el_suelo_3
+L 0xaf75 saca_el_suelo_4
+L 0xaf7c saca_el_suelo_5
+L 0xafb3 copia_baldosa_1
+L 0xafc3 copia_colores_de_baldosa_1
+L 0xafd4 copia_trozo_1
+L 0xafe8 copia_colores_de_trozo_1
+L 0xb05e pinta_colores_1
+L 0xb060 pinta_colores_2
+L 0xb067 pinta_colores_3
+L 0xb070 pinta_colores_4
+L 0xb08f pinta_el_marco_1
+L 0xb098 pinta_el_marco_2
+L 0xb09f pinta_el_marco_3
+L 0xb158 jugadores_y_coche_1
+L 0xb16e jugadores_y_coche_2
+L 0xb175 jugadores_y_coche_3
+L 0xb18b jugadores_y_coche_4
+L 0xb1a1 jugadores_y_coche_5
+L 0xb1cd pinta_el_coche_1
+L 0xb1f9 pinta_el_coche_2
+L 0xb21b pinta_el_coche_3
+L 0xb237 pinta_el_coche_4
+L 0xb250 pinta_el_coche_5
+L 0xb25c pinta_el_coche_6
+L 0xb263 pinta_el_coche_7
+L 0xb278 pinta_el_coche_8
+L 0xb284 pinta_el_coche_9
+L 0xb28b pinta_el_coche_10
+L 0xb2bb pinta_a_los_hombres_1
+L 0xb2c8 pinta_a_los_hombres_2
+L 0xb2d0 pinta_a_los_hombres_3
+L 0xb2e9 pinta_a_los_hombres_4
+L 0xb2eb pinta_a_los_hombres_5
+L 0xb2ef pinta_a_los_hombres_6
+L 0xb304 pinta_a_los_hombres_7
+L 0xb311 pinta_a_los_hombres_8
+L 0xb319 pinta_a_los_hombres_9
+L 0xb332 pinta_a_los_hombres_10
+L 0xb334 pinta_a_los_hombres_11
+L 0xb35b sube_al_techo_1
+L 0xb3a9 altura_con_bote_1
+L 0xb3ad altura_con_bote_2
+L 0xb3bf altura_con_bote_3
+L 0xb3fc matan_a_uno_1
+L 0xb40e matan_a_uno_2
+L 0xb432 matan_a_uno_3
+L 0xb435 matan_a_uno_4
+L 0xb492 cae_el_muerto_1
+L 0xb4ea acaba_la_caida_1
+L 0xb54b sale_el_relevo_1
+L 0xb56c sale_el_relevo_2
+L 0xb5ad trepa_el_relevo_1
+L 0xb5f3 paso_del_relevo_1
+L 0xb667 guiones_desde_abajo_izquierda_1
+L 0xb6ad hace_lo_que_estaba_haciendo_1
+L 0xb7e0 lleva_el_coche_1
+L 0xb7f2 lleva_el_coche_2
+L 0xb802 lleva_el_coche_3
+L 0xb815 lleva_el_coche_4
+L 0xb83d apunta_1
+L 0xb854 apunta_o_dispara_1
+L 0xb87d apunta_o_dispara_2
+L 0xb880 apunta_o_dispara_3
+L 0xb884 apunta_o_dispara_4
+L 0xb888 apunta_o_dispara_5
+L 0xb88c apunta_o_dispara_6
+L 0xb890 apunta_o_dispara_7
+L 0xb894 apunta_o_dispara_8
+L 0xb898 apunta_o_dispara_9
+L 0xb89a apunta_o_dispara_10
+L 0xb8ba dispara_1
+L 0xb8f8 dispara_2
+L 0xb900 dispara_3
+L 0xb936 cambio_de_puesto_1
+L 0xb959 empieza_el_cambio_1
+L 0xb968 empieza_el_cambio_2
+L 0xb9df paso_del_cambio_1
+L 0xb9e1 paso_del_cambio_2
+L 0xb9f3 mueve_las_balas_1
+L 0xba1b mueve_las_balas_2
+L 0xba1f mueve_las_balas_3
+L 0xba25 mueve_las_balas_4
+L 0xba29 mueve_las_balas_5
+L 0xba2f mueve_las_balas_6
+L 0xba33 mueve_las_balas_7
+L 0xba39 mueve_las_balas_8
+L 0xba3b mueve_las_balas_9
+L 0xba55 mueve_las_balas_10
+L 0xba5e mueve_las_balas_11
+L 0xba91 pon_un_bache_1
+L 0xba9c pon_un_bache_2
+L 0xbab2 pon_un_bache_3
+L 0xbad2 pon_un_bache_4
+L 0xbaef baches_de_detras_1
+L 0xbb05 baches_de_detras_2
+L 0xbb1c baches_de_detras_3
+L 0xbb2b baches_de_detras_4
+L 0xbb3a baches_de_detras_5
+L 0xbb3d baches_de_detras_6
+L 0xbb56 baches_de_delante_1
+L 0xbb72 baches_de_delante_2
+L 0xbb75 baches_de_delante_3
+L 0xbb89 pon_un_bandido_1
+L 0xbb95 pon_un_bandido_2
+L 0xbb9e pon_un_bandido_3
+L 0xbba3 pon_un_bandido_4
+L 0xbbb1 pon_un_bandido_5
+L 0xbc05 bandido_de_a_pie_1
+L 0xbc10 bandido_de_a_pie_2
+L 0xbc1f bandido_de_a_pie_3
+L 0xbc28 bandido_de_a_pie_4
+L 0xbc2f bandido_de_a_pie_5
+L 0xbc42 bandido_de_a_pie_6
+L 0xbc56 dispara_el_bandido_1
+L 0xbc82 dispara_el_bandido_2
+L 0xbc9a pon_un_jinete_1
+L 0xbca0 pon_un_jinete_2
+L 0xbcaf pon_un_jinete_3
+L 0xbcf4 pon_un_jinete_4
+L 0xbd2e jinete_1_1
+L 0xbd31 jinete_1_2
+L 0xbd47 jinete_1_3
+L 0xbd4a jinete_1_4
+L 0xbd57 jinete_1_5
+L 0xbd68 jinete_1_6
+L 0xbd69 jinete_1_7
+L 0xbd78 jinete_1_8
+L 0xbd83 jinete_1_9
+L 0xbd88 jinete_1_10
+L 0xbd97 jinete_1_11
+L 0xbdb2 jinete_1_12
+L 0xbdb8 jinete_1_13
+L 0xbdbc jinete_1_14
+L 0xbdc5 jinete_1_15
+L 0xbdce jinete_1_16
+L 0xbdd1 jinete_1_17
+L 0xbddd jinete_1_18
+L 0xbdf5 jinete_1_19
+L 0xbe14 jinete_1_20
+L 0xbe2d jinete_1_delante_1
+L 0xbe45 jinete_1_delante_2
+L 0xbe6a jinete_1_delante_3
+L 0xbe83 pon_otro_jinete_1
+L 0xbe89 pon_otro_jinete_2
+L 0xbec2 pon_otro_jinete_3
+L 0xbf2e jinete_2_1
+L 0xbf3d jinete_2_2
+L 0xbf56 jinete_2_3
+L 0xbf5c jinete_2_4
+L 0xbf60 jinete_2_5
+L 0xbf69 jinete_2_6
+L 0xbf72 jinete_2_7
+L 0xbf75 jinete_2_8
+L 0xbff8 dispara_el_jinete_1
+L 0xc022 dispara_el_jinete_2
+L 0xc034 coche_contra_baches_1
+L 0xc081 coche_contra_baches_2
+L 0xc0a4 aparta_al_jinete_1
+L 0xc0a8 aparta_al_jinete_2
+L 0xc0b2 balas_contra_todos_1
+L 0xc0f9 balas_contra_todos_2
+L 0xc15b balas_contra_todos_3
+L 0xc1bb balas_contra_todos_4
+L 0xc1c7 balas_contra_todos_5
+L 0xc1e1 balas_contra_todos_6
+L 0xc1f9 bala_contra_hombre_1
+L 0xc228 bala_contra_hombre_2
+L 0xc259 jinete_muerto_1
+L 0xc25d jinete_muerto_2
+L 0xc275 jinete_muerto_3
+L 0xc28b jinete_muerto_4
+L 0xc29a una_raya_menos_1
+L 0xc2a2 una_raya_menos_2
+L 0xc2a4 una_raya_menos_3
+L 0xc30c marcador_1
+L 0xc389 suma_los_puntos_1
+L 0xc3b2 cinco_cifras_1
+L 0xc3cd galope_y_final_1
+L 0xc3e7 os_han_eliminado_1
+L 0xc4db paso_del_coche_roto_1
+L 0xc4e9 paso_del_coche_roto_2
+L 0xc518 paso_del_coche_roto_3
+L 0xc545 paso_del_coche_roto_4
+L 0xc561 espera_larga_1
+L 0xc697 has_ganado_1
+L 0xc74e espera_el_tono_1
+L 0xc75a espera_el_tono_2
+L 0xc77f busca_el_sincronismo_1
+L 0xc787 busca_el_sincronismo_2
+L 0xc791 busca_el_sincronismo_3
+L 0xc793 busca_el_sincronismo_4
+L 0xc797 busca_el_sincronismo_5
+L 0xc799 busca_el_sincronismo_6
+L 0xc7b8 un_flanco_1
+L 0xc7bc un_flanco_2
+L 0xc7fa llega_a_la_posta_1
+L 0xc7fd llega_a_la_posta_2
+L 0xc808 llega_a_la_posta_3
+L 0xc818 llega_a_la_posta_4
+L 0xc81f llega_a_la_posta_5
+L 0xc86f escena_de_la_posta_1
+L 0xc8ba escena_de_la_posta_2
+L 0xc910 fase_siguiente_1
+L 0xc975 paso_del_guion_1
+L 0xca0f se_baja_el_cochero_1
+L 0xca30 se_baja_el_pistolero_1
+L 0xdbb8 registros_del_vdp_1
+L 0xdbde borra_los_colores_1
+L 0xdbe3 borra_los_colores_2
+L 0xdbf5 nombres_en_columnas_1
+L 0xdbf6 nombres_en_columnas_2
+L 0xdc6d saca_puntos_1
+L 0xdc76 saca_puntos_2
+L 0xdc8e saca_colores_1
+L 0xdc95 saca_colores_2
+L 0xdc9c saca_colores_3
+L 0xdcb7 pinta_un_dibujo_1
+L 0xdcba pinta_un_dibujo_2
+L 0xdceb linea_de_abajo_1
+L 0xdd01 lee_esas_teclas_1
+L 0xdd04 lee_esas_teclas_2
+L 0xdd40 lee_el_joystick_1
+L 0xdd45 lee_el_joystick_2
+L 0xdd4a lee_el_joystick_3
+L 0xdd4f lee_el_joystick_4
+L 0xdd5b rellena_vram_1
+L 0xdd6a copia_a_vram_1
+L 0xde21 escribe_1
+L 0xde44 hay_alguna_tecla_1
+L 0xded3 interrupcion_1
+L 0xdef0 prepara_la_voz_1
+L 0xdf9a paso_de_volumen_1
+L 0xdfb6 paso_de_volumen_2
+L 0xdfbb paso_de_volumen_3
+L 0xdfc6 paso_de_volumen_4
+L 0xdfdb paso_de_tono_1
+L 0xe005 paso_de_tono_2
+L 0xe018 paso_de_tono_3
+L 0xe021 paso_de_tono_4
+L 0xe026 paso_de_tono_5
+L 0xe070 envolvente_del_ruido_1
+L 0xe08c envolvente_del_ruido_2
+L 0xe091 envolvente_del_ruido_3
+L 0xe09d envolvente_del_ruido_4
+L 0xe0b1 arranca_el_volumen_1
+L 0xe0c9 arranca_el_tono_1
+L 0xe0e5 arranca_el_ruido_1
+L 0xe128 orden_fin_1
+L 0xe18e orden_ligadura_1
+L 0xe1d7 orden_instrumento_1
+L 0xe22a orden_instrumento_de_ruido_1
+L 0xe24a mezcla_del_canal_1
+L 0xe255 mezcla_del_canal_2
+L 0xe2a9 multiplica_1
+L 0xe2ae multiplica_2
+L 0xe2bd divide_1
+L 0xe2c7 divide_2
+L 0xe2d7 elemento_de_la_tabla_1
+L 0xe2e4 manda_al_psg_1

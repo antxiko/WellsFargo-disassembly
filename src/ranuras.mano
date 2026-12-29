@@ -1,0 +1,6 @@
+# Wells & Fargo, ranuras: lo escrito a mano
+L 0xC350 busca_la_ram En las cuatro paginas
+L 0xC395 guarda_las_ranuras Las que hay
+L 0xC39A guarda_las_nuevas Las de la RAM
+L 0xC3A7 busca_en_una_pagina Prueba las dieciseis ranuras
+D 0xC3D2 0xC44D buscador_mudado Lo que se copia a 0xAFC8: la ENASLT de la BIOS, para poder cambiar la pagina 0

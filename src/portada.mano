@@ -1,0 +1,25 @@
+# Wells & Fargo, portada: lo escrito a mano
+L 0x84D0 pinta_la_portada Los colores en negro, los puntos y luego los colores
+L 0x850A color_al_msx Del color del Spectrum al del MSX
+L 0x8531 rellena_vram BC bytes de A, desde HL
+L 0x8541 copia_a_vram BC bytes de HL, a DE
+L 0x8553 apunta_a_la_vram Para escribir en HL
+= 0x84D1 los colores|casi todos: faltan los ocho ultimos|negro sobre negro, para que no se vea pintar|en negro|los puntos
+C 0x84DF los puntos de la portada
+C 0x84E2 6.144 bytes
+C 0x84E8 768 casillas
+C 0x84EB los colores de la VRAM
+C 0x84EE los colores de la portada, uno por casilla
+C 0x84F2 el del Spectrum
+C 0x84F3 en colores del MSX
+C 0x84F7 el mismo en las ocho lineas de la casilla
+C 0x8500 la casilla siguiente
+C 0x850D la tinta, de 0 a 7
+C 0x8511 el papel y el brillo
+C 0x8517 solo el brillo
+C 0x8519 la tinta, con su brillo
+= 0x8529 la tinta va en los cuatro bits de arriba|segundo de los cuatro sitios|tercero|y cuarto
+D 0x8562 0x8572 colores_del_spectrum El color del MSX para cada uno, sin brillo y con brillo
+D 0x8572 0x9D72 puntos_de_la_portada Por casillas, ocho bytes cada una; abajo a la izquierda firma KANTXO DESIGN
+D 0x9D72 0xA072 colores_de_la_portada Uno por casilla, del Spectrum
+D 0xA072 0xA08D restos_A072 E1 FB C9 y relleno: detras de los colores ya no se lee nada

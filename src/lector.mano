@@ -1,0 +1,13 @@
+# Wells & Fargo, lector: lo escrito a mano
+L 0x4A38 carga_los_cuatro_bloques La portada, que se ejecuta, los tres del juego y a jugar
+L 0x4A75 lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX. Se entra por el original, en 0xCB77, y se sigue aqui
+L 0x4A8B espera_el_tono Hasta oirlo
+L 0x4AAE busca_el_sincronismo El pulso corto
+L 0x4AF7 dos_flancos Mide un pulso entero
+L 0x4AFB un_flanco Mide medio pulso y cambia el borde
+L 0x4B1E fin_de_lectura Apaga el motor y repone el borde
+= 0x4A38 la portada: el codigo que la pinta y sus datos|7.101 bytes|la pila, por debajo de este lector|la marca de los bloques de datos|leer, no comprobar|la rutina de leer, donde la dejo el BASIC: la copia de aqui solo se usa a medias|pinta la portada
+= 0x4A4B el primer bloque del juego: letras y trozos del decorado|8.192 bytes|la marca de datos|leer, no comprobar|a su sitio
+= 0x4A58 el segundo: baldosas, figuras y casi todo el programa|17.233 bytes|la marca de datos|leer, no comprobar|a su sitio
+= 0x4A65 el tercero: el resto. Pisa la rutina de leer de 0xCB77 mientras se usa|9.600 bytes|la marca de datos|leer, no comprobar|no falla porque con el primer bit ya ha saltado a la copia de aqui|entra en el juego
+C 0x4AE9 con el primer bit, la copia de 0xCB77 salta a esta: es una direccion fija

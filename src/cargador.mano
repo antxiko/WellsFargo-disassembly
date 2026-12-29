@@ -1,0 +1,3 @@
+# Wells & Fargo, cargador: lo escrito a mano
+L 0xCB20 arranque Busca la RAM, la pone en las cuatro paginas, copia el lector a su sitio y salta a el
+= 0xCB20 la RAM de cada pagina, a 0xE291|la pone en la pagina 0|en la 1|y en la 2|el lector, tal como viene en la cinta|adonde se ejecuta, por debajo de todo lo que va a cargar|245 bytes|el lector, a su sitio|y a leer el juego

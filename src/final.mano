@@ -1,0 +1,123 @@
+# Wells & Fargo, final: lo escrito a mano; la musica es la del juego, 0x5A0E bytes mas abajo
+L 0x8000 escena_del_final La taberna, 256 pasos, el texto y a borrar toda la memoria
+L 0x800B paso_de_la_escena Rehace la imagen en la memoria, pega lo que se mueve y la manda entera
+L 0x802B espera_del_final Veinte copias de la memoria sobre si misma
+L 0x8081 espera_y_borra Unos veinte segundos con el texto, y a borrar la memoria
+L 0x80AA a_la_pantalla_del_final Los tres tercios; los colores, solo la primera vez
+L 0x80EA saca_un_tercio 32 columnas de 64 lineas, desde el orden de la pantalla del Spectrum
+L 0x810D saca_los_colores Ocho filas de 32
+L 0x813A rehace_la_imagen 6.912 bytes: una pantalla del Spectrum entera
+L 0x8146 el_pianista El dibujo que diga su lista
+L 0x8161 las_bailarinas El dibujo que diga su lista
+L 0x817C el_camarero El dibujo que diga su lista
+L 0x8197 la_jarra Va de lado a lado de la barra
+L 0x81B6 la_jarra_no_sale En ese paso no se ve
+L 0x81BB pega_un_dibujo El dibujo A en la columna C y la linea B de la imagen
+L 0x81ED linea_de_abajo_spectrum Las lineas van en el orden de la pantalla del Spectrum
+L 0x83A6 copia_el_dibujo B lineas de C bytes
+L 0x83B7 pantalla_en_negro_final Los colores, a 1
+L 0x83C3 pinta_una_letra_final Las letras del juego siguen en 0x5F00
+L 0x83E7 escribe_final El texto de DE en HL: su color y las letras; la ultima lleva el bit 7
+L 0x8402 rellena_vram_final BC bytes de A, desde HL
+L 0x8412 copia_a_vram_final BC bytes de HL, a DE
+L 0x8424 color_al_msx_final Del color del Spectrum al del MSX
+L 0x845B apunta_a_la_vram_final Para escribir en HL
+L 0x846A pon_la_interrupcion_final Un jp en 0x0038, y la musica
+L 0x847C arranca_la_musica_final Dos voces; la tercera esta en el fichero y no se toca
+L 0x8493 calla_la_musica_final Las tres voces
+L 0x84AA interrupcion_final Solo la musica
+L 0x84D2 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x84F1 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x84FF una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x851E lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x852D es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x8540 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x8558 deja_la_partitura Guarda por donde va y pone la duracion
+L 0x856A sigue_la_nota Un cuadro menos de esta nota
+L 0x857F paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x85C0 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x8623 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x8655 envolvente_del_ruido Mueve el periodo del ruido
+L 0x869F arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x86B7 arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x86CF arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x86EB orden_volumen El byte que sigue es el volumen
+L 0x86F4 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x8709 orden_mezcla Tono, ruido o los dos
+L 0x8714 orden_fin Calla la voz
+L 0x8739 orden_tempo Saca el tempo de una division
+L 0x8753 orden_ruido Fija el periodo del ruido
+L 0x8767 orden_silencio Espera sin tocar
+L 0x876B orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0x877A orden_ligadura Suma varias duraciones
+L 0x879D orden_dan_vueltas Marca que envolventes se repiten
+L 0x87B1 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0x87FA orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0x8834 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0x8851 orden_frase Salta a una frase y guarda por donde iba
+L 0x886D orden_fin_de_frase Vuelve a donde estaba
+L 0x887E orden_transporte Sube o baja las notas de esta voz
+L 0x8888 transporte_de_la_voz HL, donde se guarda
+L 0x8893 multiplica HL = A por DE
+L 0x88A8 divide BC entre DE
+L 0x88C2 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0x88CF manda_al_psg Los once primeros registros, de la copia al PSG
+D 0x80A0 0x80AA cuentas_del_final El paso y por donde va cada lista
+D 0x81EB 0x81ED medidas_del_dibujo Alto y ancho
+D 0x81FC 0x8216 donde_esta_cada_dibujo Trece
+D 0x8216 0x821F lista_de_las_bailarinas Que dibujo toca en cada paso, hasta 0x80
+D 0x821F 0x8232 lista_del_pianista Que dibujo toca en cada paso, hasta 0x80
+D 0x8232 0x8277 lista_del_camarero Que dibujo toca en cada paso, hasta 0x80
+D 0x8277 0x82D8 lista_de_la_jarra Dibujo y columna; con 0xFF no sale
+D 0x82D8 0x83A6 textos_del_final THE END y el aviso de que todo es inventado
+D 0x844B 0x845B colores_del_spectrum_final El color del MSX para cada uno, sin brillo y con brillo
+D 0x88E4 0x89A4 periodos El periodo del PSG para cada nota, 96
+D 0x89A4 0x89C2 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0x89C2 0x8A67 estado_de_la_musica Lo mismo que en el juego; viene con restos de codigo
+D 0x8A67 0x8A70 vueltas_de_la_musica Por donde seguir tras cada frase, y el transporte de cada voz
+D 0x8A70 0x8B06 instrumentos Los diez de la musica; falta el del disparo
+D 0x8B06 0x8B12 instrumentos_de_ruido Dos, de seis bytes
+D 0x8B12 0x8B3C frases_de_la_musica Donde empieza cada una; de la 5 a la 20, la misma que la 0
+D 0x8B3C 0x8CEA notas_de_las_frases Cinco frases, las del juego
+D 0x8CEA 0x8D71 musica_voz_1 La partitura, primera voz
+D 0x8D71 0x8DA8 musica_voz_2 La partitura, segunda voz
+D 0x8DA8 0x8E2F musica_voz_3_sin_tocar La tercera voz, igual que en el juego; aqui nadie la arranca
+D 0x8E2F 0xA92F la_taberna Una pantalla del Spectrum: 6.144 bytes de puntos y 768 de colores
+D 0xA92F 0xB659 dibujos_de_las_bailarinas Cinco de 112 por 48 puntos
+D 0xB659 0xB7C7 dibujos_del_pianista Tres de 24 por 40 puntos
+D 0xB7C7 0xB97D dibujos_del_camarero Tres de 24 por 48 puntos
+D 0xB97D 0xB98F dibujos_de_la_jarra Dos de 8 por 7 puntos
+D 0xB98F 0xC000 restos_de_otra_version Codigo del juego, de 0xB4BF a 0xBB2F, tal como era en una version anterior; un byte de cada 128 esta estropeado
+= 0x8000 mientras se prepara|la musica y su interrupcion|el paso cero||ya puede sonar
+= 0x800B la imagen, sin nadie|el del piano|las del escenario|la que corre por la barra|el que esta detras de la barra|y a la pantalla|un paso mas|||hasta 256||
+C 0x8029 veinte copias de 6.912 bytes: un segundo escaso
+C 0x8039 silencio
+C 0x8040 el texto, en una pantalla negra
+C 0x807F doscientas copias
+C 0x8081 de 16 K cada una
+C 0x808F la pantalla se apaga
+C 0x8092 desde la direccion 0
+C 0x8095 al byte siguiente
+C 0x8098 un cero
+C 0x809A pide los 65.536 bytes, este programa incluido
+C 0x809D no llega: las interrupciones siguen y 0x0038 ya esta borrado. Se cuelga con la pantalla en negro
+= 0x80AA |espera al cuadro|los puntos del primer tercio
+C 0x80DE los colores de las ocho primeras filas
+C 0x8146 por donde va la lista
+C 0x814A 0x80: vuelta a empezar
+C 0x8152 la linea 120
+C 0x8154 la columna 28
+C 0x8159 la lista, desde el principio
+C 0x816D la linea 24
+C 0x816F la columna 18
+C 0x8174 la lista, desde el principio
+C 0x8188 la linea 56
+C 0x818A la columna 14
+C 0x818F la lista, desde el principio
+C 0x819F 0xFF: en este paso no sale
+C 0x81A9 la linea 73, encima de la barra
+C 0x81AE la lista, desde el principio
+= 0x81BB dos bytes por dibujo
+C 0x81EE ha acabado las ocho lineas de la fila?
+C 0x81F2 la fila siguiente
+C 0x81F7 y el tercio siguiente
